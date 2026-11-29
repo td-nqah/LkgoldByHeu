@@ -2,9 +2,6 @@
 #!system=ios
 # App available: Locket Gold, YouTube Premium, Spotify, SoundCloud Go+, PicsArt
 
-
-
-
 [Rule]
 AND,((DOMAIN-SUFFIX,spotify.com),(PROTOCOL,QUIC)),REJECT
 DOMAIN,aet.spotify.com,REJECT
@@ -18,10 +15,7 @@ RULE-SET,https://raw.githubusercontent.com/td-nqah/LKGByHeu/refs/heads/main/sgmo
 AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,UDP)),REJECT
 AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,UDP)),REJECT
 
-
 [URL Rewrite]
-
-
 # Cháº·n quáº£ng cÃ¡o Google Video
 ^https?:\/\/[\w-]+\.googlevideo\.com\/(?!(dclk_video_ads|videoplayback\?)).+&oad _ reject-200
 
@@ -80,13 +74,11 @@ Spotify protobuf (app 9.1.98+ configuration and attributes) = type=http-response
 SoundCloudGo+ = type=http-response,pattern=https://api-mobile.soundcloud.com/configuration/ios,requires-body=1,script-path=https://raw.githubusercontent.com/td-nqah/LKGByHeu/refs/heads/main/scripts/Soundcloudpremium.js
 #************************************#
 
-
 #PicsArt
 #hostname = api.picsart.com
 PicsArt = type=http-request,pattern=^https:\/\/api\.picsart\.com\/gw-v2\/shop\/subscription\/apple\/purchases,script-path=https://raw.githubusercontent.com/td-nqah/LKGByHeu/refs/heads/main/scripts/picsart-V1.js,requires-body=true,timeout=60
 PicsArtStorages = type=http-request,pattern=^https:\/\/api\.picsart\.com\/gw-v2\/cloud-storage\/v1\/me\/storages,script-path=https://raw.githubusercontent.com/td-nqah/LKGByHeu/refs/heads/main/scripts/picsart-V2.js,requires-body=true,timeout=60
 #************************************#
-
 
 [MITM]
 enable = true
