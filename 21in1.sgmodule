@@ -1,6 +1,6 @@
-﻿#!name=20in1ByHeu
+﻿#!name=21in1ByHeu
 #!system=ios
-# App available: Locket Gold 45s, YouTube Premium, Spotify, SoundCloud Go+, VSCO, AlightMotion, PicsArt, Truecaller, Lightroom, Kinemaster, CamScanner, BeautyPlus, Snow, iLovePDF, Mojo, PicCollage, Smallpdf, Tokcam
+# App available: Locket Gold 45s, YouTube Premium, Spotify, SoundCloud Go+, VSCO, AlightMotion, PicsArt, Truecaller, Lightroom, Kinemaster, CamScanner, BeautyPlus, Snow, iLovePDF, Mojo, PicCollage, Smallpdf, Tokcam, Wink
 
 [Rule]
 AND,((DOMAIN-SUFFIX,spotify.com),(PROTOCOL,QUIC)),REJECT
@@ -171,7 +171,7 @@ http-request ^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\
 ^https?:\/\/.*firebaseremoteconfig.*\.googleapis\.com\/.* header-del ETag
 
 [Script]
-#hostname = api.revenuecat.com, firebaseremoteconfig.googleapis.com
+#hostname = api.revenuecat.com, firebaseremoteconfig.googleapis.com, api-sub.meitu.com
 revenuecat = type=http-response, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$), script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/locket.js, requires-body=true, max-size=-1, timeout=60
 deleteHeader = type=http-request, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers), script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/delete-headercache.js, timeout=60
 locket_rc = type=http-response, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+, script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/firebase-config.js, requires-body=true, max-size=-1, timeout=60
@@ -179,7 +179,7 @@ locket_rc = type=http-response, pattern=^https:\/\/firebaseremoteconfig\.googlea
 
 
 #Youtube Premium (Search|Play Page|Short Video ||| PiP|Background Play)
-#hostname = *.googlevideo.com, youtubei.googleapis.com
+#hostname = *.googlevideo.com, youtubei.googleapis.com, api-sub.meitu.com
 youtube.request = type=http-request,pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|reel\/reel_watch_sequence|get_watch),requires-body=1,max-size=-1,binary-body-mode=1,engine=jsc,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/youtube.js
 youtube.response = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch))(\?(.*))?$,requires-body=1,max-size=-1,binary-body-mode=1,engine={{{script}}},script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/youtube.js,argument="{"lyricLang":"vi","captionLang":"vi","blockUpload":true,"blockImmersive":true,"debug":false}"
 #************************************#
@@ -194,7 +194,7 @@ Spotify protobuf (local) = type=http-response, pattern=^https:\/\/(spclient\.wg\
 Spotify protobuf (app 9.1.98+ configuration and attributes) = type=http-response, pattern=^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/(?:remote-config-resolver\/v\d+\/configuration|nebula\/v\d+\/configuration\/attributes)(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/spotify-proto.js, requires-body=true, binary-body-mode=true, timeout=10
 
 #SoundCloudGo+
-#hostname= api-mobile.soundcloud.com
+#hostname= api-mobile.soundcloud.com, api-sub.meitu.com
 SoundCloudGo+ = type=http-response,pattern=https://api-mobile.soundcloud.com/configuration/ios,requires-body=1,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/soundcloud.js
 #************************************#
 
@@ -204,12 +204,12 @@ VSCO = type=http-request ^https://api.revenuecat.com/.+/(receipts$|subscribers/?
 #************************************#
 
 #AlightMotion
-#hostname = us-central1-alight-creative.cloudfunctions.net
+#hostname = us-central1-alight-creative.cloudfunctions.net, api-sub.meitu.com
 AlightMotion = type=http-response,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/alightmotion.js,pattern=^https:\/\/us-central1-alight-creative\.cloudfunctions\.net\/getAccountStatusAndLicenses,max-size=131072,requires-body=true,timeout=10,enable=true
 #************************************#
 
 #PicsArt
-#hostname = api.picsart.com
+#hostname = api.picsart.com, api-sub.meitu.com
 PicsArt = type=http-request,pattern=^https:\/\/api\.picsart\.com\/gw-v2\/shop\/subscription\/apple\/purchases,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/picsart-V1.js,requires-body=true,timeout=60
 PicsArtStorages = type=http-request,pattern=^https:\/\/api\.picsart\.com\/gw-v2\/cloud-storage\/v1\/me\/storages,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/picsart-V2.js,requires-body=true,timeout=60
 #************************************#
@@ -217,48 +217,48 @@ PicsArtStorages = type=http-request,pattern=^https:\/\/api\.picsart\.com\/gw-v2\
 
 
 #Truecaller
-#hostname = premium*.truecaller.com
+#hostname = premium*.truecaller.com, api-sub.meitu.com
 Truecaller = type=http-response,pattern=^https:\/\/premium-[^.]+\.truecaller\.com\/v\d+\/(subscriptions\/status|products\/apple)(\?.*)?$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/truecaller.js
 #************************************#
 
 #Lightroom
-#hostname =  photos.adobe.io
+#hostname =  photos.adobe.io, api-sub.meitu.com
 Lightroom = type=http-response,pattern=^https:\/\/photos\.adobe\.io\/v\d\/accounts,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/lightroom.js,script-update-interval=-1
 #************************************#
 
 #Kinemaster
-#hostname =  api-account.kinemasters.com
+#hostname =  api-account.kinemasters.com, api-sub.meitu.com
 Kinemaster = type=http-response,pattern=^https:\/\/api-account\.kinemasters\.com\/v\d\/user\/subscribe$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/kinemaster.js
 #************************************#
 
 #CamScanner
-#hostname = ap*.intsig.net
+#hostname = ap*.intsig.net, api-sub.meitu.com
 Camscanner = requires-body=1,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/camscanner.js,type=http-response,pattern= https:\/\/(api|api-cs.*)\.intsig\.net\/purchase\/cs\/query_property\?
 #************************************#
 
 #BeautyPlus
-#hostname = api.mr.pixocial.com, newbeee-api.beautyplus.com
+#hostname = api.mr.pixocial.com, newbeee-api.beautyplus.com, api-sub.meitu.com
 BeautyPlus = type=http-response, pattern=https:\/\/(api\.mr\.pixocial\.com\/v1\/manual_unlock|newbeee-api\.beautyplus\.com\/api\/v1\/asset\/balance), script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/beautyplus.js, requires-body=true, max-size=-1, timeout=60
 #************************************#
 
 
 #RevenueCatVip
-#hostname = api.revenuecat.com
+#hostname = api.revenuecat.com, api-sub.meitu.com
 RevenueCatVip = type=http-response, pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts$|subscribers\/[^/]+$), script-path= https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/locket.js, requires-body=true, max-size=-1, timeout=60
 #RevenueCatDeleteHeader = type=http-request, pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts|subscribers), script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/delete-headercache.js, timeout=60
 #************************************#
 
 #iTunes
-#hostname = buy.itunes.apple.com
+#hostname = buy.itunes.apple.com, api-sub.meitu.com
 #************************************#
 
 #Snow
-#hostname = user-snow-api.snow.me
+#hostname = user-snow-api.snow.me, api-sub.meitu.com
 Snow = type=http-response, pattern=^https?:\/\/user-snow-api\.snow\.me\/v\d\/purchase\/subscription\/subscriber\/status, script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/snow.js, requires-body=true, max-size=-1, timeout=60
 #************************************#
 
 #Meitu
-#hostname = h5.xiuxiu.meitu.com, api.xiuxiu.meitu.com
+#hostname = h5.xiuxiu.meitu.com, api.xiuxiu.meitu.com, api-sub.meitu.com
 #************************************#
 
 #ilovepdf
@@ -276,7 +276,11 @@ TOKCAM = type=http-response,pattern=^https?:\/\/buy\.itunes\.apple\.com\/verifyR
 
 
 
+
+#Wink
+Wink=type=http-response,pattern=^https?:\/\/api-sub\.meitu\.com\/v2\/user\/vip_info_by_group\.json,requires-body=1,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/wink.js
+
 [MITM]
 enable = true
 skip-server-cert-verify = true
-hostname = api.revenuecat.com, firebaseremoteconfig.googleapis.com,api.rc-backup.com, *.googlevideo.com, youtubei.googleapis.com, www.youtube.com, s.youtube.com, -redirector*.googlevideo.com,spclient.wg.spotify.com, *spclient.spotify.com, premium*.truecaller.com, sub.store, api.revenuecat.com, api.rc-backup.com, buy.itunes.apple.com, api-mobile.soundcloud.com, api.picsart.com, us-central1-alight-creative.cloudfunctions.net, api-sub.meitu.com, photos.adobe.io, , ap*.intsig.net, api-account.kinemasters.com, api.mr.pixocial.com, newbeee-api.beautyplus.com, user-snow-api.snow.me, h5.xiuxiu.meitu.com, api.xiuxiu.meitu.com, service.ilovepdf.com, api.meiease.c*,piccollage.com,pro.smallpdf.com, mobile-api.adguard
+hostname = api.revenuecat.com, firebaseremoteconfig.googleapis.com,api.rc-backup.com, *.googlevideo.com, youtubei.googleapis.com, www.youtube.com, s.youtube.com, -redirector*.googlevideo.com,spclient.wg.spotify.com, *spclient.spotify.com, premium*.truecaller.com, sub.store, api.revenuecat.com, api.rc-backup.com, buy.itunes.apple.com, api-mobile.soundcloud.com, api.picsart.com, us-central1-alight-creative.cloudfunctions.net, api-sub.meitu.com, photos.adobe.io, , ap*.intsig.net, api-account.kinemasters.com, api.mr.pixocial.com, newbeee-api.beautyplus.com, user-snow-api.snow.me, h5.xiuxiu.meitu.com, api.xiuxiu.meitu.com, service.ilovepdf.com, api.meiease.c*,piccollage.com,pro.smallpdf.com, mobile-api.adguard, api-sub.meitu.com
