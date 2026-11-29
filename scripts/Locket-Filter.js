@@ -35,22 +35,94 @@ function isNodeVip(target, vSet) {
     return false;
 }
 
-// 1. Request: xóa cache 304 & giả lập vùng US
+// 1. Request: xóa cache 304, giả lập vùng US & Photobooth 4 Ô / Fix lỗi filter
+const PB_BASE_URL = "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/main/assets/frames/";
+const PB_FRAMES = [
+    { id: "photobooth_4cut", name: "Classic 4-Cut", emoji: "🎞️", tint: "#000000" },
+    { id: "photobooth_cute", name: "Pastel Cute", emoji: "🌸", tint: "#FFB6C1" },
+    { id: "pb_cortis_4cut", name: "Cortis 4-Cut", emoji: "📸", tint: "#1D4ED8" },
+    { id: "pb_shinchan_4cut", name: "Shinchan 4-Cut", emoji: "🖍️", tint: "#F59E0B" },
+    { id: "pb_supperman_4cut", name: "Superman 4-Cut", emoji: "🦸♂️", tint: "#DC2626" },
+    { id: "pb_meo_dang_yeu_4cut", name: "Mèo Đáng Yêu", emoji: "🐱", tint: "#F472B6" },
+    { id: "pb_holo_4cut", name: "Hologram 4-Cut", emoji: "✨", tint: "#8B5CF6" },
+    { id: "pb_photobooth_hello_kitty", name: "Hello Kitty", emoji: "🎀", tint: "#F43F5E" },
+    { id: "pb_vintage", name: "Vintage Film", emoji: "🕰️", tint: "#78350F" },
+    { id: "pb_ripped_paper_4cut", name: "Giấy Xé Ripped", emoji: "📜", tint: "#D1D5DB" }
+];
+const generatedPbFilters = PB_FRAMES.map(f => ({
+    uid: f.id, id: f.id, name: f.name, category: "Photobooth 4 Ô 📸",
+    prompt: f.id, style: "cutout", type: "normal", filterType: "normal", overlay: true,
+    imageUrl: PB_BASE_URL + f.id + ".png",
+    iconUrl: PB_BASE_URL + f.id + ".png",
+    overlayImageUrl: PB_BASE_URL + f.id + ".png",
+    overlayImageURL: PB_BASE_URL + f.id + ".png",
+    tintColor: f.tint, colors: [f.tint, "#FFFFFF"], captureButtonColors: [f.tint, "#FFFFFF"],
+    icon: {
+        url: PB_BASE_URL + f.id + ".png",
+        iconUrl: PB_BASE_URL + f.id + ".png",
+        remoteImage: PB_BASE_URL + f.id + ".png",
+        sfSymbol: "square.grid.2x2", symbol: "square.grid.2x2", emoji: f.emoji
+    },
+    requires_gold: false, requiresGold: false, is_gold: false, isGold: false,
+    unlocked: true, is_unlocked: true, isUnlocked: true, free: true,
+    allowsTryFilter: true, allows_try_filter: true, tryButtonEnabled: true, try_button_enabled: true
+}));
+const reqUrl = (typeof $request !== "undefined" && $request && $request.url) ? $request.url : ((typeof $response !== "undefined" && $response && $response.url) ? $response.url : "");
+
 if (typeof $response === "undefined") {
-    let headers = Object.assign({}, $request.headers || {});
-    for (let k of Object.keys(headers)) {
-        if (["if-none-match", "if-modified-since", "x-revenuecat-etag"].includes(k.toLowerCase())) {
-            delete headers[k];
+    if (reqUrl.includes("generateFilteredImage") || reqUrl.includes("applyFilter") || reqUrl.includes("createOverlay")) {
+        $done({
+            response: {
+                status: 200,
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ result: { status: "success" }, status: "success" })
+            }
+        });
+    } else if (reqUrl.includes("getFilters") || reqUrl.includes("createFilter")) {
+        $done({
+            response: {
+                status: 200,
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    result: { data: { filters: generatedPbFilters }, status: 200 },
+                    data: { filters: generatedPbFilters },
+                    status: 200
+                })
+            }
+        });
+    } else {
+        let headers = Object.assign({}, $request.headers || {});
+        for (let k of Object.keys(headers)) {
+            if (["if-none-match", "if-modified-since", "x-revenuecat-etag"].includes(k.toLowerCase())) {
+                delete headers[k];
+            }
         }
+        headers["X-App-Region"] = "US";
+        headers["X-Country-Code"] = "US";
+        headers["X-Device-Country"] = "US";
+        headers["X-Timezone"] = "America/Los_Angeles";
+        $done({ headers: headers, body: $request.body });
     }
-    headers["X-App-Region"] = "US";
-    headers["X-Country-Code"] = "US";
-    headers["X-Device-Country"] = "US";
-    headers["X-Timezone"] = "America/Los_Angeles";
-    $done({ headers: headers, body: $request.body });
 }
-// 2. Response: mở khóa Sticker, Filter AI, unblur & cấp quyền VIP
-else {
+// 2. Response: mở khóa Sticker, Filter AI, Photobooth 4 Ô, unblur & cấp quyền VIP
+else if (reqUrl.includes("getFilters") || reqUrl.includes("createFilter")) {
+    $done({
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            result: { data: { filters: generatedPbFilters }, status: 200 },
+            data: { filters: generatedPbFilters },
+            status: 200
+        })
+    });
+} else if (reqUrl.includes("generateFilteredImage") || reqUrl.includes("applyFilter") || reqUrl.includes("createOverlay")) {
+    try {
+        let resObj = JSON.parse($response.body || "{}");
+        delete resObj.error; delete resObj.errors;
+        if (resObj.result) { delete resObj.result.error; delete resObj.result.errors; }
+        $done({ status: 200, headers: { "Content-Type": "application/json" }, body: JSON.stringify(resObj) });
+    } catch (e) { $done({}); }
+} else {
     let body = $response.body;
     let status = $response.status || $response.statusCode || 200;
     const customArg = (typeof $argument === "string" && $argument.trim()) ? $argument.trim().toLowerCase() : "";

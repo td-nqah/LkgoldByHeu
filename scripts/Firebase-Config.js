@@ -197,6 +197,7 @@ Object.assign(obj.entries, {
         sheet_enabled: true,
         open_sheet_immediately: true,
         sheet_filters: [
+            { title: { en: "Photobooth 4 Ô 📸", vi: "Photobooth 4 Ô 📸" }, filter_ids: ["photobooth_4cut", "photobooth_cute", "pb_cortis_4cut", "pb_shinchan_4cut", "pb_supperman_4cut", "pb_meo_dang_yeu_4cut", "pb_holo_4cut", "pb_photobooth_hello_kitty", "pb_vintage", "pb_ripped_paper_4cut"] },
             { title: { en: "Goofy" }, filter_ids: ["okay_wig", "influencer", "looks_maxxing", "toothless", "bye_brows"] },
             { title: { en: "Looks" }, filter_ids: ["bowling_ball", "blonde_bleached", "beard", "bob_cut", "buns", "tatted", "mohawk", "braces", "bye_brows"] },
             { title: { en: "Celebrate" }, filter_ids: ["slimed", "princess", "disco_lights", "cash_money", "happy_birthday"] },
