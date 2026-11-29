@@ -53,9 +53,9 @@ http-request ^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\
 
 [Script]
 # LocketGold (ÄHT)
-revenuecat = type=http-response, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$), script-path=https://raw.githubusercontent.com/td-nqah/LKGByHeu/refs/heads/main/scripts/revenuecatandanh447.js, requires-body=true, max-size=-1, timeout=60
+revenuecat = type=http-response, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$), script-path=https://raw.githubusercontent.com/td-nqah/LKGByHeu/refs/heads/main/scripts/active-lkg.js, requires-body=true, max-size=-1, timeout=60
 
-deleteHeader = type=http-request, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers), script-path=https://raw.githubusercontent.com/td-nqah/LKGByHeu/refs/heads/main/scripts/deleteheaderDHT.js, timeout=60
+deleteHeader = type=http-request, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers), script-path=https://raw.githubusercontent.com/td-nqah/LKGByHeu/refs/heads/main/scripts/delete-headercache.js, timeout=60
 
 locket_rc = type=http-response, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+, script-path=https://raw.githubusercontent.com/td-nqah/LKGByHeu/refs/heads/main/scripts/locketkhung_camvangshinV7.js, requires-body=true, max-size=-1, timeout=60
 
