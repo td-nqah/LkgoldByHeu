@@ -1,7 +1,7 @@
-var url = $request.url;
-var obj = JSON.parse($response.body || "{}");
+const url = $request.url;
+const obj = JSON.parse($response.body || "{}");
 
-var vipTime = {
+const vipTime = {
   active_sub_type: 2,
   account_type: 1,
   sub_type_name: "续期",
@@ -19,30 +19,15 @@ var vipTime = {
   sub_biz_type: 1
 };
 
-if (url.indexOf("h5.xiuxiu.meitu.com/v1/vip/subscribe/info.json") !== -1) {
+if (/(h5|api)\.xiuxiu\.meitu\.com\/v1\/vip\/(subscribe\/info|new_sub_detail|sub_detail|user_info)\.json/.test(url)) {
   obj.data = Object.assign(obj.data || {}, vipTime);
-} else if (url.indexOf("api.xiuxiu.meitu.com/v1/user/show.json") !== -1) {
-  obj.data = obj.data || {};
-  obj.data.vip_type = 1;
-  obj.data.follower_count = 999999;
-  obj.data.fan_count = 999999;
-} else if (url.indexOf("api.xiuxiu.meitu.com/v1/vip/new_sub_detail.json") !== -1) {
-  obj.data = Object.assign(obj.data || {}, vipTime);
-} else if (url.indexOf("api-sub.meitu.com/v2/user/vip_info_by_group.json") !== -1) {
+} else if (url.includes("api.xiuxiu.meitu.com/v1/user/show.json")) {
+  obj.data = Object.assign(obj.data || {}, { vip_type: 1, follower_count: 999999, fan_count: 999999 });
+} else if (url.includes("api-sub.meitu.com/v2/user/vip_info_by_group.json")) {
   obj.data = Object.assign(obj.data || {}, {
-    use_vip: true,
-    have_valid_contract: true,
-    is_valid_user: 1,
-    is_vip: true,
-    expire_days: 99999,
-    expire_date: "2099-12-31 23:59:59",
-    account_type: 1,
-    active_sub_type: 2
+    use_vip: true, have_valid_contract: true, is_valid_user: 1, is_vip: true,
+    expire_days: 99999, expire_date: "2099-12-31 23:59:59", account_type: 1, active_sub_type: 2
   });
-} else if (url.indexOf("api.xiuxiu.meitu.com/v1/vip/sub_detail.json") !== -1) {
-  obj.data = Object.assign(obj.data || {}, vipTime);
-} else if (url.indexOf("api.xiuxiu.meitu.com/v1/vip/user_info.json") !== -1) {
-  obj.data = Object.assign(obj.data || {}, vipTime);
 }
 
 $done({ body: JSON.stringify(obj) });
