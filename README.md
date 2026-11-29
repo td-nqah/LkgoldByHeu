@@ -26,12 +26,7 @@ Các file `.sgmodule` trong repo tương thích với các ứng dụng proxy h�
 \- Hỗ trợ quay video **60 giây**.  
 \- Mở khóa các cờ tính năng: đổi icon app, theme camera, khung viền widget, huy hiệu Gold, xem lịch sử lượt xem, caption dài, đăng ảnh từ thư viện, xóa quảng cáo.
 
-### 2. `CapCutPro.sgmodule` — **CapCutProByHeu**
-\- Mở khóa **CapCut Pro** & **Team Pro**.  
-\- Mở khóa không gian lưu trữ **10TB Cloud**.  
-\- Kích hoạt toàn bộ đặc quyền, hiệu ứng VIP và xuất video không watermark.
-
-### 3. `5in1.sgmodule` — **5in1ByHeu**
+### 2. `5in1.sgmodule` — **5in1ByHeu**
 Gói combo gọn nhẹ cho **5 ứng dụng**:  
 \- **Locket Gold** (kèm khung viền & filter).  
 \- **YouTube Premium** (chặn quảng cáo, phát nền, PiP).  
@@ -63,10 +58,6 @@ https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/LocketGol
 \- **Locket Test (Bản nhẹ):**
 ```text
 https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/LocketTest.sgmodule
-```
-\- **CapCut Pro:**
-```text
-https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/CapCutPro.sgmodule
 ```
 \- **Combo 5in1:**
 ```text
