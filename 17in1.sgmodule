@@ -1,0 +1,79 @@
+#!name=17in1ByHeu
+#!system=ios
+# App available: Locket Gold, YouTube Premium, Spotify, SoundCloud Go+, VSCO, PicsArt, Truecaller, Lightroom, CamScanner, BeautyPlus, Wink, AdGuard, Meitu, ToonMe, SparkMail, 1Blocker, PhotoshopExpress
+
+[Rule]
+AND,((DOMAIN-SUFFIX,spotify.com),(PROTOCOL,QUIC)),REJECT
+DOMAIN,aet.spotify.com,REJECT
+DOMAIN,gdmf.apple.com,REJECT
+DOMAIN,crl.apple.com,REJECT
+DOMAIN,appledid.apple.com,REJECT
+DOMAIN,certs.apple.com,REJECT
+DOMAIN,valid.apple.com,REJECT
+DOMAIN,ppq.apple.com,REJECT
+DOMAIN,ocsp2.apple.com,REJECT
+DOMAIN,ocsp.apple.com,REJECT
+AND,((PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+DOMAIN-SUFFIX,app-measurement.com,REJECT
+DOMAIN-SUFFIX,crashlytics.com,REJECT
+DOMAIN-SUFFIX,sentry.io,REJECT
+DOMAIN-SUFFIX,adjust.com,REJECT
+DOMAIN-SUFFIX,appsflyer.com,REJECT
+
+[Script]
+#Locket Gold & RevenueCat
+LocketGold = type=http-response,pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts$|subscribers\/[^/]+$),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/locket.js
+LocketDeleteHeader = type=http-request,pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts|subscribers),script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/delete-headercache.js
+
+#YouTube Premium
+YouTube = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/youtube.js
+
+#Spotify
+Spotify = type=http-response,pattern=^https:\/\/spclient\.wg\.spotify\.com\/(bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/spotify.js
+
+#SoundCloud Go+
+SoundCloud = type=http-response,pattern=^https:\/\/api-mobile\.soundcloud\.com\/(me|configuration\/ios),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/soundcloud.js
+
+#VSCO
+VSCO = type=http-response,pattern=^https:\/\/api\.revenuecat\.com\/v1\/subscribers,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/vsco.js
+
+#PicsArt
+PicsArt = type=http-response,pattern=^https:\/\/api\.picsart\.com\/localizations\/en\/messages,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/picsart.js
+
+#Truecaller
+Truecaller = type=http-response,pattern=^https:\/\/premium-[^.]+\.truecaller\.com\/v\d+\/(subscriptions\/status|products\/apple)(\?.*)?$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/truecaller.js
+
+#Lightroom
+Lightroom = type=http-response,pattern=^https:\/\/photos\.adobe\.io\/v\d\/accounts,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/lightroom.js
+
+#CamScanner
+CamScanner = type=http-response,pattern=^https:\/\/(api|api-cs.*)\.intsig\.net\/purchase\/cs\/query_property\?,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/camscanner.js
+
+#BeautyPlus
+BeautyPlus = type=http-response,pattern=^https:\/\/(api\.mr\.pixocial\.com\/v1\/manual_unlock|newbeee-api\.beautyplus\.com\/api\/v1\/asset\/balance),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/beautyplus.js
+
+#Wink
+Wink = type=http-response,pattern=^https?:\/\/api-sub\.meitu\.com\/v2\/user\/vip_info_by_group\.json,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/wink.js
+
+#AdGuard
+AdGuard = type=http-response,pattern=^https?:\/\/mobile-api\.adguard\.org\/api\/.+\/ios_validate_receipt,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/adguard.js
+
+#Meitu
+Meitu = type=http-response,pattern=^https?:\/\/(h5|api)\.xiuxiu\.meitu\.com\/v1\/(vip\/(subscribe\/info|new_sub_detail|sub_detail|user_info)|user\/show)\.json,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/meitu.js
+
+#ToonMe
+ToonMe = type=http-response,pattern=^https?:\/\/purchases\.ws\.pho\.to\/api\/v2\/apple\/verifyReceipt,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/toonme.js
+
+#SparkMail
+SparkMail = type=http-response,pattern=^https?:\/\/api\.revenuecat\.com\/v1\/(receipts|subscribers\/.{36}|subscribers\/\w{14})$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/spark.js
+
+#1Blocker
+1Blocker = type=http-response,pattern=^https:\/\/api\.revenuecat\.com\/v1\/subscribers,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/1blocker.js
+
+#PhotoshopExpress
+PhotoshopExpress = type=http-response,pattern=^https:\/\/lcs-mobile-cops\.adobe\.io\/mobile_profile\/las\/v\d\/client\/android\/app\/.*\/subscriptions,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/PhotoshopEpress.js
+
+[MITM]
+enable = true
+skip-server-cert-verify = true
+hostname = api.revenuecat.com, api.rc-backup.com, *.googlevideo.com, youtubei.googleapis.com, www.youtube.com, s.youtube.com, -redirector*.googlevideo.com, spclient.wg.spotify.com, *spclient.spotify.com, api-mobile.soundcloud.com, api.picsart.com, premium*.truecaller.com, photos.adobe.io, ap*.intsig.net, api.mr.pixocial.com, newbeee-api.beautyplus.com, api-sub.meitu.com, *.adguard.org, h5.xiuxiu.meitu.com, api.xiuxiu.meitu.com, purchases.ws.pho.to, lcs-mobile-cops.adobe.io
