@@ -1,4 +1,11 @@
-<h1 align="center">ModulesByHeu</h1>
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/apple-white.svg">
+    <source media="(prefers-color-scheme: light)" srcset=".github/apple-black.svg">
+    <img alt="Apple" src=".github/apple-white.svg" width="26" height="26">
+  </picture>
+  - ModulesByHeu
+</h1>
 
 Kho lưu trữ module cấu hình và script hỗ trợ cho iOS (tự chủ 100%, không phụ thuộc server ngoài).
 
