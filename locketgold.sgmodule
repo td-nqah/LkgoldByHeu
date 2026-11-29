@@ -1,17 +1,17 @@
-#!name=Locket_Gold
-#!desc=Mở khóa Locket Gold (Anti-Cache 304) & Tính năng 45s
+﻿#!name=LocketGoldByHeu
+#!desc=Má»Ÿ khÃ³a Locket Gold (Anti-Cache 304) & TÃ­nh nÄƒng 45s
 #!author=LocketGoldByHeu
 #!system=ios
 
 [Rule]
-# Chặn QUIC/UDP để ép 100% lưu lượng Firebase & RevenueCat đi qua TCP HTTPS MITM
+# Cháº·n QUIC/UDP Ä‘á»ƒ Ã©p 100% lÆ°u lÆ°á»£ng Firebase & RevenueCat Ä‘i qua TCP HTTPS MITM
 AND,((DOMAIN,firebaseremoteconfig.googleapis.com),(PROTOCOL,UDP)),REJECT
 AND,((DOMAIN,api.revenuecat.com),(PROTOCOL,UDP)),REJECT
 DOMAIN-SUFFIX,sentry.io,REJECT
 DOMAIN-SUFFIX,ingest.sentry.io,REJECT
 
 [Header Rewrite]
-# 1. Xóa Cache / ETag trên RevenueCat
+# 1. XÃ³a Cache / ETag trÃªn RevenueCat
 ^https?:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$) header-del x-revenuecat-etag
 ^https?:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$) header-del X-RevenueCat-ETag
 ^https?:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$) header-del if-none-match
@@ -19,7 +19,7 @@ DOMAIN-SUFFIX,ingest.sentry.io,REJECT
 ^https?:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$) header-del if-modified-since
 ^https?:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$) header-del If-Modified-Since
 
-# 2. Xóa Cache / ETag trên Firebase Remote Config (Ép Google luôn trả về HTTP 200)
+# 2. XÃ³a Cache / ETag trÃªn Firebase Remote Config (Ã‰p Google luÃ´n tráº£ vá» HTTP 200)
 ^https?:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+ header-del if-none-match
 ^https?:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+ header-del If-None-Match
 ^https?:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+ header-del if-modified-since
@@ -27,11 +27,11 @@ DOMAIN-SUFFIX,ingest.sentry.io,REJECT
 ^https?:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+ header-del x-goog-if-none-match
 
 [Script]
-# Locket Gold - Chống kẹt Cache 304 trên cả RevenueCat và Firebase
+# Locket Gold - Chá»‘ng káº¹t Cache 304 trÃªn cáº£ RevenueCat vÃ  Firebase
 deleteHeader_RC = type=http-request,pattern=^https?:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers),script-path=https://raw.githubusercontent.com/td-nqah/LKGByHeu/refs/heads/main/scripts/delete-headercache.js,timeout=60
 deleteHeader_Firebase = type=http-request,pattern=^https?:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+,script-path=https://raw.githubusercontent.com/td-nqah/LKGByHeu/refs/heads/main/scripts/delete-headercache.js,timeout=60
 
-# Locket Gold - Kích hoạt quyền thuê bao & tính năng 45s
+# Locket Gold - KÃ­ch hoáº¡t quyá»n thuÃª bao & tÃ­nh nÄƒng 45s
 revenuecat = type=http-response,pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$),script-path=https://raw.githubusercontent.com/td-nqah/LKGByHeu/refs/heads/main/scripts/active-lkg.js,requires-body=true,max-size=-1,timeout=60
 locket_rc = type=http-response,pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+,script-path=https://raw.githubusercontent.com/td-nqah/LKGByHeu/refs/heads/main/scripts/firebase-config.js,requires-body=true,max-size=-1,timeout=60
 
