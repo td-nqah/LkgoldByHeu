@@ -276,7 +276,6 @@ Smallpdf解锁 = type=http-response,pattern=https://pro.smallpdf.com/pro/account
 #Tokcam
 TOKCAM = type=http-response,pattern=^https?:\/\/buy\.itunes\.apple\.com\/verifyReceipt$,script-path=https://raw.githubusercontent.com/td-nqah/LKGByHeu/refs/heads/main/scripts/Tokcam.js,requires-body=1
 
-#adguard
 AdGuard = type=http-response,pattern=^https?:\/\/mobile-api\.adguard\.org\/api\/.+\/ios_validate_receipt,requires-body=1,script-path=https://raw.githubusercontent.com/td-nqah/LKGByHeu/refs/heads/main/scripts/adguard.js
 
 
