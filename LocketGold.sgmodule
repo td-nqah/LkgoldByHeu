@@ -7,6 +7,7 @@
 # Cháº·n QUIC/UDP Ä‘á»ƒ Ã©p 100% lÆ°u lÆ°á»£ng Firebase & RevenueCat Ä‘i qua TCP HTTPS MITM
 AND,((DOMAIN,firebaseremoteconfig.googleapis.com),(PROTOCOL,UDP)),REJECT
 AND,((DOMAIN,api.revenuecat.com),(PROTOCOL,UDP)),REJECT
+AND,((DOMAIN,api.locketcamera.com),(PROTOCOL,UDP)),REJECT
 DOMAIN-SUFFIX,sentry.io,REJECT
 DOMAIN-SUFFIX,ingest.sentry.io,REJECT
 
@@ -34,6 +35,8 @@ deleteHeader_Firebase = type=http-request,pattern=^https?:\/\/firebaseremoteconf
 # Locket Gold - KÃ­ch hoáº¡t quyá»n thuÃª bao & tÃ­nh nÄƒng 45s
 revenuecat = type=http-response,pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$),script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Locket.js,requires-body=true,max-size=-1,timeout=60
 locket_rc = type=http-response,pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Firebase-Config.js,requires-body=true,max-size=-1,timeout=60
+locket_filter_req = type=http-request,pattern=^https:\/\/api\.locketcamera\.com\/.+,max-size=-1,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Locket-Filter.js,timeout=60
+locket_filter_resp = type=http-response,pattern=^https:\/\/api\.locketcamera\.com\/.+,requires-body=true,max-size=-1,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Locket-Filter.js,timeout=60
 
 [MITM]
-hostname = %APPEND%, api.revenuecat.com, firebaseremoteconfig.googleapis.com
+hostname = %APPEND%, api.revenuecat.com, firebaseremoteconfig.googleapis.com, api.locketcamera.com
