@@ -414,7 +414,7 @@ Object.assign(obj.entries, {
                 corner_radius: 28.0,
                 glow_effect: true,
                 glow_color: "#1D9BF0",
-                overlay_asset: "https://locket-vip.mhiep20077.workers.dev/assets/verified_badge.png"
+                overlay_asset: ""
             }
         ]
     }),
