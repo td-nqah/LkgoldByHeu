@@ -1,15 +1,4 @@
-﻿/***********************************************
-> Locket AI Filter Modifier, Unblur & Community Gold VIP (Fixed & Full Unlock)
-> TÃ¡c giáº£: LocketGoldByHeu (@LocketGoldByHeu)
-> KÃªnh cáº­p nháº­t: https://raw.githubusercontent.com/LocketGoldByHeu/locketgold_tool/refs/heads/main/ALLin1DHT.sgmodule
-> Há»— trá»£: Shadowrocket, Loon, Surge, Quantumult X
-> TÃ­nh nÄƒng:
-  - Chiá»u Request: Giáº£ láº­p US, xÃ³a sáº¡ch cache 304, tÃ¹y biáº¿n Prompt AI.
-  - Chiá»u Response:
-    1. Tá»± Ä‘á»™ng nháº­n diá»‡n tÃ i khoáº£n chá»§ mÃ¡y (Self): Cáº¥p Gold, vÆ°Æ¡ng miá»‡n & viá»n vÃ ng, má»Ÿ khÃ³a toÃ n bá»™ Sticker & Filter AI.
-    2. Nháº­n diá»‡n báº¡n bÃ¨ trong máº¡ng lÆ°á»›i VIP cá»™ng Ä‘á»“ng: Cáº¥p viá»n vÃ ng & tim vÃ ng (ðŸ’›) chuáº©n Locket.
-    3. Gá»¡ bá» hoÃ n toÃ n mÃ£ lá»—i (402, 403), gá»¡ che má» áº£nh (unblur) vÃ  kÃ­ch hoáº¡t quyá»n báº¥m chá»n/Ä‘Äƒng Sticker & Filter.
-***********************************************/
+/* Locket AI Filter Modifier & Gold VIP - CrackAppByHeu */
 
 const VIP_STORE_KEY = "LOCKET_VIP_COMMUNITY";
 const SELF_UID_KEY = "LOCKET_SELF_UID";

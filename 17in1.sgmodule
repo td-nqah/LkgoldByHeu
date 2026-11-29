@@ -19,26 +19,56 @@ DOMAIN-SUFFIX,crashlytics.com,REJECT
 DOMAIN-SUFFIX,sentry.io,REJECT
 DOMAIN-SUFFIX,adjust.com,REJECT
 DOMAIN-SUFFIX,appsflyer.com,REJECT
+RULE-SET,https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/sgmodule/cloud.sgmodule,REJECT
+RULE-SET,https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/sgmodule/hostvn.sgmodule,REJECT
+RULE-SET,https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/sgmodule/noads.sgmodule,REJECT
+
+[URL Rewrite]
+^https?:\/\/[\w-]+\.googlevideo\.com\/(?!(dclk_video_ads|videoplayback\?)).+&oad _ reject-200
+^https?:\/\/(www|s)\.youtube\.com\/api\/stats\/ads _ reject-200
+^https?:\/\/(www|s)\.youtube\.com\/(pagead|ptracking) _ reject-200
+^https?:\/\/s\.youtube\.com\/api\/stats\/qoe\?adcontext _ reject-200
+(^https?:\/\/[\w-]+\.googlevideo\.com\/(?!dclk_video_ads).+?)&ctier=L(&.+?),ctier,(.+) $1$2$3 302
+^https:\/\/(spclient\.wg|.*-spclient)\.spotify\.com(:443)?\/pendragon - reject-dict
+^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/(?:ads\/|ad-logic\/|[^?#]*\/ad-on-app-open|premium-marketing\/upsellOffer) - reject
+
+[Header Rewrite]
+http-request ^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/user-customization-service\/v1\/customize header-del 'if-none-match'
+http-request ^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/(?:remote-config-resolver\/v\d+\/configuration|nebula\/v\d+\/configuration\/attributes)(?:\?[^#]*)?$ header-del 'if-none-match'
+^https?:\/\/(api|rc-backup)\.revenuecat\.com\/v1\/(subscribers|receipts).* header-del X-RevenueCat-ETag
+^https?:\/\/(api|rc-backup)\.revenuecat\.com\/v1\/(subscribers|receipts).* header-del If-None-Match
+^https?:\/\/(api|rc-backup)\.revenuecat\.com\/v1\/(subscribers|receipts).* header-del If-Modified-Since
+^https?:\/\/.*firebaseremoteconfig.*\.googleapis\.com\/.* header-del If-None-Match
+^https?:\/\/.*firebaseremoteconfig.*\.googleapis\.com\/.* header-del If-Modified-Since
+^https?:\/\/.*firebaseremoteconfig.*\.googleapis\.com\/.* header-del ETag
 
 [Script]
 #Locket Gold & RevenueCat
-LocketGold = type=http-response,pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts$|subscribers\/[^/]+$),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/locket.js
-LocketDeleteHeader = type=http-request,pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts|subscribers),script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/delete-headercache.js
+LocketGold = type=http-response,pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts$|subscribers\/[^/]+$),requires-body=1,max-size=-1,timeout=60,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/locket.js
+LocketDeleteHeader = type=http-request,pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts|subscribers),timeout=60,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/delete-headercache.js
+LocketRC = type=http-response,pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+,requires-body=1,max-size=-1,timeout=60,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/firebase-config.js
 
 #YouTube Premium
-YouTube = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/youtube.js
+youtube.request = type=http-request,pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|reel\/reel_watch_sequence|get_watch),requires-body=1,max-size=-1,binary-body-mode=1,engine=jsc,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/youtube.js
+youtube.response = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch))(\?(.*))?$,requires-body=1,max-size=-1,binary-body-mode=1,engine={{{script}}},script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/youtube.js,argument="{"lyricLang":"vi","captionLang":"vi","blockUpload":true,"blockImmersive":true,"debug":false}"
 
-#Spotify
-Spotify = type=http-response,pattern=^https:\/\/spclient\.wg\.spotify\.com\/(bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/spotify.js
+#Spotify Premium
+Spotify gabo = type=http-request, pattern=^https:\/\/(.*-spclient\.spotify\.com(:443)?|spclient\.wg\.spotify\.com)\/gabo-receiver-service, script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/spotify-gapo.js, timeout=10
+Spotify search ads = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/browsita\/v.\/browse, script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/spotify-nosearch.js, requires-body=true, binary-body-mode=true, timeout=10
+Spotify home ads = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/casita\/v.\/home\/, script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/spotify-nohome.js, requires-body=true, binary-body-mode=true, timeout=10
+Spotify scroll ads = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/scrollsita\/v.\/scroll\/spotify, script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/spotify-noscroll.js, requires-body=true, binary-body-mode=true, timeout=10
+Spotify protobuf (local) = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/(bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize)(\?.*)?$, script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/spotify-proto.js, requires-body=true, binary-body-mode=true, timeout=10
+Spotify protobuf (app 9.1.98+ configuration and attributes) = type=http-response, pattern=^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/(?:remote-config-resolver\/v\d+\/configuration|nebula\/v\d+\/configuration\/attributes)(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/spotify-proto.js, requires-body=true, binary-body-mode=true, timeout=10
 
 #SoundCloud Go+
-SoundCloud = type=http-response,pattern=^https:\/\/api-mobile\.soundcloud\.com\/(me|configuration\/ios),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/soundcloud.js
+SoundCloud = type=http-response,pattern=https://api-mobile.soundcloud.com/configuration/ios,requires-body=1,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/soundcloud.js
 
 #VSCO
 VSCO = type=http-response,pattern=^https:\/\/api\.revenuecat\.com\/v1\/subscribers,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/vsco.js
 
 #PicsArt
-PicsArt = type=http-response,pattern=^https:\/\/api\.picsart\.com\/localizations\/en\/messages,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/picsart.js
+PicsArt = type=http-request,pattern=^https:\/\/api\.picsart\.com\/gw-v2\/shop\/subscription\/apple\/purchases,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/picsart-V1.js,requires-body=true,timeout=60
+PicsArtStorages = type=http-request,pattern=^https:\/\/api\.picsart\.com\/gw-v2\/cloud-storage\/v1\/me\/storages,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/picsart-V2.js,requires-body=true,timeout=60
 
 #Truecaller
 Truecaller = type=http-response,pattern=^https:\/\/premium-[^.]+\.truecaller\.com\/v\d+\/(subscriptions\/status|products\/apple)(\?.*)?$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/truecaller.js
@@ -76,4 +106,4 @@ PhotoshopExpress = type=http-response,pattern=^https:\/\/lcs-mobile-cops\.adobe\
 [MITM]
 enable = true
 skip-server-cert-verify = true
-hostname = api.revenuecat.com, api.rc-backup.com, *.googlevideo.com, youtubei.googleapis.com, www.youtube.com, s.youtube.com, -redirector*.googlevideo.com, spclient.wg.spotify.com, *spclient.spotify.com, api-mobile.soundcloud.com, api.picsart.com, premium*.truecaller.com, photos.adobe.io, ap*.intsig.net, api.mr.pixocial.com, newbeee-api.beautyplus.com, api-sub.meitu.com, *.adguard.org, h5.xiuxiu.meitu.com, api.xiuxiu.meitu.com, purchases.ws.pho.to, lcs-mobile-cops.adobe.io
+hostname = %APPEND%, api.revenuecat.com, api.rc-backup.com, firebaseremoteconfig.googleapis.com, *.googlevideo.com, youtubei.googleapis.com, www.youtube.com, s.youtube.com, -redirector*.googlevideo.com, spclient.wg.spotify.com, *spclient.spotify.com, api-mobile.soundcloud.com, api.picsart.com, premium*.truecaller.com, photos.adobe.io, ap*.intsig.net, api.mr.pixocial.com, newbeee-api.beautyplus.com, api-sub.meitu.com, *.adguard.org, h5.xiuxiu.meitu.com, api.xiuxiu.meitu.com, purchases.ws.pho.to, lcs-mobile-cops.adobe.io

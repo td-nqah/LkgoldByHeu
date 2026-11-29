@@ -265,11 +265,11 @@ Snow = type=http-response, pattern=^https?:\/\/user-snow-api\.snow\.me\/v\d\/pur
 ILovePDF = type=http-response,pattern=https://service.ilovepdf.com/v1/user,requires-body=1,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/ilovepdf.js
 
 #Mojo
-MOJO会员解锁 = type=http-response,pattern=https://api.revenuecat.com/v1/(receipts|subscribers)/*,requires-body=1,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/mojo.js
-Piccollage解锁 = type=http-response,pattern=https://piccollage.com/api/graphql,requires-body=1,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/piccollage.js
+Mojo = type=http-response,pattern=https://api.revenuecat.com/v1/(receipts|subscribers)/*,requires-body=1,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/mojo.js
+PicCollage = type=http-response,pattern=https://piccollage.com/api/graphql,requires-body=1,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/piccollage.js
 
 #Smallpdf
-Smallpdf解锁 = type=http-response,pattern=https://pro.smallpdf.com/pro/account,requires-body=1,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/smallpdf.js
+Smallpdf = type=http-response,pattern=https://pro.smallpdf.com/pro/account,requires-body=1,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/smallpdf.js
 
 #Tokcam
 TOKCAM = type=http-response,pattern=^https?:\/\/buy\.itunes\.apple\.com\/verifyReceipt$,script-path=https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/scripts/tokcam.js,requires-body=1
