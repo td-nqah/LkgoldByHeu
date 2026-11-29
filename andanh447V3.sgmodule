@@ -1,5 +1,4 @@
 ﻿# =========================================================================
-# Shadowrocket Configuration Profile - locketandanh447
 # Author: Hoàng Tiến (Zalo: 0901894517)
 # Phiên bản: 9.5 Hoàn Chỉnh (Đồng bộ 100% DNS VPS, Fix upload ảnh & Photobooth)
 # =========================================================================
@@ -174,7 +173,6 @@ http-request ^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\
 ^https?:\/\/.*firebaseremoteconfig.*\.googleapis\.com\/.* header-del ETag
 
 [Script]
-#LocketGold ĐHT (andanh447)
 #hostname = api.revenuecat.com, firebaseremoteconfig.googleapis.com
 revenuecat = type=http-response, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$), script-path=https://raw.githubusercontent.com/td-nqah/LKGByHeu/refs/heads/main/scripts/revenuecatandanh447.js, requires-body=true, max-size=-1, timeout=60
 deleteHeader = type=http-request, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers), script-path=https://raw.githubusercontent.com/td-nqah/LKGByHeu/refs/heads/main/scripts/deleteheaderDHT.js, timeout=60
