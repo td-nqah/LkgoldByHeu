@@ -15,8 +15,8 @@ DOMAIN-SUFFIX,googleapis.com,DIRECT
 DOMAIN-SUFFIX,cloudfunctions.net,DIRECT
 DOMAIN-SUFFIX,locketcamera.com,DIRECT
 RULE-SET,https://raw.githubusercontent.com/td-nqah/LKGByHeu/refs/heads/main/cloud.sgmodule,REJECT
-RULE-SET,https://raw.githubusercontent.com/td-nqah/LKGByHeu/refs/heads/main/hostvn.sgmodule,REJECT
-RULE-SET,https://raw.githubusercontent.com/td-nqah/LKGByHeu/refs/heads/main/noads.sgmodule,REJECT
+RULE-SET,https://raw.githubusercontent.com/td-nqah/LKGByHeu/refs/heads/main/module/hostvn.sgmodule,REJECT
+RULE-SET,https://raw.githubusercontent.com/td-nqah/LKGByHeu/refs/heads/main/module/noads.sgmodule,REJECT
 AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,UDP)),REJECT
 AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,UDP)),REJECT
 

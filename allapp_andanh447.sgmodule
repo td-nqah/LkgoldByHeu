@@ -93,8 +93,8 @@ DOMAIN-KEYWORD,adserver,REJECT
 DOMAIN-KEYWORD,banner-ads,REJECT
 DOMAIN-KEYWORD,popunder,REJECT
 RULE-SET,https://raw.githubusercontent.com/td-nqah/LKGByHeu/refs/heads/main/cloud.sgmodule,REJECT
-RULE-SET,https://raw.githubusercontent.com/td-nqah/LKGByHeu/refs/heads/main/hostvn.sgmodule,REJECT
-RULE-SET,https://raw.githubusercontent.com/td-nqah/LKGByHeu/refs/heads/main/noads.sgmodule,REJECT
+RULE-SET,https://raw.githubusercontent.com/td-nqah/LKGByHeu/refs/heads/main/module/hostvn.sgmodule,REJECT
+RULE-SET,https://raw.githubusercontent.com/td-nqah/LKGByHeu/refs/heads/main/module/noads.sgmodule,REJECT
 AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,UDP)),REJECT
 AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,UDP)),REJECT
 
