@@ -10,7 +10,6 @@ obj = {};
 }
 obj.state = "UPDATE";
 obj.templateVersion = String(Date.now());
-obj.Attention = "Chúc mừng bạn! Vui lòng không bán hoặc chia sẻ cho người khác!";
 obj.entries = obj.entries || {};
 obj.entries.cache_ttl_seconds = "0";
 obj.entries.client_cache_ttl_sec = "0";
@@ -316,14 +315,6 @@ widget_badge_v2: "true",
 widget_stale_state_enabled: "false",
 widget_last_sent_indicator: "false",
 widget_sync_token_reload_mode: "clearTokenNever",
-widget_frame_event: JSON.stringify({
-uid: "shinchan_2026",
-url: "https://i.ibb.co/m5vH9GMg/ben-10-1.png",
-use_local_time_zone: true,
-placement: "below",
-start_at: "2020-01-01T00:00:00",
-end_at: "2099-12-31T23:59:59"
-}),
 custom_widget_frames: "enabled",
 custom_widget_frames_enabled: "true",
 widget_frames_config: JSON.stringify({
@@ -1350,42 +1341,8 @@ overlay_items: JSON.stringify([
 ]
 },
 {
-"section": "🎨 Decorative by LocketGoldByHeu",
+"section": "🎨 Decorative",
 "items": [
-{
-"overlay_id": "caption:LocketGoldByHeu",
-"source": "remote",
-"caption": {
-"background": {
-"colors": [
-"#B8E7FF",
-"#A8F5D0",
-"#DCCBFF"
-]
-},
-"max_lines": 1,
-"text": "💻 LocketGoldByHeu",
-"text_color": "#183153",
-"type": "static_content"
-}
-},
-{
-"overlay_id": "caption:Hieon",
-"source": "remote",
-"caption": {
-"background": {
-"colors": [
-"#B8E7FF",
-"#A8F5D0",
-"#DCCBFF"
-]
-},
-"max_lines": 1,
-"text": "Hieon",
-"text_color": "#183153",
-"type": "static_content"
-}
-},
 {
 "overlay_id": "caption:feeling_cute",
 "source": "remote",

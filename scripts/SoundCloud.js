@@ -1,4 +1,4 @@
-// SoundCloud Go+ Unlock Script with ĐHT
+// SoundCloud Go+ Unlock Script
 var body = $response.body;
 var obj = JSON.parse(body);
 

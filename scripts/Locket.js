@@ -14,7 +14,6 @@ try {
 if (!obj || typeof obj !== "object") {
   obj = {};
 }
-obj.Attention = "Chúc mừng bạn! Vui lòng không bán hoặc chia sẻ cho người khác!";
 var locketGoldSub = {
       auto_resume_date: null,
       display_name: "locket_1600_1y",
