@@ -82,9 +82,9 @@ DOMAIN-KEYWORD,adsystem,REJECT
 DOMAIN-KEYWORD,adserver,REJECT
 DOMAIN-KEYWORD,banner-ads,REJECT
 DOMAIN-KEYWORD,popunder,REJECT
-RULE-SET,https://raw.githubusercontent.com/td-nqah/LKGByHeu/refs/heads/main/module/cloud.sgmodule,REJECT
-RULE-SET,https://raw.githubusercontent.com/td-nqah/LKGByHeu/refs/heads/main/module/hostvn.sgmodule,REJECT
-RULE-SET,https://raw.githubusercontent.com/td-nqah/LKGByHeu/refs/heads/main/module/noads.sgmodule,REJECT
+RULE-SET,https://raw.githubusercontent.com/td-nqah/LKGByHeu/refs/heads/main/sgmodule/cloud.sgmodule,REJECT
+RULE-SET,https://raw.githubusercontent.com/td-nqah/LKGByHeu/refs/heads/main/sgmodule/hostvn.sgmodule,REJECT
+RULE-SET,https://raw.githubusercontent.com/td-nqah/LKGByHeu/refs/heads/main/sgmodule/noads.sgmodule,REJECT
 AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,UDP)),REJECT
 AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,UDP)),REJECT
 # Chặn QUIC/UDP cho Locket, Spotify & YouTube
