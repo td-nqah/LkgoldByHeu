@@ -1,6 +1,4 @@
-#!name=Locket_Gold
-#!desc=Mở khóa Locket Gold (Anti-Cache 304) & Tính năng 45s
-#!author=LocketGoldByHeu
+#!name=LocketGoldByHeu
 #!system=ios
 
 [Rule]
