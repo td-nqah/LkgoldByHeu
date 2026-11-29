@@ -1,11 +1,6 @@
 ﻿#!name=20in1ByHeu
 #!system=ios
 # App available: Locket Gold 45s, YouTube Premium, Spotify, SoundCloud Go+, VSCO, AlightMotion, PicsArt, Truecaller, Lightroom, Kinemaster, CamScanner, BeautyPlus, Snow, iLovePDF, Mojo, PicCollage, Smallpdf, Tokcam
-# =========================================================================
-# Author: Hoàng Tiến (Zalo: 0901894517)
-# Phiên bản: 9.5 Hoàn Chỉnh (Đồng bộ 100% DNS VPS, Fix upload ảnh & Photobooth)
-# =========================================================================
-
 
 [Rule]
 AND,((DOMAIN-SUFFIX,spotify.com),(PROTOCOL,QUIC)),REJECT
