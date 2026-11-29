@@ -138,7 +138,7 @@ Object.assign(obj.entries, {
 // ============================================================
 // 3. CAMERA, VIDEO, FILTERS & UPLOAD QUALITY
 // ============================================================
-var MY_VIDEO_DURATION = 45.0;
+var MY_VIDEO_DURATION = 60.0;
 var MAX_DURATION = MY_VIDEO_DURATION;
 var QUALITY_MBPS = 0.6;
 var durationStr = MY_VIDEO_DURATION.toString();

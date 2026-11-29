@@ -15,7 +15,7 @@ Các file `.sgmodule` trong repo tương thích với các ứng dụng proxy h�
 
 ### 1. `locketgold.sgmodule` — **LocketGoldByHeu**
 - Mở khóa **Locket Gold** (giả lập thuê bao RevenueCat).
-- Hỗ trợ quay video **45 giây**.
+- Hỗ trợ quay video **60 giây**.
 - Mở khóa các cờ tính năng: đổi icon app, theme camera, khung viền widget, huy hiệu Gold, xem lịch sử lượt xem, caption dài, đăng ảnh từ thư viện, xóa quảng cáo.
 
 ### 2. `capcutpro.sgmodule` — **CapCutProByHeu**
