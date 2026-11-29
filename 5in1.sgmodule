@@ -1,12 +1,5 @@
-﻿# App available: Locket Gold, YouTube Premium, Spotify, SoundCloud Go+, PicsArt
-#!name=All In 1 With ÄHT
-#!desc=LocketGoldByHeu
-#!desc=LocketGoldByHeu
-#!author=LocketGoldByHeu
-#!howtouse=Shadowrocket ÄHT
-
-
-
+#!name=5in1ByHeu
+# App available: Locket Gold, YouTube Premium, Spotify, SoundCloud Go+, PicsArt
 
 [Rule]
 AND,((DOMAIN-SUFFIX,spotify.com),(PROTOCOL,QUIC)),REJECT
