@@ -3,11 +3,8 @@
 const VIP_STORE_KEY = "LOCKET_VIP_COMMUNITY";
 const SELF_UID_KEY = "LOCKET_SELF_UID";
 const SELF_USERNAME_KEY = "LOCKET_SELF_USERNAME";
+const BASE_VIP_USERS = [];
 
-// Danh sÃ¡ch háº¡t giá»‘ng VIP tÃ­ch há»£p sáºµn
-const BASE_VIP_USERS = ["LocketGoldByHeu","minhhiep07","mhiep20077","ltocamz","miinhhiep","mhhiep","hippobbie","dinhvy0801","tranqvinh","long_pham0","buichienthang11","chouuanhhhh","hiu.shin","trajiangie","tudaden","tkhoii009","thanh_rh","grey_10","thunf","atuann207","anhnhung0207","dat0097","nhulocc","nhung.39","luongcamnhung","tuum1509","thanghongngu","talaban007","khoeboi","nam1307","quanhung1810","thanhkkk09","vtuyenzz","cao_quang_hieu","kenn.nah","sonthai47","botuoingaidam","hieutrr","longsiu7","hngnhng.ou","haiha_2011","wka.iuem","oanh_oanh03","myznahh","vietdo689","vdat100","anhhuy0501","sonkemppe003","hieuha22","pvv0","thanhson1401","mhhuyz","nln9pozfecsccxhuqpiwvkhfwsi2","th_quang08","2c7dlquxuqulknrwgpcqsqlw0sk2","th_quang","lsfane37a0nntnvkjgonwypc22o2","kienviet","hieon0","nguyendinhtuan00"];
-
-// HÃ m gÃ¡n toÃ n bá»™ cá» Gold & Huy hiá»‡u tim vÃ ng vÃ o Ä‘á»‘i tÆ°á»£ng
 function applyGoldBadge(target) {
     if (!target || typeof target !== "object") return;
     target.badge = "locket_gold";
@@ -20,7 +17,6 @@ function applyGoldBadge(target) {
     target.subscription_status = "active";
 }
 
-// HÃ m kiá»ƒm tra Ä‘a chiá»u xem node cÃ³ thuá»™c danh sÃ¡ch VIP hay khÃ´ng
 function isNodeVip(target, vSet) {
     if (!target || typeof target !== "object") return false;
     const candidates = [
@@ -30,7 +26,6 @@ function isNodeVip(target, vSet) {
         target.user?.display_name, target.user?.first_name, target.user?.name,
         target.friend?.uid, target.friend?.id, target.friend?.username, target.friend?.first_name
     ];
-
     for (let c of candidates) {
         if (c && typeof c === "string") {
             const clean = c.toLowerCase().trim();
@@ -40,47 +35,35 @@ function isNodeVip(target, vSet) {
     return false;
 }
 
-// =========================================================================
-// 1. CHIá»€U REQUEST: XÃ³a cache 304, Giáº£ láº­p US & TÃ¹y biáº¿n Prompt AI an toÃ n
-// =========================================================================
+// 1. Request: xóa cache 304 & giả lập vùng US
 if (typeof $response === "undefined") {
     let headers = Object.assign({}, $request.headers || {});
-
     for (let k of Object.keys(headers)) {
-        if (['if-none-match', 'if-modified-since', 'x-revenuecat-etag'].includes(k.toLowerCase())) {
+        if (["if-none-match", "if-modified-since", "x-revenuecat-etag"].includes(k.toLowerCase())) {
             delete headers[k];
         }
     }
-
     headers["X-App-Region"] = "US";
     headers["X-Country-Code"] = "US";
     headers["X-Device-Country"] = "US";
     headers["X-Timezone"] = "America/Los_Angeles";
-
     $done({ headers: headers, body: $request.body });
 }
-
-// =========================================================================
-// 2. CHIá»€U RESPONSE: Má»Ÿ khÃ³a Sticker, Filter AI, unblur & cáº¥p quyá»n VIP
-// =========================================================================
+// 2. Response: mở khóa Sticker, Filter AI, unblur & cấp quyền VIP
 else {
     let body = $response.body;
     let status = $response.status || $response.statusCode || 200;
-
     const customArg = (typeof $argument === "string" && $argument.trim()) ? $argument.trim().toLowerCase() : "";
     const unlockAllFriends = customArg.includes("all_friends=true") || customArg.includes("gold_all=true");
 
     let vipSet = new Set(BASE_VIP_USERS.map(u => String(u).toLowerCase().trim()));
-
     if (typeof $persistentStore !== "undefined") {
         try {
             const rawVip = $persistentStore.read(VIP_STORE_KEY);
             if (rawVip) {
                 const list = JSON.parse(rawVip);
                 if (Array.isArray(list)) {
-                    for (let id of list) {
-                        if (id) vipSet.add(String(id).toLowerCase().trim());
-                    }
+                    for (let id of list) if (id) vipSet.add(String(id).toLowerCase().trim());
                 }
             }
             const myUid = $persistentStore.read(SELF_UID_KEY);
@@ -112,19 +95,14 @@ else {
 
             function transformNode(node) {
                 if (!node || typeof node !== "object") return;
-
                 if (Array.isArray(node)) {
-                    for (let i = 0; i < node.length; i++) {
-                        transformNode(node[i]);
-                    }
+                    for (let i = 0; i < node.length; i++) transformNode(node[i]);
                     return;
                 }
 
                 const isSelf = ("email" in node || "phone_number" in node || "push_token" in node || "fcm_token" in node || "can_use_filters" in node || "can_use_gold_features" in node);
-
                 if (isSelf) {
                     applyGoldBadge(node);
-                    // Má»Ÿ khÃ³a toÃ n diá»‡n tÃ­nh nÄƒng AI, Sticker vÃ  Filter
                     node.can_use_filters = true;
                     node.can_use_gold_features = true;
                     node.can_generate_filtered_image = true;
@@ -137,47 +115,32 @@ else {
 
                     const uid = String(node.uid || node.user_id || node.id || "").toLowerCase().trim();
                     const username = String(node.username || "").toLowerCase().trim();
-
                     if (typeof $persistentStore !== "undefined") {
                         if (uid) $persistentStore.write(uid, SELF_UID_KEY);
                         if (username) $persistentStore.write(username, SELF_USERNAME_KEY);
                     }
                     if (uid) vipSet.add(uid);
                     if (username) vipSet.add(username);
-                } else {
-                    const isVipFriend = unlockAllFriends || isNodeVip(node, vipSet);
-
-                    if (isVipFriend) {
-                        applyGoldBadge(node);
-                        if (node.user && typeof node.user === "object") {
-                            applyGoldBadge(node.user);
-                        }
-                        if (node.friend && typeof node.friend === "object") {
-                            applyGoldBadge(node.friend);
-                        }
-                    }
+                } else if (unlockAllFriends || isNodeVip(node, vipSet)) {
+                    applyGoldBadge(node);
+                    if (node.user && typeof node.user === "object") applyGoldBadge(node.user);
+                    if (node.friend && typeof node.friend === "object") applyGoldBadge(node.friend);
                 }
 
-                // Gá»¡ toÃ n bá»™ cá» khÃ³a vÃ  che má» do Ä‘Ã²i Gold trÃªn áº£nh, filter, sticker
                 const falseFlags = [
                     "is_locked", "locked", "requires_gold", "require_gold",
                     "gold_only", "is_gold_only", "paywall", "show_paywall",
                     "show_upsell", "upsell", "blurred", "is_blurred", "needs_gold"
                 ];
-                for (let f of falseFlags) {
-                    if (f in node) node[f] = false;
-                }
+                for (let f of falseFlags) if (f in node) node[f] = false;
 
                 const trueFlags = [
                     "can_view", "unlocked", "is_unlocked", "is_free", "free",
                     "can_use_filter", "allowed", "can_use_filters", "can_use_stickers",
                     "sticker_access", "is_available", "enabled"
                 ];
-                for (let t of trueFlags) {
-                    if (t in node) node[t] = true;
-                }
+                for (let t of trueFlags) if (t in node) node[t] = true;
 
-                // Ã‰p má»Ÿ khÃ³a cÃ¡c item sticker/filter cá»¥ thá»ƒ trong danh sÃ¡ch tráº£ vá» cá»§a server
                 if ("item_type" in node || "sticker_id" in node || "filter_id" in node) {
                     node.is_locked = false;
                     node.requires_gold = false;
@@ -209,9 +172,7 @@ else {
 
     $done({
         status: status,
-        headers: Object.assign({}, ($response && $response.headers) || {}, {
-            "content-type": "application/json"
-        }),
+        headers: ($response && $response.headers) || {},
         body: body
     });
 }
