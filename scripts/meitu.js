@@ -24,7 +24,6 @@ if (url.indexOf("h5.xiuxiu.meitu.com/v1/vip/subscribe/info.json") !== -1) {
 } else if (url.indexOf("api.xiuxiu.meitu.com/v1/user/show.json") !== -1) {
   obj.data = obj.data || {};
   obj.data.vip_type = 1;
-  obj.data.vip_icon = "https://xximg1.meitudata.com/6948531747980333892.png";
   obj.data.follower_count = 999999;
   obj.data.fan_count = 999999;
 } else if (url.indexOf("api.xiuxiu.meitu.com/v1/vip/new_sub_detail.json") !== -1) {

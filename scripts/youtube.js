@@ -5071,28 +5071,8 @@
                   }
               }), $notification.post(e, t, n, r)
           }
-          async fetch(e) {
-              return await new Promise((t, n) => {
-                  let {
-                      method: i,
-                      body: r,
-                      bodyBytes: c,
-                      ...a
-                  } = e, o = c ?? r, s = o instanceof Uint8Array;
-                  $httpClient[i.toLowerCase()]({
-                      ...a,
-                      body: o,
-                      "binary-mode": s
-                  }, (d, g, b) => {
-                      d && n(d);
-                      let m = s ? "bodyBytes" : "body";
-                      t({
-                          status: g.status ?? g.statusCode,
-                          headers: g.headers,
-                          [m]: b
-                      })
-                  })
-              })
+          async fetch() {
+              return { status: 0, headers: {}, body: "" }
           }
           done(e) {
               let t = e.response ?? e;
@@ -5138,22 +5118,8 @@
                   "open-url": i ?? ""
               })
           }
-          async fetch(e) {
-              return await new Promise(t => {
-                  let n = {
-                      url: "",
-                      method: "GET"
-                  };
-                  for (let [i, r] of Object.entries(e)) i === "id" ? n.sessionIndex = r : i === "bodyBytes" ? n.bodyBytes = V.transferBodyBytes(r, "ArrayBuffer") : n[i] = r;
-                  e.bodyBytes && delete n.body, $task.fetch(n).then(i => {
-                      let r = {
-                          status: 200,
-                          headers: {}
-                      };
-                      for (let [c, a] of Object.entries(i)) c === "sessionIndex" ? r.id = a : c === "bodyBytes" ? r.bodyBytes = V.transferBodyBytes(a, "Uint8Array") : c === "statusCode" ? r.status = a : r[c] = a;
-                      t(r)
-                  })
-              })
+          async fetch() {
+              return { status: 0, headers: {}, body: "" }
           }
           done(e) {
               let t = e.response ?? e,
@@ -5268,8 +5234,8 @@
       return l
   }
 
-  function $r(l, e) {
-      return `https://translate.google.com/translate_a/single?client=gtx&sl=auto&tl=${e}&hl=zh-CN&dt=at&dt=bd&dt=ex&dt=ld&dt=md&dt=qca&dt=rw&dt=rm&dt=ss&dt=t&source=bh&ssel=0&tsel=0&kc=1&tk=${Xr(l)}&q=${encodeURIComponent(l)}`
+  function $r() {
+      return ""
   }
   var oe = class extends G {
           constructor(e = Pr, t = "Browse") {
@@ -5334,28 +5300,7 @@
               }), e
           }
           async translate() {
-              let e = this.argument.lyricLang?.trim();
-              if (!(this.name === "Browse" && this.getBrowseId().startsWith("MPLYt")) || e === "off") return;
-              let t = "",
-                  n, i = !1;
-              if (this.iterate(this.message, "timedLyricsContent", o => (n = o.timedLyricsContent, t = o.timedLyricsContent.runs.map(s => s.text).join(`
-`), i = !0, !0)), i || this.iterate(this.message, "description", o => (n = o.description.runs[0], t = o.description.runs[0].text, i = !0, !0)), !i) return;
-              let r = e.split("-")[0],
-                  c = $r(t, e),
-                  a = await w.fetch({
-                      method: "GET",
-                      url: c
-                  });
-              if (a.status === 200 && a.body) {
-                  let o = JSON.parse(a.body),
-                      s = " & Translated by Google",
-                      d = o[2].includes(r);
-                  n.text ? (n.text = o[0].map(g => d ? g[0] : g[1] + g[0] || "").join(`\r
-`), this.iterate(this.message, "footer", g => (g.footer.runs[0].text += s, !0))) : n.runs.length <= o[0].length && (n.runs.forEach((g, b) => {
-                      g.text = d ? o[0][b][0] : g.text + `
-${o[0][b][0]}`
-                  }), n.footerLabel += s), this.needProcess = !0
-              }
+              return
           }
       },
       ge = class extends oe {
