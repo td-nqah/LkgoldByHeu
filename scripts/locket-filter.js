@@ -1,4 +1,4 @@
-/* Locket AI Filter Modifier & Gold VIP - CrackAppByHeu */
+/* Locket AI Filter Modifier & Gold VIP - ModulesByHeu */
 
 const VIP_STORE_KEY = "LOCKET_VIP_COMMUNITY";
 const SELF_UID_KEY = "LOCKET_SELF_UID";
