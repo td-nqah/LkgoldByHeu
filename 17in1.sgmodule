@@ -19,9 +19,9 @@ DOMAIN-SUFFIX,crashlytics.com,REJECT
 DOMAIN-SUFFIX,sentry.io,REJECT
 DOMAIN-SUFFIX,adjust.com,REJECT
 DOMAIN-SUFFIX,appsflyer.com,REJECT
-RULE-SET,https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/sgmodule/cloud.sgmodule,REJECT
-RULE-SET,https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/sgmodule/hostvn.sgmodule,REJECT
-RULE-SET,https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/sgmodule/noads.sgmodule,REJECT
+RULE-SET,https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/sgmodule/Cloud.sgmodule,REJECT
+RULE-SET,https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/sgmodule/Hostvn.sgmodule,REJECT
+RULE-SET,https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/sgmodule/Noads.sgmodule,REJECT
 
 [URL Rewrite]
 ^https?:\/\/[\w-]+\.googlevideo\.com\/(?!(dclk_video_ads|videoplayback\?)).+&oad _ reject-200
@@ -44,58 +44,58 @@ http-request ^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\
 
 [Script]
 #Locket Gold & RevenueCat
-LocketGold = type=http-response,pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts$|subscribers\/[^/]+$),requires-body=1,max-size=-1,timeout=60,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/locket.js
-LocketDeleteHeader = type=http-request,pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts|subscribers),timeout=60,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/delete-headercache.js
-LocketRC = type=http-response,pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+,requires-body=1,max-size=-1,timeout=60,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/firebase-config.js
+LocketGold = type=http-response,pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts$|subscribers\/[^/]+$),requires-body=1,max-size=-1,timeout=60,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Locket.js
+LocketDeleteHeader = type=http-request,pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts|subscribers),timeout=60,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Delete-headercache.js
+LocketRC = type=http-response,pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+,requires-body=1,max-size=-1,timeout=60,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Firebase-config.js
 
 #YouTube Premium
-youtube.request = type=http-request,pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|reel\/reel_watch_sequence|get_watch),requires-body=1,max-size=-1,binary-body-mode=1,engine=jsc,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/youtube.js
-youtube.response = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch))(\?(.*))?$,requires-body=1,max-size=-1,binary-body-mode=1,engine={{{script}}},script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/youtube.js,argument="{"lyricLang":"vi","captionLang":"vi","blockUpload":true,"blockImmersive":true,"debug":false}"
+youtube.request = type=http-request,pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|reel\/reel_watch_sequence|get_watch),requires-body=1,max-size=-1,binary-body-mode=1,engine=jsc,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Youtube.js
+youtube.response = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch))(\?(.*))?$,requires-body=1,max-size=-1,binary-body-mode=1,engine={{{script}}},script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Youtube.js,argument="{"lyricLang":"vi","captionLang":"vi","blockUpload":true,"blockImmersive":true,"debug":false}"
 
 #Spotify Premium
-Spotify gabo = type=http-request, pattern=^https:\/\/(.*-spclient\.spotify\.com(:443)?|spclient\.wg\.spotify\.com)\/gabo-receiver-service, script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/spotify-gapo.js, timeout=10
-Spotify search ads = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/browsita\/v.\/browse, script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/spotify-noads.js, requires-body=true, binary-body-mode=true, timeout=10
-Spotify home ads = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/casita\/v.\/home\/, script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/spotify-noads.js, requires-body=true, binary-body-mode=true, timeout=10
-Spotify scroll ads = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/scrollsita\/v.\/scroll\/spotify, script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/spotify-noads.js, requires-body=true, binary-body-mode=true, timeout=10
-Spotify protobuf (local) = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/(bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize)(\?.*)?$, script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/spotify-proto.js, requires-body=true, binary-body-mode=true, timeout=10
-Spotify protobuf (app 9.1.98+ configuration and attributes) = type=http-response, pattern=^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/(?:remote-config-resolver\/v\d+\/configuration|nebula\/v\d+\/configuration\/attributes)(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/spotify-proto.js, requires-body=true, binary-body-mode=true, timeout=10
+Spotify gabo = type=http-request, pattern=^https:\/\/(.*-spclient\.spotify\.com(:443)?|spclient\.wg\.spotify\.com)\/gabo-receiver-service, script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Spotify-gapo.js, timeout=10
+Spotify search ads = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/browsita\/v.\/browse, script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Spotify-noads.js, requires-body=true, binary-body-mode=true, timeout=10
+Spotify home ads = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/casita\/v.\/home\/, script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Spotify-noads.js, requires-body=true, binary-body-mode=true, timeout=10
+Spotify scroll ads = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/scrollsita\/v.\/scroll\/spotify, script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Spotify-noads.js, requires-body=true, binary-body-mode=true, timeout=10
+Spotify protobuf (local) = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/(bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize)(\?.*)?$, script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Spotify-proto.js, requires-body=true, binary-body-mode=true, timeout=10
+Spotify protobuf (app 9.1.98+ configuration and attributes) = type=http-response, pattern=^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/(?:remote-config-resolver\/v\d+\/configuration|nebula\/v\d+\/configuration\/attributes)(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Spotify-proto.js, requires-body=true, binary-body-mode=true, timeout=10
 
 #SoundCloud Go+
-SoundCloud = type=http-response,pattern=https://api-mobile.soundcloud.com/configuration/ios,requires-body=1,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/soundcloud.js
+SoundCloud = type=http-response,pattern=https://api-mobile.soundcloud.com/configuration/ios,requires-body=1,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Soundcloud.js
 
 #VSCO
-VSCO = type=http-response,pattern=^https:\/\/api\.revenuecat\.com\/v1\/subscribers,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/vsco.js
+VSCO = type=http-response,pattern=^https:\/\/api\.revenuecat\.com\/v1\/subscribers,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Vsco.js
 
 #PicsArt
-PicsArt = type=http-request,pattern=^https:\/\/api\.picsart\.com\/gw-v2\/shop\/subscription\/apple\/purchases,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/picsart-V1.js,requires-body=true,timeout=60
-PicsArtStorages = type=http-request,pattern=^https:\/\/api\.picsart\.com\/gw-v2\/cloud-storage\/v1\/me\/storages,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/picsart-V2.js,requires-body=true,timeout=60
+PicsArt = type=http-request,pattern=^https:\/\/api\.picsart\.com\/gw-v2\/shop\/subscription\/apple\/purchases,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Picsart-V1.js,requires-body=true,timeout=60
+PicsArtStorages = type=http-request,pattern=^https:\/\/api\.picsart\.com\/gw-v2\/cloud-storage\/v1\/me\/storages,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Picsart-V2.js,requires-body=true,timeout=60
 
 #Truecaller
-Truecaller = type=http-response,pattern=^https:\/\/premium-[^.]+\.truecaller\.com\/v\d+\/(subscriptions\/status|products\/apple)(\?.*)?$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/truecaller.js
+Truecaller = type=http-response,pattern=^https:\/\/premium-[^.]+\.truecaller\.com\/v\d+\/(subscriptions\/status|products\/apple)(\?.*)?$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Truecaller.js
 
 #Lightroom
-Lightroom = type=http-response,pattern=^https:\/\/photos\.adobe\.io\/v\d\/accounts,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/lightroom.js
+Lightroom = type=http-response,pattern=^https:\/\/photos\.adobe\.io\/v\d\/accounts,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Lightroom.js
 
 #CamScanner
-CamScanner = type=http-response,pattern=^https:\/\/(api|api-cs.*)\.intsig\.net\/purchase\/cs\/query_property\?,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/camscanner.js
+CamScanner = type=http-response,pattern=^https:\/\/(api|api-cs.*)\.intsig\.net\/purchase\/cs\/query_property\?,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Camscanner.js
 
 #BeautyPlus
-BeautyPlus = type=http-response,pattern=^https:\/\/(api\.mr\.pixocial\.com\/v1\/manual_unlock|newbeee-api\.beautyplus\.com\/api\/v1\/asset\/balance),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/beautyplus.js
+BeautyPlus = type=http-response,pattern=^https:\/\/(api\.mr\.pixocial\.com\/v1\/manual_unlock|newbeee-api\.beautyplus\.com\/api\/v1\/asset\/balance),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Beautyplus.js
 
 #Wink
-Wink = type=http-response,pattern=^https?:\/\/api-sub\.meitu\.com\/v2\/user\/vip_info_by_group\.json,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/wink.js
+Wink = type=http-response,pattern=^https?:\/\/api-sub\.meitu\.com\/v2\/user\/vip_info_by_group\.json,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Wink.js
 
 #AdGuard
-AdGuard = type=http-response,pattern=^https?:\/\/mobile-api\.adguard\.org\/api\/.+\/ios_validate_receipt,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/adguard.js
+AdGuard = type=http-response,pattern=^https?:\/\/mobile-api\.adguard\.org\/api\/.+\/ios_validate_receipt,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Adguard.js
 
 #Meitu
-Meitu = type=http-response,pattern=^https?:\/\/(h5|api)\.xiuxiu\.meitu\.com\/v1\/(vip\/(subscribe\/info|new_sub_detail|sub_detail|user_info)|user\/show)\.json,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/meitu.js
+Meitu = type=http-response,pattern=^https?:\/\/(h5|api)\.xiuxiu\.meitu\.com\/v1\/(vip\/(subscribe\/info|new_sub_detail|sub_detail|user_info)|user\/show)\.json,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Meitu.js
 
 #ToonMe
-ToonMe = type=http-response,pattern=^https?:\/\/purchases\.ws\.pho\.to\/api\/v2\/apple\/verifyReceipt,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/toonme.js
+ToonMe = type=http-response,pattern=^https?:\/\/purchases\.ws\.pho\.to\/api\/v2\/apple\/verifyReceipt,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Toonme.js
 
 #SparkMail
-SparkMail = type=http-response,pattern=^https?:\/\/api\.revenuecat\.com\/v1\/(receipts|subscribers\/.{36}|subscribers\/\w{14})$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/spark.js
+SparkMail = type=http-response,pattern=^https?:\/\/api\.revenuecat\.com\/v1\/(receipts|subscribers\/.{36}|subscribers\/\w{14})$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Spark.js
 
 #1Blocker
 1Blocker = type=http-response,pattern=^https:\/\/api\.revenuecat\.com\/v1\/subscribers,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/1blocker.js

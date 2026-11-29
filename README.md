@@ -14,12 +14,12 @@ Các file `.sgmodule` trong repo tương thích với các ứng dụng proxy h�
 
 ## II. Danh sách Module & Tính năng
 
-### 1. `locketgold.sgmodule` — **LocketGoldByHeu**
+### 1. `Locketgold.sgmodule` — **LocketGoldByHeu**
 \- Mở khóa **Locket Gold** (giả lập thuê bao RevenueCat).  
 \- Hỗ trợ quay video **60 giây**.  
 \- Mở khóa các cờ tính năng: đổi icon app, theme camera, khung viền widget, huy hiệu Gold, xem lịch sử lượt xem, caption dài, đăng ảnh từ thư viện, xóa quảng cáo.
 
-### 2. `capcutpro.sgmodule` — **CapCutProByHeu**
+### 2. `Capcutpro.sgmodule` — **CapCutProByHeu**
 \- Mở khóa **CapCut Pro** & **Team Pro**.  
 \- Mở khóa không gian lưu trữ **10TB Cloud**.  
 \- Kích hoạt toàn bộ đặc quyền, hiệu ứng VIP và xuất video không watermark.
@@ -48,8 +48,8 @@ Gói đầy đủ nhất, bao gồm toàn bộ tính năng của `5in1.sgmodule`
 ---
 
 ## III. Link cài đặt nhanh (Shadowrocket)
-\- **Locket Gold:** `https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/locketgold.sgmodule`  
-\- **CapCut Pro:** `https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/capcutpro.sgmodule`  
+\- **Locket Gold:** `https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/Locketgold.sgmodule`  
+\- **CapCut Pro:** `https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/Capcutpro.sgmodule`  
 \- **Combo 5in1:** `https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/5in1.sgmodule`  
 \- **Combo 17in1:** `https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/17in1.sgmodule`  
 \- **Combo 21in1:** `https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/21in1.sgmodule`
