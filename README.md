@@ -48,10 +48,10 @@ Gói đầy đủ nhất, bao gồm toàn bộ tính năng của `5in1.sgmodule`
 ---
 
 ## III. Link cài đặt nhanh (Shadowrocket)
-> **Lưu ý:** Chỉ nên bật **1 module** tại một thời điểm để tránh xung đột. Nhớ bật **HTTPS Decryption (MITM)** và tin cậy chứng chỉ trong Shadowrocket.
-
 \- **Locket Gold:** `https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/locketgold.sgmodule`  
 \- **CapCut Pro:** `https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/capcutpro.sgmodule`  
 \- **Combo 5in1:** `https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/5in1.sgmodule`  
 \- **Combo 17in1:** `https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/17in1.sgmodule`  
 \- **Combo 21in1:** `https://raw.githubusercontent.com/td-nqah/CrackAppByHeu/refs/heads/main/21in1.sgmodule`
+
+> **Lưu ý:** Chỉ nên bật **1 module** tại một thời điểm để tránh xung đột. Nhớ bật **HTTPS Decryption (MITM)** và tin cậy chứng chỉ trong Shadowrocket.
