@@ -10,8 +10,8 @@ DOMAIN-SUFFIX,googleapis.com,DIRECT
 DOMAIN-SUFFIX,cloudfunctions.net,DIRECT
 DOMAIN-SUFFIX,locketcamera.com,DIRECT
 RULE-SET,https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/sgmodule/Cloud.sgmodule,REJECT
-RULE-SET,https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/sgmodule/Hostvn.sgmodule,REJECT
-RULE-SET,https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/sgmodule/Noads.sgmodule,REJECT
+RULE-SET,https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/sgmodule/HostVN.sgmodule,REJECT
+RULE-SET,https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/sgmodule/NoAds.sgmodule,REJECT
 AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,UDP)),REJECT
 AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,UDP)),REJECT
 
@@ -47,37 +47,37 @@ http-request ^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\
 # LocketGold
 revenuecat = type=http-response, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$), script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Locket.js, requires-body=true, max-size=-1, timeout=60
 
-deleteHeader = type=http-request, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers), script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Delete-headercache.js, timeout=60
+deleteHeader = type=http-request, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers), script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Delete-HeaderCache.js, timeout=60
 
-locket_rc = type=http-response, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+, script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Firebase-config.js, requires-body=true, max-size=-1, timeout=60
+locket_rc = type=http-response, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+, script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Firebase-Config.js, requires-body=true, max-size=-1, timeout=60
 
-locket_filter_req = type=http-request,pattern=^https:\/\/api\.locketcamera\.com\/.+,max-size=-1,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Locket-filter.js,timeout=60
-locket_filter_resp = type=http-response,pattern=^https:\/\/api\.locketcamera\.com\/.+,requires-body=true,max-size=-1,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Locket-filter.js,timeout=60
+locket_filter_req = type=http-request,pattern=^https:\/\/api\.locketcamera\.com\/.+,max-size=-1,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Locket-Filter.js,timeout=60
+locket_filter_resp = type=http-response,pattern=^https:\/\/api\.locketcamera\.com\/.+,requires-body=true,max-size=-1,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Locket-Filter.js,timeout=60
 
 #Youtube Premium (Search|Play Page|Short Video ||| PiP|Background Play)
 #hostname = *.googlevideo.com, youtubei.googleapis.com
-youtube.request = type=http-request,pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|reel\/reel_watch_sequence|get_watch),requires-body=1,max-size=-1,binary-body-mode=1,engine=jsc,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Youtube.js
-youtube.response = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch))(\?(.*))?$,requires-body=1,max-size=-1,binary-body-mode=1,engine={{{script}}},script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Youtube.js,argument="{"lyricLang":"vi","captionLang":"vi","blockUpload":true,"blockImmersive":true,"debug":false}"
+youtube.request = type=http-request,pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|reel\/reel_watch_sequence|get_watch),requires-body=1,max-size=-1,binary-body-mode=1,engine=jsc,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/YouTube.js
+youtube.response = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch))(\?(.*))?$,requires-body=1,max-size=-1,binary-body-mode=1,engine={{{script}}},script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/YouTube.js,argument="{"lyricLang":"vi","captionLang":"vi","blockUpload":true,"blockImmersive":true,"debug":false}"
 #************************************#
 
 #Spotify Premium
-Spotify gabo = type=http-request, pattern=^https:\/\/(.*-spclient\.spotify\.com(:443)?|spclient\.wg\.spotify\.com)\/gabo-receiver-service, script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Spotify-gapo.js, timeout=10
-Spotify search ads = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/browsita\/v.\/browse, script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Spotify-noads.js, requires-body=true, binary-body-mode=true, timeout=10
-Spotify home ads = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/casita\/v.\/home\/, script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Spotify-noads.js, requires-body=true, binary-body-mode=true, timeout=10
-Spotify scroll ads = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/scrollsita\/v.\/scroll\/spotify, script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Spotify-noads.js, requires-body=true, binary-body-mode=true, timeout=10
-{{{spot_remote_config}}}Spotify protobuf (remote) = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/(bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize)(\?.*)?$, script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Spotify-proto.js, requires-body=true, binary-body-mode=true, timeout=10
-Spotify protobuf (local) = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/(bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize)(\?.*)?$, script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Spotify-proto.js, requires-body=true, binary-body-mode=true, timeout=10
-Spotify protobuf (app 9.1.98+ configuration and attributes) = type=http-response, pattern=^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/(?:remote-config-resolver\/v\d+\/configuration|nebula\/v\d+\/configuration\/attributes)(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Spotify-proto.js, requires-body=true, binary-body-mode=true, timeout=10
+Spotify gabo = type=http-request, pattern=^https:\/\/(.*-spclient\.spotify\.com(:443)?|spclient\.wg\.spotify\.com)\/gabo-receiver-service, script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Spotify-Gapo.js, timeout=10
+Spotify search ads = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/browsita\/v.\/browse, script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Spotify-NoAds.js, requires-body=true, binary-body-mode=true, timeout=10
+Spotify home ads = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/casita\/v.\/home\/, script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Spotify-NoAds.js, requires-body=true, binary-body-mode=true, timeout=10
+Spotify scroll ads = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/scrollsita\/v.\/scroll\/spotify, script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Spotify-NoAds.js, requires-body=true, binary-body-mode=true, timeout=10
+{{{spot_remote_config}}}Spotify protobuf (remote) = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/(bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize)(\?.*)?$, script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Spotify-Proto.js, requires-body=true, binary-body-mode=true, timeout=10
+Spotify protobuf (local) = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/(bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize)(\?.*)?$, script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Spotify-Proto.js, requires-body=true, binary-body-mode=true, timeout=10
+Spotify protobuf (app 9.1.98+ configuration and attributes) = type=http-response, pattern=^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/(?:remote-config-resolver\/v\d+\/configuration|nebula\/v\d+\/configuration\/attributes)(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Spotify-Proto.js, requires-body=true, binary-body-mode=true, timeout=10
 
 #SoundCloudGo+
 #hostname= api-mobile.soundcloud.com
-SoundCloudGo+ = type=http-response,pattern=https://api-mobile.soundcloud.com/configuration/ios,requires-body=1,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Soundcloud.js
+SoundCloudGo+ = type=http-response,pattern=https://api-mobile.soundcloud.com/configuration/ios,requires-body=1,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/SoundCloud.js
 #************************************#
 
 #PicsArt
 #hostname = api.picsart.com
-PicsArt = type=http-request,pattern=^https:\/\/api\.picsart\.com\/gw-v2\/shop\/subscription\/apple\/purchases,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Picsart-V1.js,requires-body=true,timeout=60
-PicsArtStorages = type=http-request,pattern=^https:\/\/api\.picsart\.com\/gw-v2\/cloud-storage\/v1\/me\/storages,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Picsart-V2.js,requires-body=true,timeout=60
+PicsArt = type=http-request,pattern=^https:\/\/api\.picsart\.com\/gw-v2\/shop\/subscription\/apple\/purchases,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/PicsArt-V1.js,requires-body=true,timeout=60
+PicsArtStorages = type=http-request,pattern=^https:\/\/api\.picsart\.com\/gw-v2\/cloud-storage\/v1\/me\/storages,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/PicsArt-V2.js,requires-body=true,timeout=60
 #************************************#
 
 [MITM]
