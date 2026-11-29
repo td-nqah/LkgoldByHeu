@@ -54,11 +54,31 @@ Gói đầy đủ nhất, bao gồm toàn bộ tính năng của `5in1.sgmodule`
 
 ---
 
-## III. Link cài đặt nhanh (Shadowrocket)
-\- **Locket Gold:** `https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/Locketgold.sgmodule`  
-\- **CapCut Pro:** `https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/Capcutpro.sgmodule`  
-\- **Combo 5in1:** `https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/5in1.sgmodule`  
-\- **Combo 17in1:** `https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/17in1.sgmodule`  
-\- **Combo 21in1:** `https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/21in1.sgmodule`
+## III. Cài đặt nhanh
+
+\- **Locket Gold:**
+```text
+https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/Locketgold.sgmodule
+```
+\- **Locket Test (Bản nhẹ):**
+```text
+https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/LocketTest.sgmodule
+```
+\- **CapCut Pro:**
+```text
+https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/Capcutpro.sgmodule
+```
+\- **Combo 5in1:**
+```text
+https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/5in1.sgmodule
+```
+\- **Combo 17in1:**
+```text
+https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/17in1.sgmodule
+```
+\- **Combo 21in1:**
+```text
+https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/21in1.sgmodule
+```
 
 > **Lưu ý:** Chỉ nên bật **1 module** tại một thời điểm để tránh xung đột. Nhớ bật **HTTPS Decryption (MITM)** và tin cậy chứng chỉ trong Shadowrocket.
