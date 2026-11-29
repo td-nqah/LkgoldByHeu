@@ -15,7 +15,7 @@ if (!obj || typeof obj !== "object") {
   obj = {};
 }
 obj.Attention = "Chúc mừng bạn! Vui lòng không bán hoặc chia sẻ cho người khác!";
-var minhhiep08 = {
+var locketGoldSub = {
       auto_resume_date: null,
       display_name: "locket_1600_1y",
       is_sandbox: true,
@@ -57,7 +57,7 @@ const subKeys = [
   "camera_filters"
 ];
 subKeys.forEach(function(k) {
-  obj.subscriber.subscriptions[k] = minhhiep08;
+  obj.subscriber.subscriptions[k] = locketGoldSub;
 });
 
 const entKeys = [

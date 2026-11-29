@@ -1406,10 +1406,10 @@ Object.assign(obj.entries, {
                 ]
         },
         {
-                "section": "🎨 Decorative by andanh447",
+                "section": "🎨 Decorative by LocketGoldByHeu",
                 "items": [
                         {
-                                "overlay_id": "caption:andanh447",
+                                "overlay_id": "caption:LocketGoldByHeu",
                                 "source": "remote",
                                 "caption": {
                                         "background": {
@@ -1420,7 +1420,7 @@ Object.assign(obj.entries, {
                                                 ]
                                         },
                                         "max_lines": 1,
-                                        "text": "💻 MinhHiep08",
+                                        "text": "💻 LocketGoldByHeu",
                                         "text_color": "#183153",
                                         "type": "static_content"
                                 }

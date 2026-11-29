@@ -1,5 +1,5 @@
 /***********************************************
-> deleteHeader by andanh447
+> deleteHeader by LocketGoldByHeu
 ***********************************************/
 
 const version = 'V1.0.2';
