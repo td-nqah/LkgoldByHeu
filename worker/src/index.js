@@ -76,12 +76,19 @@ export default {
         frameImg.free();
         resizedFrame.free();
 
-        // Chuyển ảnh kết quả sang base64 data URI (tránh lỗi caches.default không hoạt động trên *.workers.dev)
-        let bin = "";
-        for (let i = 0; i < outBytes.length; i += 8192) {
-          bin += String.fromCharCode(...outBytes.subarray(i, i + 8192));
+        // Upload ảnh đã ghép lên Litterbox (link https:// thật, tự xóa sau 1h, tránh lỗi data URI & caches.default)
+        const form = new FormData();
+        form.append("reqtype", "fileupload");
+        form.append("time", "1h");
+        form.append("fileToUpload", new Blob([outBytes], { type: "image/png" }), "filtered.png");
+        const upRes = await fetch("https://litterbox.catbox.moe/resources/internals/api.php", {
+          method: "POST",
+          body: form,
+        });
+        if (!upRes.ok) {
+          return jsonResponse({ error: "Upload failed: " + upRes.status }, 502);
         }
-        const imgUrl = `data:image/png;base64,${btoa(bin)}`;
+        const imgUrl = (await upRes.text()).trim();
 
         return jsonResponse({
           ok: true,

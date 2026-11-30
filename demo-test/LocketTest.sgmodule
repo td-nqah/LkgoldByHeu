@@ -1,5 +1,5 @@
 ﻿#!name=LocketTest
-#!desc=Update: 30/11 - 13h38
+#!desc=Update: 30/11 - 19h34
 #!author=ModulesByHeu
 #!system=ios
 
@@ -34,7 +34,7 @@ deleteHeader_RC = type=http-request,pattern=^https?:\/\/(api|rc-backup)\.revenue
 deleteHeader_Firebase = type=http-request,pattern=^https?:\/\/.*firebaseremoteconfig.*\.googleapis\.com\/v1\/projects\/locket-4252a\/.+,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/scripts/Delete-HeaderCache.js,timeout=60
 revenuecat = type=http-response,pattern=^https:\/\/(api|rc-backup)\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$),script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/demo-test/Locket-Test.js,requires-body=true,max-size=-1,timeout=60
 locket_rc = type=http-response,pattern=^https:\/\/.*firebaseremoteconfig.*\.googleapis\.com\/v1\/projects\/locket-4252a\/.+,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/demo-test/Firebase-Config-Test.js,requires-body=true,max-size=-1,timeout=60
-locket_filter_req = type=http-request,pattern=^https:\/\/api\.locketcamera\.com\/.+,max-size=-1,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/demo-test/Locket-Filter-Test.js,timeout=60
+locket_filter_req = type=http-request,pattern=^https:\/\/api\.locketcamera\.com\/(?!generateFilteredImage).+,max-size=-1,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/demo-test/Locket-Filter-Test.js,timeout=60
 locket_filter_resp = type=http-response,pattern=^https:\/\/api\.locketcamera\.com\/.+,requires-body=true,max-size=-1,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/demo-test/Locket-Filter-Test.js,timeout=60
 
 [Host]
