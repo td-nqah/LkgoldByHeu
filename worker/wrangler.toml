@@ -2,3 +2,7 @@ name = "locket-photobooth-worker"
 main = "src/index.js"
 compatibility_date = "2024-11-01"
 compatibility_flags = ["nodejs_compat"]
+
+[[kv_namespaces]]
+binding = "PHOTOBOOTH_KV"
+id = "dc74e4fdbe5d44c697fee0a32cb731fa"

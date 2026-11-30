@@ -10,9 +10,16 @@ obj = {};
 }
 obj.state = "UPDATE";
 obj.templateVersion = String(Date.now());
+obj.appName = "com.locket.Locket";
 obj.entries = obj.entries || {};
 obj.entries.cache_ttl_seconds = "0";
 obj.entries.client_cache_ttl_sec = "0";
+obj.entries.gold_subscription_override = "true";
+obj.entries.android_gold_subscription_override = "true";
+obj.entries.is_gold = "true";
+obj.entries.has_gold = "true";
+obj.entries.gold_active = "true";
+obj.entries.v2_refresh = "true";
 Object.assign(obj.entries, {
 feature_gates: JSON.stringify({
 app_icon_picker: "enabled",
@@ -3617,8 +3624,15 @@ overlay_items: JSON.stringify([
 }
 ])
 });
+var respHeaders = Object.assign({}, (typeof $response !== "undefined" && $response && $response.headers) || {});
+["Content-Encoding", "content-encoding", "Content-Length", "content-length", "Transfer-Encoding", "transfer-encoding", "ETag", "etag"].forEach(function(h) {
+  delete respHeaders[h];
+});
+respHeaders["Content-Type"] = "application/json; charset=utf-8";
 $done({
-body: JSON.stringify(obj)
+  status: 200,
+  headers: respHeaders,
+  body: JSON.stringify(obj)
 });
 
 

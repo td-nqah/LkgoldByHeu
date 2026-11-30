@@ -1,4 +1,4 @@
-﻿/* Locket AI Filter Modifier & Gold VIP - ModulesByHeu */
+/* Locket AI Filter Modifier & Gold VIP - ModulesByHeu */
 
 const VIP_STORE_KEY = "LOCKET_VIP_COMMUNITY";
 const SELF_UID_KEY = "LOCKET_SELF_UID";
@@ -309,10 +309,9 @@ else if (reqUrl.includes("getFilters") || reqUrl.includes("createFilter")) {
         } catch (e) {}
     }
 
-    $done({
-        status: status,
-        headers: ($response && $response.headers) || {},
-        body: body
-    });
+    var cleanHeaders = Object.assign({}, ($response && $response.headers) || {});
+    ["Content-Encoding", "content-encoding", "Content-Length", "content-length", "Transfer-Encoding", "transfer-encoding", "ETag", "etag"].forEach(function (h) { delete cleanHeaders[h]; });
+    cleanHeaders["Content-Type"] = "application/json; charset=utf-8";
+    $done({ status: status, headers: cleanHeaders, body: body });
 }
 

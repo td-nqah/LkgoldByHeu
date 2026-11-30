@@ -6,61 +6,133 @@ function jsonResponse(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
-      "Content-Type": "application/json",
+      "Content-Type": "application/json; charset=utf-8",
       "Access-Control-Allow-Origin": "*",
     },
   });
 }
 
 function decodeBase64ToBytes(b64) {
-  const clean = b64.replace(/^data:image\/\w+;base64,/, "");
+  const clean = String(b64).replace(/^data:image\/[\w+.-]+;base64,/, "").replace(/\s+/g, "");
   const bin = atob(clean);
   const bytes = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
   return bytes;
 }
 
+function pickFirstString(...vals) {
+  for (const v of vals) {
+    if (typeof v === "string" && v.trim()) return v.trim();
+  }
+  return "";
+}
+
+function extractImageSource(data) {
+  const ref0 = Array.isArray(data.reference_images) && data.reference_images.length ? data.reference_images[0] : null;
+  const refUrl = ref0 && typeof ref0 === "object" ? pickFirstString(ref0.url, ref0.imageUrl, ref0.image_url) : (typeof ref0 === "string" && ref0.startsWith("http") ? ref0 : "");
+  const refB64 = ref0 && typeof ref0 === "object" ? pickFirstString(ref0.base64, ref0.image_base64, ref0.data) : "";
+
+  const srcImageUrl = pickFirstString(
+    data.image_url, data.imageUrl, data.photo_url, data.photoUrl,
+    data.input_image_url, data.inputImageUrl, data.source_image_url, data.sourceImageUrl,
+    data.original_image_url, data.originalImageUrl, data.media_url, data.mediaUrl,
+    data.url, refUrl
+  );
+  const srcBase64 = pickFirstString(
+    data.image_base64, data.imageBase64, data.photo_base64, data.photoBase64,
+    data.image_data, data.imageData, data.base64, data.image, data.photo, refB64
+  );
+  return { srcImageUrl, srcBase64 };
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
-    // 1. Phục vụ ảnh đã ghép từ Cloudflare Cache
-    if (request.method === "GET" && url.pathname.startsWith("/img/")) {
-      const cache = caches.default;
-      const cached = await cache.match(request);
-      if (cached) return cached;
-      return new Response("Not Found", { status: 404 });
+    // 1. Phục vụ ảnh đã ghép từ Cloudflare KV (hỗ trợ cả GET và HEAD)
+    if ((request.method === "GET" || request.method === "HEAD") && url.pathname.startsWith("/img/")) {
+      const key = url.pathname.slice(5);
+      if (!key || !env.PHOTOBOOTH_KV) return new Response("Not Found", { status: 404 });
+      const { value, metadata } = await env.PHOTOBOOTH_KV.getWithMetadata(`img:${key}`, { type: "arrayBuffer" });
+      if (!value) return new Response("Not Found", { status: 404 });
+      return new Response(request.method === "HEAD" ? null : value, {
+        status: 200,
+        headers: {
+          "Content-Type": (metadata && metadata.contentType) || "image/jpeg",
+          "Content-Length": String(value.byteLength),
+          "Cache-Control": "public, max-age=3600",
+          "Access-Control-Allow-Origin": "*",
+        },
+      });
+    }
+
+    // Endpoint kiểm tra chẩn đoán (chỉ metadata, không chứa ảnh)
+    if (request.method === "GET" && url.pathname === "/debug") {
+      if (!env.PHOTOBOOTH_KV) return jsonResponse({ error: "No KV" }, 500);
+      const last = await env.PHOTOBOOTH_KV.get("debug:last", { type: "json" });
+      return jsonResponse({ last: last || null });
     }
 
     // 2. Xử lý generateFilteredImage
     if (request.method === "POST" && url.pathname === "/generateFilteredImage") {
       try {
-        const body = await request.json().catch(() => ({}));
-        const data = body.data || body;
-        const frameId = data.filter_id || data.prompt || data.frame_name;
-        const overlayUrl = data.overlay_image_url || (frameId ? `${GITHUB_ASSETS_BASE}${frameId}.png` : null);
-        const srcImageUrl = data.image_url || data.imageUrl || data.photo_url;
-        const srcBase64 = data.image_base64 || data.image || data.photo;
-        console.log("REQ_KEYS:", Object.keys(data), "frameId:", frameId, "hasImg:", !!(srcImageUrl || srcBase64), "prompt:", String(data.prompt || "").slice(0, 80));
+        const rawText = await request.text();
+        let body = {};
+        try { body = JSON.parse(rawText || "{}"); } catch (_) { body = {}; }
+        const data = (body && typeof body.data === "object" && body.data !== null) ? body.data : body;
 
-        if (!overlayUrl || (!srcImageUrl && !srcBase64)) {
-          return jsonResponse({ result: { status: "success" }, status: "success" });
+        const filterObj = (data.filter && typeof data.filter === "object") ? data.filter : {};
+        const frameId = pickFirstString(
+          data.filter_id, data.filterId, data.frame_id, data.frameId,
+          data.frame_name, data.frameName, data.prompt, data.uid, data.id,
+          filterObj.id, filterObj.uid, filterObj.prompt
+        );
+        const overlayUrl = pickFirstString(
+          data.overlay_image_url, data.overlayImageUrl, data.overlayImageURL,
+          data.overlay_url, data.overlayUrl, data.frame_url, data.frameUrl,
+          filterObj.overlayImageUrl, filterObj.overlayImageURL, filterObj.imageUrl
+        ) || (frameId ? `${GITHUB_ASSETS_BASE}${encodeURIComponent(frameId)}.png` : "");
+
+        const { srcImageUrl, srcBase64 } = extractImageSource(data);
+
+        const debugInfo = {
+          ts: new Date().toISOString(),
+          topKeys: Object.keys(body || {}),
+          dataKeys: Object.keys(data || {}),
+          frameId,
+          overlayUrl,
+          hasSrcUrl: !!srcImageUrl,
+          hasSrcBase64: !!srcBase64,
+          srcBase64Len: srcBase64 ? srcBase64.length : 0,
+        };
+        if (env.PHOTOBOOTH_KV) {
+          ctx.waitUntil(env.PHOTOBOOTH_KV.put("debug:last", JSON.stringify(debugInfo), { expirationTtl: 3600 }));
         }
 
-        // Tải ảnh gốc & ảnh khung song song (fallback sang locket.dinhduyvinh.tech nếu repo chưa có)
+        if (!overlayUrl || (!srcImageUrl && !srcBase64)) {
+          return jsonResponse({
+            error: "Missing overlayUrl or source image",
+            debug: debugInfo,
+          }, 400);
+        }
+
+        // Tải ảnh gốc & ảnh khung song song
         let [imgBytes, frameRes] = await Promise.all([
           srcBase64
             ? Promise.resolve(decodeBase64ToBytes(srcBase64))
-            : fetch(srcImageUrl).then((r) => r.arrayBuffer()).then((b) => new Uint8Array(b)),
+            : fetch(srcImageUrl).then(async (r) => {
+                if (!r.ok) throw new Error(`Source image HTTP ${r.status}`);
+                return new Uint8Array(await r.arrayBuffer());
+              }),
           fetch(overlayUrl),
         ]);
 
-        if (!frameRes.ok && frameId && !data.overlay_image_url) {
-          frameRes = await fetch(`https://locket.dinhduyvinh.tech/images/${frameId}.png`);
+        if (!frameRes.ok && frameId) {
+          frameRes = await fetch(`https://locket.dinhduyvinh.tech/images/${encodeURIComponent(frameId)}.png`);
         }
 
         if (!frameRes.ok) {
-          return jsonResponse({ error: "Frame not found" }, 404);
+          return jsonResponse({ error: `Frame not found (${frameRes.status})`, frameId, overlayUrl }, 404);
         }
         const frameBytes = new Uint8Array(await frameRes.arrayBuffer());
 
@@ -71,24 +143,30 @@ export default {
         const resizedFrame = resize(frameImg, baseImg.get_width(), baseImg.get_height(), SamplingFilter.Lanczos3);
         watermark(baseImg, resizedFrame, 0n, 0n);
 
-        const outBytes = baseImg.get_bytes();
+        let outBytes;
+        let ext = "jpg";
+        let contentType = "image/jpeg";
+        try {
+          outBytes = baseImg.get_bytes_jpeg(92);
+        } catch (_) {
+          outBytes = baseImg.get_bytes();
+          ext = "png";
+          contentType = "image/png";
+        }
         baseImg.free();
         frameImg.free();
         resizedFrame.free();
 
-        // Upload ảnh đã ghép lên Litterbox (link https:// thật, tự xóa sau 1h, tránh lỗi data URI & caches.default)
-        const form = new FormData();
-        form.append("reqtype", "fileupload");
-        form.append("time", "1h");
-        form.append("fileToUpload", new Blob([outBytes], { type: "image/png" }), "filtered.png");
-        const upRes = await fetch("https://litterbox.catbox.moe/resources/internals/api.php", {
-          method: "POST",
-          body: form,
-        });
-        if (!upRes.ok) {
-          return jsonResponse({ error: "Upload failed: " + upRes.status }, 502);
+        // Lưu trực tiếp vào Cloudflare KV (tự xóa sau 1h, không phụ thuộc host ngoài)
+        if (!env.PHOTOBOOTH_KV) {
+          return jsonResponse({ error: "PHOTOBOOTH_KV binding missing" }, 500);
         }
-        const imgUrl = (await upRes.text()).trim();
+        const imgKey = `${crypto.randomUUID()}.${ext}`;
+        await env.PHOTOBOOTH_KV.put(`img:${imgKey}`, outBytes, {
+          expirationTtl: 3600,
+          metadata: { contentType },
+        });
+        const imgUrl = `${url.origin}/img/${imgKey}`;
 
         return jsonResponse({
           result: {
@@ -126,7 +204,7 @@ export default {
           status: 200,
         });
       } catch (err) {
-        return jsonResponse({ error: err.message }, 500);
+        return jsonResponse({ error: err.message || String(err) }, 500);
       }
     }
 
