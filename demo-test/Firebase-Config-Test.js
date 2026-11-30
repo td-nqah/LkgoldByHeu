@@ -1,4 +1,4 @@
-﻿var ua = (typeof $request !== "undefined" && $request && $request.headers) ? ($request.headers["User-Agent"] || $request.headers["user-agent"] || "") : "";
+var ua = (typeof $request !== "undefined" && $request && $request.headers) ? ($request.headers["User-Agent"] || $request.headers["user-agent"] || "") : "";
 var obj = {};
 try {
 obj = JSON.parse($response.body);
@@ -229,26 +229,26 @@ friends_sheet_locket_count_config: JSON.stringify({
 items: [
 { threshold: 0, icon_name: "heart" },
 { threshold: 1, icon_name: "heart.fill" },
-{ threshold: 10, emoji: "ðŸ¤" },
-{ threshold: 100, emoji: "ðŸ’›" },
-{ threshold: 500, emoji: "â¤ï¸â€ðŸ”¥" },
-{ threshold: 1000, emoji: "ðŸŒŸðŸ«¶ðŸŒŸ" },
-{ threshold: 2000, emoji: "âœ¨ðŸ’Ÿâœ¨" },
-{ threshold: 5000, emoji: "âš¡ï¸ðŸ˜µâ€ðŸ’«âš¡" },
-{ threshold: 10000, emoji: "âœ¨âš¡ï¸ðŸ˜±âš¡âœ¨" }
+{ threshold: 10, emoji: "🤍" },
+{ threshold: 100, emoji: "💛" },
+{ threshold: 500, emoji: "❤️‍🔥" },
+{ threshold: 1000, emoji: "🌟🫶🌟" },
+{ threshold: 2000, emoji: "✨💟✨" },
+{ threshold: 5000, emoji: "⚡️😵‍💫⚡" },
+{ threshold: 10000, emoji: "✨⚡️😱⚡✨" }
 ]
 }),
 friend_locket_count_config: JSON.stringify({
 items: [
 { threshold: 0, icon_name: "heart" },
 { threshold: 1, icon_name: "heart.fill" },
-{ threshold: 10, emoji: "ðŸ¤" },
-{ threshold: 100, emoji: "ðŸ’›" },
-{ threshold: 500, emoji: "â¤ï¸â€ðŸ”¥" },
-{ threshold: 1000, emoji: "âœ¨ðŸ’—âœ¨" },
-{ threshold: 2000, emoji: "âœ¨ï¸â­ï¸âœ¨" },
-{ threshold: 5000, emoji: "âœ¨ðŸ’Žâœ¨" },
-{ threshold: 10000, emoji: "âœ¨ðŸ”ðŸ’›âœ¨" }
+{ threshold: 10, emoji: "🤍" },
+{ threshold: 100, emoji: "💛" },
+{ threshold: 500, emoji: "❤️‍🔥" },
+{ threshold: 1000, emoji: "✨💗✨" },
+{ threshold: 2000, emoji: "✨️⭐️✨" },
+{ threshold: 5000, emoji: "✨💎✨" },
+{ threshold: 10000, emoji: "✨🔐💛✨" }
 ]
 }),
 new_friends_monitoring_enabled: "true",
@@ -333,7 +333,7 @@ default_style: "royal_gold_vip",
 styles: [
 {
 id: "royal_gold_vip",
-name: "ðŸ‘‘ VIP Royal Gold",
+name: "👑 VIP Royal Gold",
 border_style: "ornate_gold",
 crown_badge: true,
 badge_text: "VIP",
@@ -344,7 +344,7 @@ overlay_asset: "royal_crown_frame"
 },
 {
 id: "verified_blue_vip",
-name: "ðŸ’Ž TÃ­ch Xanh Verified VIP",
+name: "💎 Tích Xanh Verified VIP",
 border_style: "ornate_gold",
 crown_badge: true,
 badge_text: "VERIFIED",
@@ -450,540 +450,8 @@ overlay_dynamic_captions: JSON.stringify([
 "good_morning", "goodnight", "ootd", "miss_you", "custom", "phunu_2010", "halloween_2026"
 ]),
 overlay_items: JSON.stringify([
-{"section": "📸 Photobooth Test", "items": [{
-"overlay_id": "test_pb_1",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/1-WUpuku-NFzo-MMY6-JQMi-TKJX3-CD4alj-TTi-NTL2an-LVTzaj6-Ng-MPtx64-V7u-GDf-M9-S9-Hur.png",
-"caption": { "text": "1 WUpuku NFzo MMY6 JQMi TKJX3 CD4alj TTi NTL2an LVTzaj6 Ng MPtx64 V7u GDf M9 S9 Hur" }
-},
 {
-"overlay_id": "test_pb_2",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/2a-Obo-R5x-JOh-Wr9a-VXI9q-Pe2-LJXTgr3el-Ar-Vlarj-M-1.png",
-"caption": { "text": "2a Obo R5x JOh Wr9a VXI9q Pe2 LJXTgr3el Ar Vlarj M 1" }
-},
-{
-"overlay_id": "test_pb_3",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/2a-Obo-R9r-Jm-Snkzsux2vxzo2m-VOy-EVM5-TFU01-V4r2.png",
-"caption": { "text": "2a Obo R9r Jm Snkzsux2vxzo2m VOy EVM5 TFU01 V4r2" }
-},
-{
-"overlay_id": "test_pb_4",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/2a-Obo-R9r-Jmf0-IWio-Ucl-NWd-Ez1m-EGMBi-WW8-Hn-Xc24.png",
-"caption": { "text": "2a Obo R9r Jmf0 IWio Ucl NWd Ez1m EGMBi WW8 Hn Xc24" }
-},
-{
-"overlay_id": "test_pb_5",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/2a-Obo-R9r-Jmq1r-PJKvy-N3j-LZt-Hc-Hdg9-Mq-Bcs9-Xsci.png",
-"caption": { "text": "2a Obo R9r Jmq1r PJKvy N3j LZt Hc Hdg9 Mq Bcs9 Xsci" }
-},
-{
-"overlay_id": "test_pb_6",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/2a-Obo-R9r-Jn3-Wg3-Dk5-P2m7-IMegj7-Qq-Bar0z-Ow-TNVg.png",
-"caption": { "text": "2a Obo R9r Jn3 Wg3 Dk5 P2m7 IMegj7 Qq Bar0z Ow TNVg" }
-},
-{
-"overlay_id": "test_pb_7",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/2a-Obo-RA5-NBd-Mdaa472y-Mui-Ickpq-BGa-JFgz-U7-MUoi.png",
-"caption": { "text": "2a Obo RA5 NBd Mdaa472y Mui Ickpq BGa JFgz U7 MUoi" }
-},
-{
-"overlay_id": "test_pb_8",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/2a-Obo-RA5-NBd-Mdaa472y-Mui-OS6-Iwyv-SH9-SEDNJCCm.png",
-"caption": { "text": "2a Obo RA5 NBd Mdaa472y Mui OS6 Iwyv SH9 SEDNJCCm" }
-},
-{
-"overlay_id": "test_pb_9",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/2a-Obo-RA5-NBhien68z5z-Zc8-BIa8ze0vp-Lw5-X92f-BI.png",
-"caption": { "text": "2a Obo RA5 NBhien68z5z Zc8 BIa8ze0vp Lw5 X92f BI" }
-},
-{
-"overlay_id": "test_pb_10",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/2a-Obo-RA5-NBRA63k-AZT8x-Nt5pvgjsd-Lxuw-Ga-OQCq8.png",
-"caption": { "text": "2a Obo RA5 NBRA63k AZT8x Nt5pvgjsd Lxuw Ga OQCq8" }
-},
-{
-"overlay_id": "test_pb_11",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/2a-Obo-RA5-NBT0-Qfzz-EEDw3j-Jk-X3-Sxr-DH5wb0pxpq4.png",
-"caption": { "text": "2a Obo RA5 NBT0 Qfzz EEDw3j Jk X3 Sxr DH5wb0pxpq4" }
-},
-{
-"overlay_id": "test_pb_12",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/2a-Obo-RB6b1l-JJ7q-PDQF6t-Qo7-Erft-ZLm-Fi-Bcpkt-UW-1.png",
-"caption": { "text": "2a Obo RB6b1l JJ7q PDQF6t Qo7 Erft ZLm Fi Bcpkt UW 1" }
-},
-{
-"overlay_id": "test_pb_13",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/2a-Obo-RBd-Wuz-KPe-KPl-T4-Boec3-B6tc4-QAMTg-YUPd2-G.png",
-"caption": { "text": "2a Obo RBd Wuz KPe KPl T4 Boec3 B6tc4 QAMTg YUPd2 G" }
-},
-{
-"overlay_id": "test_pb_14",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/2a-Obo-RBd-Wuz5oig8k-Dp2kd-P6-T5k7o7-Du0tg-UQHTc.png",
-"caption": { "text": "2a Obo RBd Wuz5oig8k Dp2kd P6 T5k7o7 Du0tg UQHTc" }
-},
-{
-"overlay_id": "test_pb_15",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/2a-Obo-RCy9xht-EP7-Mq4m-OYa-Lv-PMEML0-GZi-Ef5-Qeh-M.png",
-"caption": { "text": "2a Obo RCy9xht EP7 Mq4m OYa Lv PMEML0 GZi Ef5 Qeh M" }
-},
-{
-"overlay_id": "test_pb_16",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/3ce9ab73-5c96-4b78-b9a1-b0117a68a33d.png",
-"caption": { "text": "3ce9ab73 5c96 4b78 b9a1 b0117a68a33d" }
-},
-{
-"overlay_id": "test_pb_17",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/a2c7d720-f81f-4b0b-ab64-c59f99f967ed.png",
-"caption": { "text": "a2c7d720 f81f 4b0b ab64 c59f99f967ed" }
-},
-{
-"overlay_id": "test_pb_18",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/anh-7-red-madrid-1.png",
-"caption": { "text": "anh 7 red madrid 1" }
-},
-{
-"overlay_id": "test_pb_19",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/ben-10-1.png",
-"caption": { "text": "ben 10 1" }
-},
-{
-"overlay_id": "test_pb_20",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/Cristiano-Ronaldo-1.png",
-"caption": { "text": "Cristiano Ronaldo 1" }
-},
-{
-"overlay_id": "test_pb_21",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/DORAEMON-1.png",
-"caption": { "text": "DORAEMON 1" }
-},
-{
-"overlay_id": "test_pb_22",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/frame_ba_khi.png",
-"caption": { "text": "frame ba khi" }
-},
-{
-"overlay_id": "test_pb_23",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/hello-kitty-sieeu-cute-1.png",
-"caption": { "text": "hello kitty sieeu cute 1" }
-},
-{
-"overlay_id": "test_pb_24",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/hom_nay_an_gi.png",
-"caption": { "text": "hom nay an gi" }
-},
-{
-"overlay_id": "test_pb_25",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/HONGNHU.png",
-"caption": { "text": "HONGNHU" }
-},
-{
-"overlay_id": "test_pb_26",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/ig.png",
-"caption": { "text": "ig" }
-},
-{
-"overlay_id": "test_pb_27",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/khung-ins.png",
-"caption": { "text": "khung ins" }
-},
-{
-"overlay_id": "test_pb_28",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/khung_anh_o_kitty_v_sao.png",
-"caption": { "text": "khung anh o kitty v sao" }
-},
-{
-"overlay_id": "test_pb_29",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/khung_doraemon_shinchan_kitty.png",
-"caption": { "text": "khung doraemon shinchan kitty" }
-},
-{
-"overlay_id": "test_pb_30",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/khung_hello_kitty_h_ng_pastel.png",
-"caption": { "text": "khung hello kitty h ng pastel" }
-},
-{
-"overlay_id": "test_pb_31",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/khung_hello_kitty_pastel_ng_t_ng_o.png",
-"caption": { "text": "khung hello kitty pastel ng t ng o" }
-},
-{
-"overlay_id": "test_pb_32",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/khung_kh_ng_gian_xanh_pastel.png",
-"caption": { "text": "khung kh ng gian xanh pastel" }
-},
-{
-"overlay_id": "test_pb_33",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/khung_nh_hoa_pastel_vi_n_xanh_m_nh.png",
-"caption": { "text": "khung nh hoa pastel vi n xanh m nh" }
-},
-{
-"overlay_id": "test_pb_34",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/khung_nh_n_pastel_vi_n_ren.png",
-"caption": { "text": "khung nh n pastel vi n ren" }
-},
-{
-"overlay_id": "test_pb_35",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/khung_nh_pastel_vi_n_s_h_i_c_u.png",
-"caption": { "text": "khung nh pastel vi n s h i c u" }
-},
-{
-"overlay_id": "test_pb_36",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/khung_nh_shin_chan_vi_n_m_nh.png",
-"caption": { "text": "khung nh shin chan vi n m nh" }
-},
-{
-"overlay_id": "test_pb_37",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/khung_nh_vu_ng_m_ng_nh_n_b_c.png",
-"caption": { "text": "khung nh vu ng m ng nh n b c" }
-},
-{
-"overlay_id": "test_pb_38",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/khung_vu_ng_ng_i_sao_h_ng_pastel.png",
-"caption": { "text": "khung vu ng ng i sao h ng pastel" }
-},
-{
-"overlay_id": "test_pb_39",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/khung_xanh_v_tay_sao_v_ng.png",
-"caption": { "text": "khung xanh v tay sao v ng" }
-},
-{
-"overlay_id": "test_pb_40",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/kitty-1.png",
-"caption": { "text": "kitty 1" }
-},
-{
-"overlay_id": "test_pb_41",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/melody-1.png",
-"caption": { "text": "melody 1" }
-},
-{
-"overlay_id": "test_pb_42",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/MIU-BABIE-2.png",
-"caption": { "text": "MIU BABIE 2" }
-},
-{
-"overlay_id": "test_pb_43",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/pb_cortis_4cut.png",
-"caption": { "text": "pb cortis 4cut" }
-},
-{
-"overlay_id": "test_pb_44",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/pb_cortis_v1.png",
-"caption": { "text": "pb cortis v1" }
-},
-{
-"overlay_id": "test_pb_45",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/pb_cortis_v2.png",
-"caption": { "text": "pb cortis v2" }
-},
-{
-"overlay_id": "test_pb_46",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/pb_denim_ripped_2x2.png",
-"caption": { "text": "pb denim ripped 2x2" }
-},
-{
-"overlay_id": "test_pb_47",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/pb_ech_xanh.png",
-"caption": { "text": "pb ech xanh" }
-},
-{
-"overlay_id": "test_pb_48",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/pb_galaxy.png",
-"caption": { "text": "pb galaxy" }
-},
-{
-"overlay_id": "test_pb_49",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/pb_holo_4cut.png",
-"caption": { "text": "pb holo 4cut" }
-},
-{
-"overlay_id": "test_pb_50",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/pb_meo_dang_yeu_4cut.png",
-"caption": { "text": "pb meo dang yeu 4cut" }
-},
-{
-"overlay_id": "test_pb_51",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/pb_photobooth_hello_kitty.png",
-"caption": { "text": "pb photobooth hello kitty" }
-},
-{
-"overlay_id": "test_pb_52",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/pb_ripped_paper_4cut.png",
-"caption": { "text": "pb ripped paper 4cut" }
-},
-{
-"overlay_id": "test_pb_53",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/pb_scrapbook_ripped_4cut.png",
-"caption": { "text": "pb scrapbook ripped 4cut" }
-},
-{
-"overlay_id": "test_pb_54",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/pb_shinchan_4cut.png",
-"caption": { "text": "pb shinchan 4cut" }
-},
-{
-"overlay_id": "test_pb_55",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/pb_single_denim_ripped.png",
-"caption": { "text": "pb single denim ripped" }
-},
-{
-"overlay_id": "test_pb_56",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/pb_single_film_nostalgia.png",
-"caption": { "text": "pb single film nostalgia" }
-},
-{
-"overlay_id": "test_pb_57",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/pb_single_y2k_silver_holo.png",
-"caption": { "text": "pb single y2k silver holo" }
-},
-{
-"overlay_id": "test_pb_58",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/pb_strawberry.png",
-"caption": { "text": "pb strawberry" }
-},
-{
-"overlay_id": "test_pb_59",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/pb_supperman_4cut.png",
-"caption": { "text": "pb supperman 4cut" }
-},
-{
-"overlay_id": "test_pb_60",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/pb_trung_bac_thao.png",
-"caption": { "text": "pb trung bac thao" }
-},
-{
-"overlay_id": "test_pb_61",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/pb_vien_hello_kitty.png",
-"caption": { "text": "pb vien hello kitty" }
-},
-{
-"overlay_id": "test_pb_62",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/pb_vintage.png",
-"caption": { "text": "pb vintage" }
-},
-{
-"overlay_id": "test_pb_63",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/photobooth_4cut.png",
-"caption": { "text": "photobooth 4cut" }
-},
-{
-"overlay_id": "test_pb_64",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/photobooth_cute.png",
-"caption": { "text": "photobooth cute" }
-},
-{
-"overlay_id": "test_pb_65",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/realmadrid-1.png",
-"caption": { "text": "realmadrid 1" }
-},
-{
-"overlay_id": "test_pb_66",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/sao-b-ng-1.png",
-"caption": { "text": "sao b ng 1" }
-},
-{
-"overlay_id": "test_pb_67",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/Shin-chan-1.png",
-"caption": { "text": "Shin chan 1" }
-},
-{
-"overlay_id": "test_pb_68",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/stk_gojo_satoru.png",
-"caption": { "text": "stk gojo satoru" }
-},
-{
-"overlay_id": "test_pb_69",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/stk_jollibee.png",
-"caption": { "text": "stk jollibee" }
-},
-{
-"overlay_id": "test_pb_70",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/stk_mu_ngu_khoc.png",
-"caption": { "text": "stk mu ngu khoc" }
-},
-{
-"overlay_id": "test_pb_71",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/stk_nak_ve_than.png",
-"caption": { "text": "stk nak ve than" }
-},
-{
-"overlay_id": "test_pb_72",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/stk_shopee_food.png",
-"caption": { "text": "stk shopee food" }
-},
-{
-"overlay_id": "test_pb_73",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/stk_tai_tho.png",
-"caption": { "text": "stk tai tho" }
-},
-{
-"overlay_id": "test_pb_74",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/th-ch-lofi-chill.png",
-"caption": { "text": "th ch lofi chill" }
-},
-{
-"overlay_id": "test_pb_75",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/Tom-And-jerry-1.png",
-"caption": { "text": "Tom And jerry 1" }
-},
-{
-"overlay_id": "test_pb_76",
-"source": "remote",
-"overlay_type": "camera",
-"overlay_image_url": "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/transparent-frame-final.png",
-"caption": { "text": "transparent frame final" }
-}]},
-{
-"section": "ðŸŽ¨ HoÃ ng Tiáº¿n",
+"section": "🎨 Hoàng Tiến",
 "items": [
 {
 "overlay_id": "caption:standard",
@@ -1080,7 +548,7 @@ overlay_items: JSON.stringify([
 ]
 },
 {
-"section": "ðŸŽ¨ TÃ¬nh yÃªu & CÆ¡m chÃ³ ðŸ’•",
+"section": "🎨 Tình yêu & Cơm chó 💕",
 "items": [
 {
 "overlay_id": "caption:em_nho_anhh",
@@ -1094,11 +562,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ¥º",
+"data": "🥺",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "em nhá»› anhh",
+"text": "em nhớ anhh",
 "text_color": "#8C1938",
 "type": "static_content"
 }
@@ -1115,11 +583,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ¥º",
+"data": "🥺",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "nhá»› anh tá»›i má»©c hÆ¡i phiá»n",
+"text": "nhớ anh tới mức hơi phiền",
 "text_color": "#70445A",
 "type": "static_content"
 }
@@ -1136,7 +604,7 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ’—",
+"data": "💗",
 "type": "emoji"
 },
 "max_lines": 1,
@@ -1157,11 +625,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸŽ€",
+"data": "🎀",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "yÃªu cá»¥c dÃ ng",
+"text": "yêu cục dàng",
 "text_color": "#754454",
 "type": "static_content"
 }
@@ -1178,7 +646,7 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ’—",
+"data": "💗",
 "type": "emoji"
 },
 "max_lines": 1,
@@ -1199,7 +667,7 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ«¶",
+"data": "🫶",
 "type": "emoji"
 },
 "max_lines": 1,
@@ -1220,11 +688,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ§¸",
+"data": "🧸",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Baby Love ðŸ’–",
+"text": "Baby Love 💖",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -1240,11 +708,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ«‚",
+"data": "🫂",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Muá»‘n Ä‘Æ°á»£c Ã´m",
+"text": "Muốn được ôm",
 "text_color": "#FFFFFF",
 "type": "static_content"
 }
@@ -1261,11 +729,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ˜˜",
+"data": "😘",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "cho hun miáº¿ng coi",
+"text": "cho hun miếng coi",
 "text_color": "#754252",
 "type": "static_content"
 }
@@ -1282,11 +750,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ’¤",
+"data": "💤",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "mÃª anh hÆ¡n mÃª ngá»§",
+"text": "mê anh hơn mê ngủ",
 "text_color": "#4F4770",
 "type": "static_content"
 }
@@ -1303,11 +771,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸŽ€",
+"data": "🎀",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "em bÃ© cáº§n Ä‘Æ°á»£c dá»—",
+"text": "em bé cần được dỗ",
 "text_color": "#812D4A",
 "type": "static_content"
 }
@@ -1324,11 +792,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ¤­",
+"data": "🤭",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "iu thÃ¬ nÃ³i, Ä‘á»«ng cÃ³ ngáº¡i",
+"text": "iu thì nói, đừng có ngại",
 "text_color": "#704510",
 "type": "static_content"
 }
@@ -1345,11 +813,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸŽ€",
+"data": "🎀",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "iu hong thÃ¬ báº£o",
+"text": "iu hong thì bảo",
 "text_color": "#812626",
 "type": "static_content"
 }
@@ -1366,11 +834,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ¥¹",
+"data": "🥹",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "anh cÃ³ thÆ°Æ¡ng em thiá»‡t hong",
+"text": "anh có thương em thiệt hong",
 "text_color": "#23466F",
 "type": "static_content"
 }
@@ -1387,11 +855,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ«¡",
+"data": "🫡",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "yÃªu em lÃ  nhiá»‡m vá»¥ cáº£ Ä‘á»i",
+"text": "yêu em là nhiệm vụ cả đời",
 "text_color": "#24563A",
 "type": "static_content"
 }
@@ -1408,11 +876,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ« ",
+"data": "🫠",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "crush nhÃ¬n em má»™t cÃ¡i lÃ  xong",
+"text": "crush nhìn em một cái là xong",
 "text_color": "#593B68",
 "type": "static_content"
 }
@@ -1429,11 +897,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ«¶",
+"data": "🫶",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "anh lÃ  ngoáº¡i lá»‡ cá»§a em",
+"text": "anh là ngoại lệ của em",
 "text_color": "#205953",
 "type": "static_content"
 }
@@ -1449,11 +917,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ’­",
+"data": "💭",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Äang báº­n tÆ°Æ¡ng tÆ°",
+"text": "Đang bận tương tư",
 "text_color": "#FFFFFF",
 "type": "static_content"
 }
@@ -1469,11 +937,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ’˜",
+"data": "💘",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Máº¯c báº«y tÃ¬nh yÃªu",
+"text": "Mắc bẫy tình yêu",
 "text_color": "#000000E6",
 "type": "static_content"
 }
@@ -1490,11 +958,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ’",
+"data": "💍",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "hÃ´ng áº¥y mÃ¬nh cÆ°á»›i nhau Ä‘i",
+"text": "hông ấy mình cưới nhau đi",
 "text_color": "#70465B",
 "type": "static_content"
 }
@@ -1510,14 +978,14 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ’",
+"data": "💍",
 "type": "emoji"
 },
 "max_lines": 1,
 "text": "Wedding Time!",
 "localized_text": {
 "en": "Wedding Time!",
-"vn": "ÄÃ¡m cÆ°á»›i nÃ¨!"
+"vn": "Đám cưới nè!"
 },
 "text_color": "#FFFFFFE6",
 "type": "static_content"
@@ -1534,7 +1002,7 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ’•",
+"data": "💕",
 "type": "emoji"
 },
 "max_lines": 1,
@@ -1555,11 +1023,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "â¤ï¸ðŸ©¹",
+"data": "❤️🩹",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "TÆ°á»Ÿng love hoÃ¡ ra lá»‘p",
+"text": "Tưởng love hoá ra lốp",
 "text_color": "#64152F",
 "type": "static_content"
 }
@@ -1575,14 +1043,14 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ‡»ðŸ‡³",
+"data": "🇻🇳",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Cáº£m tháº¥y háº¡nh phÃºc",
+"text": "Cảm thấy hạnh phúc",
 "localized_text": {
 "en": "Feeling Happy",
-"vn": "Cáº£m tháº¥y háº¡nh phÃºc"
+"vn": "Cảm thấy hạnh phúc"
 },
 "text_color": "#FFFFFFE6",
 "type": "static_content"
@@ -1591,7 +1059,7 @@ overlay_items: JSON.stringify([
 ]
 },
 {
-"section": "ðŸŽ¨ Holiday Caption",
+"section": "🎨 Holiday Caption",
 "items": [
 {
 "overlay_id": "caption:halloween_2026",
@@ -1604,7 +1072,7 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸŽƒ",
+"data": "🎃",
 "type": "emoji"
 },
 "max_lines": 1,
@@ -1628,14 +1096,14 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ‚",
+"data": "🍂",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Xin chÃ o MÃ¹a Thu",
+"text": "Xin chào Mùa Thu",
 "localized_text": {
-"en": "Xin chÃ o MÃ¹a Thu",
-"vn": "Xin chÃ o MÃ¹a Thu"
+"en": "Xin chào Mùa Thu",
+"vn": "Xin chào Mùa Thu"
 },
 "text_color": "#FFFFFF",
 "type": "static_content"
@@ -1652,14 +1120,14 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ•¯ï¸",
+"data": "🕯️",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "GiÃ¡ng sinh an lÃ nh",
+"text": "Giáng sinh an lành",
 "localized_text": {
-"en": "GiÃ¡ng sinh an lÃ nh",
-"vn": "GiÃ¡ng sinh an lÃ nh"
+"en": "Giáng sinh an lành",
+"vn": "Giáng sinh an lành"
 },
 "text_color": "#FFFFFF",
 "type": "static_content"
@@ -1676,14 +1144,14 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸŽ„",
+"data": "🎄",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "GiÃ¡ng sinh an lÃ nh",
+"text": "Giáng sinh an lành",
 "localized_text": {
-"en": "GiÃ¡ng sinh an lÃ nh",
-"vn": "GiÃ¡ng sinh an lÃ nh"
+"en": "Giáng sinh an lành",
+"vn": "Giáng sinh an lành"
 },
 "text_color": "#FFFFFF",
 "type": "static_content"
@@ -1700,14 +1168,14 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ¥‚",
+"data": "🥂",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Xin chÃ o 2027!",
+"text": "Xin chào 2027!",
 "localized_text": {
-"en": "Xin chÃ o 2027!",
-"vn": "Xin chÃ o 2027!"
+"en": "Xin chào 2027!",
+"vn": "Xin chào 2027!"
 },
 "text_color": "#643F00",
 "type": "static_content"
@@ -1724,14 +1192,14 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ’«",
+"data": "💫",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Xin chÃ o 2027!",
+"text": "Xin chào 2027!",
 "localized_text": {
-"en": "Xin chÃ o 2027!",
-"vn": "Xin chÃ o 2027!"
+"en": "Xin chào 2027!",
+"vn": "Xin chào 2027!"
 },
 "text_color": "#FFFFFF",
 "type": "static_content"
@@ -1756,7 +1224,7 @@ overlay_items: JSON.stringify([
 ]
 },
 {
-"section": "ðŸŽ¨ Decorative by Locket",
+"section": "🎨 Decorative by Locket",
 "items": [
 {
 "overlay_id": "caption:toi_nho_em",
@@ -1769,7 +1237,7 @@ overlay_items: JSON.stringify([
 ]
 },
 "max_lines": 1,
-"text": "ë³´ê³  ì‹¶ì–´ ðŸ¥º",
+"text": "보고 싶어 🥺",
 "text_color": "#000000E6",
 "type": "static_content"
 }
@@ -1785,7 +1253,7 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸª©",
+"data": "🪩",
 "type": "emoji"
 },
 "max_lines": 1,
@@ -1807,7 +1275,7 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "â˜€ï¸",
+"data": "☀️",
 "type": "emoji"
 },
 "max_lines": 1,
@@ -1829,7 +1297,7 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸŒ™",
+"data": "🌙",
 "type": "emoji"
 },
 "max_lines": 1,
@@ -1849,7 +1317,7 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ•¶",
+"data": "🕶",
 "type": "emoji"
 },
 "max_lines": 1,
@@ -1869,7 +1337,7 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ¥°",
+"data": "🥰",
 "type": "emoji"
 },
 "max_lines": 1,
@@ -1881,7 +1349,7 @@ overlay_items: JSON.stringify([
 ]
 },
 {
-"section": "ðŸŽ¨ Decorative",
+"section": "🎨 Decorative",
 "items": [
 {
 "overlay_id": "caption:feeling_cute",
@@ -1894,14 +1362,14 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸŒ·",
+"data": "🌷",
 "type": "emoji"
 },
 "max_lines": 1,
 "text": "Feeling Cute",
 "localized_text": {
 "en": "Feeling Cute",
-"vn": "Cáº£m tháº¥y dthw"
+"vn": "Cảm thấy dthw"
 },
 "text_color": "#FFFFFFE5",
 "type": "static_content"
@@ -1919,7 +1387,7 @@ overlay_items: JSON.stringify([
 ]
 },
 "max_lines": 1,
-"text": "Cu ðŸŽ",
+"text": "Cu 🐎",
 "text_color": "#633B24",
 "type": "static_content"
 }
@@ -1936,11 +1404,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ•",
+"data": "🐕",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Tuáº¥t",
+"text": "Tuất",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -1956,14 +1424,14 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ’",
+"data": "💍",
 "type": "emoji"
 },
 "max_lines": 1,
 "text": "Wedding Time!",
 "localized_text": {
 "en": "Wedding Time!",
-"vn": "ÄÃ¡m cÆ°á»›i nÃ¨!"
+"vn": "Đám cưới nè!"
 },
 "text_color": "#FFFFFFE6",
 "type": "static_content"
@@ -1980,14 +1448,14 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ‡»ðŸ‡³",
+"data": "🇻🇳",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Cáº£m tháº¥y háº¡nh phÃºc",
+"text": "Cảm thấy hạnh phúc",
 "localized_text": {
 "en": "Feeling Happy",
-"vn": "Cáº£m tháº¥y háº¡nh phÃºc"
+"vn": "Cảm thấy hạnh phúc"
 },
 "text_color": "#FFFFFFE6",
 "type": "static_content"
@@ -2004,14 +1472,14 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "â˜•",
+"data": "☕",
 "type": "emoji"
 },
 "max_lines": 1,
 "text": "Coffee Time!",
 "localized_text": {
 "en": "Coffee Time!",
-"vn": "Giá» uá»‘ng cÃ  phÃª!"
+"vn": "Giờ uống cà phê!"
 },
 "text_color": "#FFFFFFE6",
 "type": "static_content"
@@ -2028,14 +1496,14 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ",
+"data": "🐍",
 "type": "emoji"
 },
 "max_lines": 1,
 "text": "Snake Vibes",
 "localized_text": {
 "en": "Snake Vibes",
-"vn": "Cháº¥t ráº¯n"
+"vn": "Chất rắn"
 },
 "text_color": "#FFFFFFE6",
 "type": "static_content"
@@ -2052,14 +1520,14 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ¦",
+"data": "🍦",
 "type": "emoji"
 },
 "max_lines": 1,
 "text": "Mixue Time!",
 "localized_text": {
 "en": "Mixue Time!",
-"vn": "Giá» Mixue!"
+"vn": "Giờ Mixue!"
 },
 "text_color": "#000000E6",
 "type": "static_content"
@@ -2076,7 +1544,7 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ“·",
+"data": "📷",
 "type": "emoji"
 },
 "max_lines": 1,
@@ -2096,7 +1564,7 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸŽ¬",
+"data": "🎬",
 "type": "emoji"
 },
 "max_lines": 1,
@@ -2116,7 +1584,7 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ’•",
+"data": "💕",
 "type": "emoji"
 },
 "max_lines": 1,
@@ -2136,14 +1604,14 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸŽ“",
+"data": "🎓",
 "type": "emoji"
 },
 "max_lines": 1,
 "text": "Happy Graduation Day!",
 "localized_text": {
 "en": "Happy Graduation Day!",
-"vn": "ChÃºc má»«ng tá»‘t nghiá»‡p!"
+"vn": "Chúc mừng tốt nghiệp!"
 },
 "text_color": "#FFFFFFE6",
 "type": "static_content"
@@ -2160,14 +1628,14 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ›ï¸",
+"data": "🛍️",
 "type": "emoji"
 },
 "max_lines": 1,
 "text": "Shopping Time!",
 "localized_text": {
 "en": "Shopping Time!",
-"vn": "Giá» mua sáº¯m!"
+"vn": "Giờ mua sắm!"
 },
 "text_color": "#000000E6",
 "type": "static_content"
@@ -2184,14 +1652,14 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ½ï¸",
+"data": "🍽️",
 "type": "emoji"
 },
 "max_lines": 1,
 "text": "Dinner Time!",
 "localized_text": {
 "en": "Dinner Time!",
-"vn": "Giá» Äƒn tá»‘i!"
+"vn": "Giờ ăn tối!"
 },
 "text_color": "#FFFFFFE6",
 "type": "static_content"
@@ -2208,14 +1676,14 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸŒ´",
+"data": "🌴",
 "type": "emoji"
 },
 "max_lines": 1,
 "text": "Chilling Time!",
 "localized_text": {
 "en": "Chilling Time!",
-"vn": "Giá» thÆ° giÃ£n!"
+"vn": "Giờ thư giãn!"
 },
 "text_color": "#FFFFFFE6",
 "type": "static_content"
@@ -2224,7 +1692,7 @@ overlay_items: JSON.stringify([
 ]
 },
 {
-"section": "ðŸŽ¨ Äá»™c láº¡ Ä‘á»i sá»‘ng",
+"section": "🎨 Độc lạ đời sống",
 "items": [
 {
 "overlay_id": "caption:xin_vinh_biet_cu",
@@ -2237,11 +1705,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ•¯ï¸",
+"data": "🕯️",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Xin vÄ©nh biá»‡t cá»¥",
+"text": "Xin vĩnh biệt cụ",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2257,11 +1725,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸƒðŸ’¨",
+"data": "🏃💨",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Cháº¡y ngay Ä‘i",
+"text": "Chạy ngay đi",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2278,11 +1746,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ’¸",
+"data": "💸",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "LÃºc nÃ o cÃ³ tiá»n thÃ¬ má»›i Ä‘i Ã¡",
+"text": "Lúc nào có tiền thì mới đi á",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2298,11 +1766,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ¥”",
+"data": "🥔",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Cá»© tá»« tá»« khoai sáº½ nhá»«",
+"text": "Cứ từ từ khoai sẽ nhừ",
 "text_color": "#000000E6",
 "type": "static_content"
 }
@@ -2318,11 +1786,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸŽ²",
+"data": "🎲",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Kiá»ƒm tra nhÃ¢n pháº©m",
+"text": "Kiểm tra nhân phẩm",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2338,11 +1806,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ’³",
+"data": "💳",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Ä‘á»c sá»‘ tÃ i khoáº£n",
+"text": "đọc số tài khoản",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2358,11 +1826,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸƒ",
+"data": "🏃",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "ai sá»£ thÃ¬ Ä‘i vá»",
+"text": "ai sợ thì đi về",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2378,11 +1846,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ§¶",
+"data": "🧶",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "cÃ²n cÃ¡i ná»‹t",
+"text": "còn cái nịt",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2398,11 +1866,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸŽ¤",
+"data": "🎤",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "cáº£nh bÃ¡o cÃ³ hÃ¡t",
+"text": "cảnh báo có hát",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2418,11 +1886,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ˜”",
+"data": "😔",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "ThÃ¢n chÆ°a mÃ  dá»¡n",
+"text": "Thân chưa mà dỡn",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2438,11 +1906,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ¤”",
+"data": "🤔",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Ai mÆ°á»£n?",
+"text": "Ai mượn?",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2458,11 +1926,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ¥º",
+"data": "🥺",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Hay ra dáº» quÃ¡ Ã !",
+"text": "Hay ra dẻ quá à!",
 "text_color": "#000000E6",
 "type": "static_content"
 }
@@ -2478,11 +1946,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸŽ®",
+"data": "🎮",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Giáº£m sá»©c máº¡nh con tÆ°á»›ng",
+"text": "Giảm sức mạnh con tướng",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2498,11 +1966,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ˜­",
+"data": "😭",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Máº¯c cá»¡ quÃ¡ hai Æ¡i",
+"text": "Mắc cỡ quá hai ơi",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2518,11 +1986,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ›ž",
+"data": "🛞",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "MÃ¬nh lÃ  lá»‘p",
+"text": "Mình là lốp",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2538,11 +2006,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ˜Ž",
+"data": "😎",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Äáº¹p trai cÃ³ gÃ¬ sai",
+"text": "Đẹp trai có gì sai",
 "text_color": "#000000E6",
 "type": "static_content"
 }
@@ -2558,11 +2026,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸª·",
+"data": "🪷",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Mong tÃ´n hoa sen tháº¥y cáº£nh nÃ y",
+"text": "Mong tôn hoa sen thấy cảnh này",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2578,11 +2046,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ¥Š",
+"data": "🥊",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Ä‘áº¥m nhau khÃ´ng",
+"text": "đấm nhau không",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2598,11 +2066,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ‰",
+"data": "🐉",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "siÃªu cáº¥p bÃ¡ khÃ­",
+"text": "siêu cấp bá khí",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2618,11 +2086,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ‘»",
+"data": "👻",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "dá»± Ã¡n ma",
+"text": "dự án ma",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2638,11 +2106,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ˜¤",
+"data": "😤",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Dá»—i rá»“i",
+"text": "Dỗi rồi",
 "text_color": "#FFFFFF",
 "type": "static_content"
 }
@@ -2658,11 +2126,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ’­",
+"data": "💭",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Äang báº­n tÆ°Æ¡ng tÆ°",
+"text": "Đang bận tương tư",
 "text_color": "#FFFFFF",
 "type": "static_content"
 }
@@ -2678,11 +2146,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ¤",
+"data": "🐤",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Má» há»—n nhÆ°ng tÃ¢m hiá»n",
+"text": "Mỏ hỗn nhưng tâm hiền",
 "text_color": "#FFFFFF",
 "type": "static_content"
 }
@@ -2698,11 +2166,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ«‚",
+"data": "🫂",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Muá»‘n Ä‘Æ°á»£c Ã´m",
+"text": "Muốn được ôm",
 "text_color": "#FFFFFF",
 "type": "static_content"
 }
@@ -2710,7 +2178,7 @@ overlay_items: JSON.stringify([
 ]
 },
 {
-"section": "ðŸŽ¨ Trend TikTok (36 Caption)",
+"section": "🎨 Trend TikTok (36 Caption)",
 "items": [
 {
 "overlay_id": "caption:hoi_chieu_troi_mua",
@@ -2723,11 +2191,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸŒ§ï¸",
+"data": "🌧️",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Há»“i chiá»u trá»i mÆ°a...",
+"text": "Hồi chiều trời mưa...",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2743,11 +2211,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ‚",
+"data": "🍂",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "cÃ´n viÃªn lÃ¡ lÃ n",
+"text": "côn viên lá làn",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2764,11 +2232,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸª³",
+"data": "🪳",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "GiÃ¡n Ä‘Ã¡ng iu hong",
+"text": "Gián đáng iu hong",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2785,11 +2253,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ™€",
+"data": "🙀",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Náº¥u xÃ³i",
+"text": "Nấu xói",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2807,11 +2275,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ’°",
+"data": "💰",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "CÃ³ tiá»n lÃ m phiá»n thiÃªn háº¡",
+"text": "Có tiền làm phiền thiên hạ",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2829,11 +2297,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ¤",
+"data": "🤐",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "NgÆ°á»i im láº·ng gáº·p ngÆ°á»i hay nÃ³i",
+"text": "Người im lặng gặp người hay nói",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2851,11 +2319,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ’…",
+"data": "💅",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "rá»“i lÃ©t luÃ´n",
+"text": "rồi lét luôn",
 "text_color": "#000000E6",
 "type": "static_content"
 }
@@ -2873,11 +2341,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸŒˆ",
+"data": "🌈",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "rá»“i gay luÃ´n",
+"text": "rồi gay luôn",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2893,11 +2361,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ™‰",
+"data": "🙉",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Tuyá»‡t Ä‘á»‘i khÃ´ng nghe",
+"text": "Tuyệt đối không nghe",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2915,11 +2383,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸªž",
+"data": "🪞",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Cha nÃ y tá»± luyáº¿n ghÃª",
+"text": "Cha này tự luyến ghê",
 "text_color": "#000000E6",
 "type": "static_content"
 }
@@ -2936,11 +2404,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸš¨",
+"data": "🚨",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "CÃ³ biáº¿n cÃ³ biáº¿n",
+"text": "Có biến có biến",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2957,11 +2425,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ¿",
+"data": "🍿",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "HÃ³ng drama",
+"text": "Hóng drama",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2978,11 +2446,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ˜‚",
+"data": "😂",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "CÆ°á»i vcl m oi",
+"text": "Cười vcl m oi",
 "text_color": "#000000E6",
 "type": "static_content"
 }
@@ -2999,11 +2467,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ˜³",
+"data": "😳",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "vl m Æ¡i?",
+"text": "vl m ơi?",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3021,11 +2489,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ¤«",
+"data": "🤫",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "NÃ³i háº¿t bá»‹ máº­t thÃ¬ cÃ³ yÃªu hong",
+"text": "Nói hết bị mật thì có yêu hong",
 "text_color": "#000000E6",
 "type": "static_content"
 }
@@ -3041,11 +2509,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ’Ž",
+"data": "💎",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Flex Ä‘áº¿n hÆ¡i thá»Ÿ cuá»‘i",
+"text": "Flex đến hơi thở cuối",
 "text_color": "#000000E6",
 "type": "static_content"
 }
@@ -3061,11 +2529,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ¤¯",
+"data": "🤯",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Overthinking vai chÆ°á»Ÿng",
+"text": "Overthinking vai chưởng",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3081,11 +2549,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ™„",
+"data": "🙄",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Chan bá»‘ mÃ y Ä‘i",
+"text": "Chan bố mày đi",
 "text_color": "#FFFFFF",
 "type": "static_content"
 }
@@ -3101,11 +2569,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ¥¬",
+"data": "🥬",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "oÃ¡ch xÃ  lÃ¡ch",
+"text": "oách xà lách",
 "text_color": "#FFFFFF",
 "type": "static_content"
 }
@@ -3122,11 +2590,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ’”",
+"data": "💔",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "láº¡i pháº£i lá»",
+"text": "lại phải lọ",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3142,11 +2610,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ“ž",
+"data": "📞",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "á»¦a alo",
+"text": "Ủa alo",
 "text_color": "#FFFFFF",
 "type": "static_content"
 }
@@ -3162,11 +2630,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ¿",
+"data": "🍿",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Ká»ƒ chuyá»‡n nghe chÆ¡i",
+"text": "Kể chuyện nghe chơi",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3182,11 +2650,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ¥€",
+"data": "🥀",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "hÃ´m nay tÃ´i buá»“n",
+"text": "hôm nay tôi buồn",
 "text_color": "#FFFFFF",
 "type": "static_content"
 }
@@ -3202,11 +2670,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ’…",
+"data": "💅",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Xinh Ä‘áº¹p tuyá»‡t vá»i",
+"text": "Xinh đẹp tuyệt vời",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3222,11 +2690,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ« ",
+"data": "🫠",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Tráº§m cáº£m nháº¹",
+"text": "Trầm cảm nhẹ",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3242,11 +2710,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "â­",
+"data": "⭐",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "ChÆ°a Ä‘á»§ wow",
+"text": "Chưa đủ wow",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3262,11 +2730,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸŽ",
+"data": "🎁",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "BÃ³c trÃºng sÃ­t rá»‹t",
+"text": "Bóc trúng sít rịt",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3282,11 +2750,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ˜…",
+"data": "😅",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "HÃªn láº¯m má»›i xui Ä‘Æ°á»£c váº­y Ã¡",
+"text": "Hên lắm mới xui được vậy á",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3302,11 +2770,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ‘¤",
+"data": "👤",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Ra Ä‘Æ°á»ng ná»ƒ má»—i anh",
+"text": "Ra đường nể mỗi anh",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3322,11 +2790,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸš€",
+"data": "🚀",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "CÅ©ng cá»©ng Ä‘i",
+"text": "Cũng cứng đi",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3342,11 +2810,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ“·",
+"data": "📷",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Tuyá»‡t Ä‘á»‘i Ä‘iá»‡n áº£nh",
+"text": "Tuyệt đối điện ảnh",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3362,11 +2830,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "âš¡",
+"data": "⚡",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Äá»§ bÃ¡ khÃ­ chÆ°a",
+"text": "Đủ bá khí chưa",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3382,11 +2850,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "â“",
+"data": "❓",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "á»¦a alo?",
+"text": "Ủa alo?",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3402,11 +2870,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "â—",
+"data": "❗",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "CÃ¡i gÃ¬ váº­y trá»i",
+"text": "Cái gì vậy trời",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3422,11 +2890,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "âŒ",
+"data": "❌",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "NÃ y lÃ  háº¿t cá»©u",
+"text": "Này là hết cứu",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3442,11 +2910,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ“·",
+"data": "📷",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "QuÃ¡ lÃ  Ä‘iá»‡n áº£nh",
+"text": "Quá là điện ảnh",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3454,7 +2922,7 @@ overlay_items: JSON.stringify([
 ]
 },
 {
-"section": "ðŸŽ¨ Gen Z Life ðŸ©»",
+"section": "🎨 Gen Z Life 🩻",
 "items": [
 {
 "overlay_id": "caption:hao_han",
@@ -3467,11 +2935,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ—¡ï¸",
+"data": "🗡️",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Háº£o hÃ¡n",
+"text": "Hảo hán",
 "text_color": "#FFFFFF",
 "type": "static_content"
 }
@@ -3487,11 +2955,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ¤§",
+"data": "🤧",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Cáº£m láº¡nh",
+"text": "Cảm lạnh",
 "text_color": "#FFFFFF",
 "type": "static_content"
 }
@@ -3507,11 +2975,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ³ï¸",
+"data": "🏳️",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Báº¥t lá»±c",
+"text": "Bất lực",
 "text_color": "#FFFFFF",
 "type": "static_content"
 }
@@ -3527,11 +2995,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ¥º",
+"data": "🥺",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Xin lÅ©i Ä‘Æ°á»£c chÆ°a",
+"text": "Xin lũi được chưa",
 "text_color": "#000000",
 "type": "static_content"
 }
@@ -3547,11 +3015,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ˜­",
+"data": "😭",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Rá»›t nÆ°á»›c máº¯t",
+"text": "Rớt nước mắt",
 "text_color": "#FFFFFF",
 "type": "static_content"
 }
@@ -3567,11 +3035,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ“‰",
+"data": "📉",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Gá»¥c ngÃ£",
+"text": "Gục ngã",
 "text_color": "#FFFFFF",
 "type": "static_content"
 }
@@ -3587,11 +3055,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸŒªï¸",
+"data": "🌪️",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Tiá»n Ä‘Ã¬nh",
+"text": "Tiền đình",
 "text_color": "#FFFFFF",
 "type": "static_content"
 }
@@ -3607,11 +3075,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ‘Ž",
+"data": "👎",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "ChÃª máº¡nh",
+"text": "Chê mạnh",
 "text_color": "#FFFFFF",
 "type": "static_content"
 }
@@ -3627,11 +3095,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ’…",
+"data": "💅",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Xinh gÃ¡i áº¥n phÃ­m 1",
+"text": "Xinh gái ấn phím 1",
 "text_color": "#FFFFFF",
 "type": "static_content"
 }
@@ -3647,11 +3115,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ¤¡",
+"data": "🤡",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Äi lÃ m vÃ¬ Ä‘am mÃª",
+"text": "Đi làm vì đam mê",
 "text_color": "#FFFFFF",
 "type": "static_content"
 }
@@ -3659,7 +3127,7 @@ overlay_items: JSON.stringify([
 ]
 },
 {
-"section": "ðŸŽ¨ Meme vui nhá»™n",
+"section": "🎨 Meme vui nhộn",
 "items": [
 {
 "overlay_id": "caption:cuoi_xiu",
@@ -3672,11 +3140,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ˜Ž",
+"data": "😎",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "CÆ°á»i xá»‰u",
+"text": "Cười xỉu",
 "text_color": "#000000E6",
 "type": "static_content"
 }
@@ -3692,11 +3160,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ‰",
+"data": "🐉",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Toang tháº­t rá»“i",
+"text": "Toang thật rồi",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3712,11 +3180,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "â—",
+"data": "❗",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Tá»›i rá»“i tá»›i rá»“i",
+"text": "Tới rồi tới rồi",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3732,11 +3200,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "â“",
+"data": "❓",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "KhÃ´ng thá»ƒ tin ná»•i",
+"text": "Không thể tin nổi",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3744,7 +3212,7 @@ overlay_items: JSON.stringify([
 ]
 },
 {
-"section": "ðŸŽ¨ Äá»i sá»‘ng",
+"section": "🎨 Đời sống",
 "items": [
 {
 "overlay_id": "caption:ngay_moi_vui_ve",
@@ -3757,11 +3225,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "â˜€ï¸",
+"data": "☀️",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "NgÃ y má»›i vui váº»",
+"text": "Ngày mới vui vẻ",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3777,11 +3245,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸŒ™",
+"data": "🌙",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Ngá»§ ngon",
+"text": "Ngủ ngon",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3797,11 +3265,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ½ï¸",
+"data": "🍽️",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Ä‚n cÆ¡m chÆ°a?",
+"text": "Ăn cơm chưa?",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3817,11 +3285,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "âœˆï¸",
+"data": "✈️",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Äi chÆ¡i khÃ´ng?",
+"text": "Đi chơi không?",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3829,7 +3297,7 @@ overlay_items: JSON.stringify([
 ]
 },
 {
-"section": "ðŸŽ¨ Gen Z Slay",
+"section": "🎨 Gen Z Slay",
 "items": [
 {
 "overlay_id": "caption:tinh_hoa_hoi_tu",
@@ -3842,11 +3310,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "âœ¨",
+"data": "✨",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Tinh hoa há»™i tá»¥",
+"text": "Tinh hoa hội tụ",
 "text_color": "#000000E6",
 "type": "static_content"
 }
@@ -3862,11 +3330,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ•¶ï¸",
+"data": "🕶️",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Phá»¥ tÃ¬nh khÃ´ng phá»¥ báº£n",
+"text": "Phụ tình không phụ bản",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3882,11 +3350,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸŒ¸",
+"data": "🌸",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Ngoan xinh yÃªu cá»§a ai?",
+"text": "Ngoan xinh yêu của ai?",
 "text_color": "#000000E6",
 "type": "static_content"
 }
@@ -3902,11 +3370,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ‘Œ",
+"data": "👌",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "NhÃ¬n lÃ  biáº¿t uy tÃ­n",
+"text": "Nhìn là biết uy tín",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3914,7 +3382,7 @@ overlay_items: JSON.stringify([
 ]
 },
 {
-"section": "ðŸŽ¨ Báº¥t á»•n & KhÃ³ Ä‘á»¡",
+"section": "🎨 Bất ổn & Khó đỡ",
 "items": [
 {
 "overlay_id": "caption:luon_vui_tuoi",
@@ -3927,11 +3395,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ¤¡",
+"data": "🤡",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "LuÃ´n vui tÆ°Æ¡i",
+"text": "Luôn vui tươi",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3947,11 +3415,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ« ",
+"data": "🫠",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Báº¥t á»•n tháº­t sá»±",
+"text": "Bất ổn thật sự",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3967,11 +3435,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ—¿",
+"data": "🗿",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "KhÃ´ng cáº£m xÃºc",
+"text": "Không cảm xúc",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3987,11 +3455,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ™ˆ",
+"data": "🙈",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Phá»¥ huynh Ä‘á»«ng xem",
+"text": "Phụ huynh đừng xem",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3999,7 +3467,7 @@ overlay_items: JSON.stringify([
 ]
 },
 {
-"section": "ðŸŽ¨ Check VAR & HÃ³ng há»›t",
+"section": "🎨 Check VAR & Hóng hớt",
 "items": [
 {
 "overlay_id": "caption:check_var",
@@ -4012,11 +3480,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ“º",
+"data": "📺",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Check VAR liá»n",
+"text": "Check VAR liền",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -4032,11 +3500,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸŽ€",
+"data": "🎀",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "QuÃ¡ nhiá»u sá»± dá»… thÆ°Æ¡ng",
+"text": "Quá nhiều sự dễ thương",
 "text_color": "#000000E6",
 "type": "static_content"
 }
@@ -4052,11 +3520,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ’˜",
+"data": "💘",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Máº¯c báº«y tÃ¬nh yÃªu",
+"text": "Mắc bẫy tình yêu",
 "text_color": "#000000E6",
 "type": "static_content"
 }
@@ -4072,11 +3540,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸŒªï¸",
+"data": "🌪️",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "SÃ³ng giÃ³ phá»§ Ä‘á»i trai",
+"text": "Sóng gió phủ đời trai",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -4084,7 +3552,7 @@ overlay_items: JSON.stringify([
 ]
 },
 {
-"section": "ðŸŽ¨ GÃ³c Deadline & Äi LÃ m",
+"section": "🎨 Góc Deadline & Đi Làm",
 "items": [
 {
 "overlay_id": "caption:deadline_ruot",
@@ -4097,11 +3565,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ”¥",
+"data": "🔥",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Deadline dÃ­ tá»¥t quáº§n",
+"text": "Deadline dí tụt quần",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -4118,11 +3586,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ",
+"data": "🐍",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Cáº£ á»• ráº¯n Ä‘á»™c",
+"text": "Cả ổ rắn độc",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -4138,11 +3606,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "ðŸ’¸",
+"data": "💸",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Tiá»n Ä‘Ã¢u mÃ  tiÃªu",
+"text": "Tiền đâu mà tiêu",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -4158,11 +3626,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "â˜•",
+"data": "☕",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Cáº§n náº¡p cafein gáº¥p",
+"text": "Cần nạp cafein gấp",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
