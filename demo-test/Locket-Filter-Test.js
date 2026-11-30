@@ -170,20 +170,20 @@ function buildCreateFilterBody() {
         unlocked: true, is_gold: true, gold: true,
         url: img, image_url: img, download_url: img
     };
-    return JSON.stringify({ result: item, data: item, ...item });
+    return JSON.stringify(Object.assign({ result: item, data: item }, item));
 }
 const reqUrl = (typeof $request !== "undefined" && $request && $request.url) ? $request.url : ((typeof $response !== "undefined" && $response && $response.url) ? $response.url : "");
 
 if (typeof $response === "undefined") {
-    if (reqUrl.includes("generateFilteredImage") || reqUrl.includes("applyFilter") || reqUrl.includes("createOverlay")) {
+    if (reqUrl.includes("generateFilteredImage") || reqUrl.includes("applyFilter") || reqUrl.includes("createOverlay") || reqUrl.includes("filterImage")) {
         $done({
             response: {
                 status: 200,
                 headers: { "Content-Type": "application/json; charset=utf-8" },
-                body: JSON.stringify({ result: { status: "success" }, status: "success" })
+                body: JSON.stringify({ result: { status: 200, success: true }, status: "success" })
             }
         });
-    } else if (reqUrl.includes("getFilters")) {
+    } else if (reqUrl.includes("getFilters") || reqUrl.includes("getCameraFilters")) {
         $done({
             response: {
                 status: 200,

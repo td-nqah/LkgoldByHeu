@@ -93,16 +93,46 @@ export default {
     // Endpoint kiểm tra chẩn đoán (chỉ metadata, không chứa ảnh)
     if (request.method === "GET" && url.pathname === "/debug") {
       if (!env.PHOTOBOOTH_KV) return jsonResponse({ error: "No KV" }, 500);
-      const [last, lastImg, lastResult] = await Promise.all([
+      const [last, lastImg, lastResult, lastError, traces] = await Promise.all([
         env.PHOTOBOOTH_KV.get("debug:last", { type: "json" }),
         env.PHOTOBOOTH_KV.get("debug:lastImg", { type: "json" }),
         env.PHOTOBOOTH_KV.get("debug:lastResult", { type: "json" }),
+        env.PHOTOBOOTH_KV.get("debug:lastError", { type: "json" }),
+        env.PHOTOBOOTH_KV.get("debug:traces", { type: "json" }),
       ]);
-      return jsonResponse({ last: last || null, lastResult: lastResult || null, lastImg: lastImg || null });
+      return jsonResponse({
+        last: last || null,
+        lastResult: lastResult || null,
+        lastImg: lastImg || null,
+        lastError: lastError || null,
+        traces: traces || [],
+      });
     }
 
-    // 2. Xử lý generateFilteredImage
-    if (request.method === "POST" && url.pathname === "/generateFilteredImage") {
+    // Endpoint nhận trace chẩn đoán từ script Shadowrocket (chỉ metadata)
+    if (request.method === "POST" && url.pathname === "/trace") {
+      try {
+        const entry = await request.json();
+        if (env.PHOTOBOOTH_KV) {
+          const prev = (await env.PHOTOBOOTH_KV.get("debug:traces", { type: "json" })) || [];
+          const next = [{ ts: new Date().toISOString(), ...entry }, ...prev].slice(0, 10);
+          await env.PHOTOBOOTH_KV.put("debug:traces", JSON.stringify(next), { expirationTtl: 3600 });
+        }
+        return jsonResponse({ ok: true });
+      } catch (e) {
+        return jsonResponse({ ok: false, error: e.message || String(e) }, 400);
+      }
+    }
+
+    // 2. Xử lý generateFilteredImage / generateFilteredImageV2 / applyFilter / createFilteredImage
+    const FILTER_GEN_PATHS = new Set([
+      "/generateFilteredImage",
+      "/generateFilteredImageV2",
+      "/applyFilter",
+      "/generate_filtered_image",
+      "/createFilteredImage",
+    ]);
+    if (request.method === "POST" && FILTER_GEN_PATHS.has(url.pathname)) {
       try {
         const rawText = await request.text();
         let body = {};
@@ -125,6 +155,7 @@ export default {
 
         const debugInfo = {
           ts: new Date().toISOString(),
+          path: url.pathname,
           topKeys: Object.keys(body || {}),
           dataKeys: Object.keys(data || {}),
           frameId,
@@ -260,6 +291,15 @@ export default {
           }
         );
       } catch (err) {
+        if (env.PHOTOBOOTH_KV) {
+          ctx.waitUntil(
+            env.PHOTOBOOTH_KV.put(
+              "debug:lastError",
+              JSON.stringify({ ts: new Date().toISOString(), path: url.pathname, error: err.message || String(err) }),
+              { expirationTtl: 3600 }
+            )
+          );
+        }
         return jsonResponse({ error: err.message || String(err) }, 500);
       }
     }
