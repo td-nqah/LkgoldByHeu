@@ -91,7 +91,6 @@ export default {
         const imgUrl = (await upRes.text()).trim();
 
         return jsonResponse({
-          ok: true,
           result: {
             outputUrl: imgUrl,
             output_url: imgUrl,
