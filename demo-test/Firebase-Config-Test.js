@@ -1,4 +1,4 @@
-var ua = (typeof $request !== "undefined" && $request && $request.headers) ? ($request.headers["User-Agent"] || $request.headers["user-agent"] || "") : "";
+﻿var ua = (typeof $request !== "undefined" && $request && $request.headers) ? ($request.headers["User-Agent"] || $request.headers["user-agent"] || "") : "";
 var obj = {};
 try {
 obj = JSON.parse($response.body);
@@ -229,26 +229,26 @@ friends_sheet_locket_count_config: JSON.stringify({
 items: [
 { threshold: 0, icon_name: "heart" },
 { threshold: 1, icon_name: "heart.fill" },
-{ threshold: 10, emoji: "🤍" },
-{ threshold: 100, emoji: "💛" },
-{ threshold: 500, emoji: "❤️‍🔥" },
-{ threshold: 1000, emoji: "🌟🫶🌟" },
-{ threshold: 2000, emoji: "✨💟✨" },
-{ threshold: 5000, emoji: "⚡️😵‍💫⚡" },
-{ threshold: 10000, emoji: "✨⚡️😱⚡✨" }
+{ threshold: 10, emoji: "ðŸ¤" },
+{ threshold: 100, emoji: "ðŸ’›" },
+{ threshold: 500, emoji: "â¤ï¸â€ðŸ”¥" },
+{ threshold: 1000, emoji: "ðŸŒŸðŸ«¶ðŸŒŸ" },
+{ threshold: 2000, emoji: "âœ¨ðŸ’Ÿâœ¨" },
+{ threshold: 5000, emoji: "âš¡ï¸ðŸ˜µâ€ðŸ’«âš¡" },
+{ threshold: 10000, emoji: "âœ¨âš¡ï¸ðŸ˜±âš¡âœ¨" }
 ]
 }),
 friend_locket_count_config: JSON.stringify({
 items: [
 { threshold: 0, icon_name: "heart" },
 { threshold: 1, icon_name: "heart.fill" },
-{ threshold: 10, emoji: "🤍" },
-{ threshold: 100, emoji: "💛" },
-{ threshold: 500, emoji: "❤️‍🔥" },
-{ threshold: 1000, emoji: "✨💗✨" },
-{ threshold: 2000, emoji: "✨️⭐️✨" },
-{ threshold: 5000, emoji: "✨💎✨" },
-{ threshold: 10000, emoji: "✨🔐💛✨" }
+{ threshold: 10, emoji: "ðŸ¤" },
+{ threshold: 100, emoji: "ðŸ’›" },
+{ threshold: 500, emoji: "â¤ï¸â€ðŸ”¥" },
+{ threshold: 1000, emoji: "âœ¨ðŸ’—âœ¨" },
+{ threshold: 2000, emoji: "âœ¨ï¸â­ï¸âœ¨" },
+{ threshold: 5000, emoji: "âœ¨ðŸ’Žâœ¨" },
+{ threshold: 10000, emoji: "âœ¨ðŸ”ðŸ’›âœ¨" }
 ]
 }),
 new_friends_monitoring_enabled: "true",
@@ -333,7 +333,7 @@ default_style: "royal_gold_vip",
 styles: [
 {
 id: "royal_gold_vip",
-name: "👑 VIP Royal Gold",
+name: "ðŸ‘‘ VIP Royal Gold",
 border_style: "ornate_gold",
 crown_badge: true,
 badge_text: "VIP",
@@ -344,7 +344,7 @@ overlay_asset: "royal_crown_frame"
 },
 {
 id: "verified_blue_vip",
-name: "💎 Tích Xanh Verified VIP",
+name: "ðŸ’Ž TÃ­ch Xanh Verified VIP",
 border_style: "ornate_gold",
 crown_badge: true,
 badge_text: "VERIFIED",
@@ -451,7 +451,7 @@ overlay_dynamic_captions: JSON.stringify([
 ]),
 overlay_items: JSON.stringify([
 {
-"section": "🎨 Hoàng Tiến",
+"section": "ðŸŽ¨ HoÃ ng Tiáº¿n",
 "items": [
 {
 "overlay_id": "caption:standard",
@@ -548,7 +548,7 @@ overlay_items: JSON.stringify([
 ]
 },
 {
-"section": "🎨 Tình yêu & Cơm chó 💕",
+"section": "ðŸŽ¨ TÃ¬nh yÃªu & CÆ¡m chÃ³ ðŸ’•",
 "items": [
 {
 "overlay_id": "caption:em_nho_anhh",
@@ -562,11 +562,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🥺",
+"data": "ðŸ¥º",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "em nhớ anhh",
+"text": "em nhá»› anhh",
 "text_color": "#8C1938",
 "type": "static_content"
 }
@@ -583,11 +583,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🥺",
+"data": "ðŸ¥º",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "nhớ anh tới mức hơi phiền",
+"text": "nhá»› anh tá»›i má»©c hÆ¡i phiá»n",
 "text_color": "#70445A",
 "type": "static_content"
 }
@@ -604,7 +604,7 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "💗",
+"data": "ðŸ’—",
 "type": "emoji"
 },
 "max_lines": 1,
@@ -625,11 +625,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🎀",
+"data": "ðŸŽ€",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "yêu cục dàng",
+"text": "yÃªu cá»¥c dÃ ng",
 "text_color": "#754454",
 "type": "static_content"
 }
@@ -646,7 +646,7 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "💗",
+"data": "ðŸ’—",
 "type": "emoji"
 },
 "max_lines": 1,
@@ -667,7 +667,7 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🫶",
+"data": "ðŸ«¶",
 "type": "emoji"
 },
 "max_lines": 1,
@@ -688,11 +688,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🧸",
+"data": "ðŸ§¸",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Baby Love 💖",
+"text": "Baby Love ðŸ’–",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -708,11 +708,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🫂",
+"data": "ðŸ«‚",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Muốn được ôm",
+"text": "Muá»‘n Ä‘Æ°á»£c Ã´m",
 "text_color": "#FFFFFF",
 "type": "static_content"
 }
@@ -729,11 +729,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "😘",
+"data": "ðŸ˜˜",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "cho hun miếng coi",
+"text": "cho hun miáº¿ng coi",
 "text_color": "#754252",
 "type": "static_content"
 }
@@ -750,11 +750,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "💤",
+"data": "ðŸ’¤",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "mê anh hơn mê ngủ",
+"text": "mÃª anh hÆ¡n mÃª ngá»§",
 "text_color": "#4F4770",
 "type": "static_content"
 }
@@ -771,11 +771,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🎀",
+"data": "ðŸŽ€",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "em bé cần được dỗ",
+"text": "em bÃ© cáº§n Ä‘Æ°á»£c dá»—",
 "text_color": "#812D4A",
 "type": "static_content"
 }
@@ -792,11 +792,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🤭",
+"data": "ðŸ¤­",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "iu thì nói, đừng có ngại",
+"text": "iu thÃ¬ nÃ³i, Ä‘á»«ng cÃ³ ngáº¡i",
 "text_color": "#704510",
 "type": "static_content"
 }
@@ -813,11 +813,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🎀",
+"data": "ðŸŽ€",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "iu hong thì bảo",
+"text": "iu hong thÃ¬ báº£o",
 "text_color": "#812626",
 "type": "static_content"
 }
@@ -834,11 +834,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🥹",
+"data": "ðŸ¥¹",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "anh có thương em thiệt hong",
+"text": "anh cÃ³ thÆ°Æ¡ng em thiá»‡t hong",
 "text_color": "#23466F",
 "type": "static_content"
 }
@@ -855,11 +855,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🫡",
+"data": "ðŸ«¡",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "yêu em là nhiệm vụ cả đời",
+"text": "yÃªu em lÃ  nhiá»‡m vá»¥ cáº£ Ä‘á»i",
 "text_color": "#24563A",
 "type": "static_content"
 }
@@ -876,11 +876,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🫠",
+"data": "ðŸ« ",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "crush nhìn em một cái là xong",
+"text": "crush nhÃ¬n em má»™t cÃ¡i lÃ  xong",
 "text_color": "#593B68",
 "type": "static_content"
 }
@@ -897,11 +897,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🫶",
+"data": "ðŸ«¶",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "anh là ngoại lệ của em",
+"text": "anh lÃ  ngoáº¡i lá»‡ cá»§a em",
 "text_color": "#205953",
 "type": "static_content"
 }
@@ -917,11 +917,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "💭",
+"data": "ðŸ’­",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Đang bận tương tư",
+"text": "Äang báº­n tÆ°Æ¡ng tÆ°",
 "text_color": "#FFFFFF",
 "type": "static_content"
 }
@@ -937,11 +937,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "💘",
+"data": "ðŸ’˜",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Mắc bẫy tình yêu",
+"text": "Máº¯c báº«y tÃ¬nh yÃªu",
 "text_color": "#000000E6",
 "type": "static_content"
 }
@@ -958,11 +958,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "💍",
+"data": "ðŸ’",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "hông ấy mình cưới nhau đi",
+"text": "hÃ´ng áº¥y mÃ¬nh cÆ°á»›i nhau Ä‘i",
 "text_color": "#70465B",
 "type": "static_content"
 }
@@ -978,14 +978,14 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "💍",
+"data": "ðŸ’",
 "type": "emoji"
 },
 "max_lines": 1,
 "text": "Wedding Time!",
 "localized_text": {
 "en": "Wedding Time!",
-"vn": "Đám cưới nè!"
+"vn": "ÄÃ¡m cÆ°á»›i nÃ¨!"
 },
 "text_color": "#FFFFFFE6",
 "type": "static_content"
@@ -1002,7 +1002,7 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "💕",
+"data": "ðŸ’•",
 "type": "emoji"
 },
 "max_lines": 1,
@@ -1023,11 +1023,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "❤️🩹",
+"data": "â¤ï¸ðŸ©¹",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Tưởng love hoá ra lốp",
+"text": "TÆ°á»Ÿng love hoÃ¡ ra lá»‘p",
 "text_color": "#64152F",
 "type": "static_content"
 }
@@ -1043,14 +1043,14 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🇻🇳",
+"data": "ðŸ‡»ðŸ‡³",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Cảm thấy hạnh phúc",
+"text": "Cáº£m tháº¥y háº¡nh phÃºc",
 "localized_text": {
 "en": "Feeling Happy",
-"vn": "Cảm thấy hạnh phúc"
+"vn": "Cáº£m tháº¥y háº¡nh phÃºc"
 },
 "text_color": "#FFFFFFE6",
 "type": "static_content"
@@ -1059,7 +1059,7 @@ overlay_items: JSON.stringify([
 ]
 },
 {
-"section": "🎨 Holiday Caption",
+"section": "ðŸŽ¨ Holiday Caption",
 "items": [
 {
 "overlay_id": "caption:halloween_2026",
@@ -1072,7 +1072,7 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🎃",
+"data": "ðŸŽƒ",
 "type": "emoji"
 },
 "max_lines": 1,
@@ -1096,14 +1096,14 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🍂",
+"data": "ðŸ‚",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Xin chào Mùa Thu",
+"text": "Xin chÃ o MÃ¹a Thu",
 "localized_text": {
-"en": "Xin chào Mùa Thu",
-"vn": "Xin chào Mùa Thu"
+"en": "Xin chÃ o MÃ¹a Thu",
+"vn": "Xin chÃ o MÃ¹a Thu"
 },
 "text_color": "#FFFFFF",
 "type": "static_content"
@@ -1120,14 +1120,14 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🕯️",
+"data": "ðŸ•¯ï¸",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Giáng sinh an lành",
+"text": "GiÃ¡ng sinh an lÃ nh",
 "localized_text": {
-"en": "Giáng sinh an lành",
-"vn": "Giáng sinh an lành"
+"en": "GiÃ¡ng sinh an lÃ nh",
+"vn": "GiÃ¡ng sinh an lÃ nh"
 },
 "text_color": "#FFFFFF",
 "type": "static_content"
@@ -1144,14 +1144,14 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🎄",
+"data": "ðŸŽ„",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Giáng sinh an lành",
+"text": "GiÃ¡ng sinh an lÃ nh",
 "localized_text": {
-"en": "Giáng sinh an lành",
-"vn": "Giáng sinh an lành"
+"en": "GiÃ¡ng sinh an lÃ nh",
+"vn": "GiÃ¡ng sinh an lÃ nh"
 },
 "text_color": "#FFFFFF",
 "type": "static_content"
@@ -1168,14 +1168,14 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🥂",
+"data": "ðŸ¥‚",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Xin chào 2027!",
+"text": "Xin chÃ o 2027!",
 "localized_text": {
-"en": "Xin chào 2027!",
-"vn": "Xin chào 2027!"
+"en": "Xin chÃ o 2027!",
+"vn": "Xin chÃ o 2027!"
 },
 "text_color": "#643F00",
 "type": "static_content"
@@ -1192,14 +1192,14 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "💫",
+"data": "ðŸ’«",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Xin chào 2027!",
+"text": "Xin chÃ o 2027!",
 "localized_text": {
-"en": "Xin chào 2027!",
-"vn": "Xin chào 2027!"
+"en": "Xin chÃ o 2027!",
+"vn": "Xin chÃ o 2027!"
 },
 "text_color": "#FFFFFF",
 "type": "static_content"
@@ -1224,7 +1224,7 @@ overlay_items: JSON.stringify([
 ]
 },
 {
-"section": "🎨 Decorative by Locket",
+"section": "ðŸŽ¨ Decorative by Locket",
 "items": [
 {
 "overlay_id": "caption:toi_nho_em",
@@ -1237,7 +1237,7 @@ overlay_items: JSON.stringify([
 ]
 },
 "max_lines": 1,
-"text": "보고 싶어 🥺",
+"text": "ë³´ê³  ì‹¶ì–´ ðŸ¥º",
 "text_color": "#000000E6",
 "type": "static_content"
 }
@@ -1253,7 +1253,7 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🪩",
+"data": "ðŸª©",
 "type": "emoji"
 },
 "max_lines": 1,
@@ -1275,7 +1275,7 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "☀️",
+"data": "â˜€ï¸",
 "type": "emoji"
 },
 "max_lines": 1,
@@ -1297,7 +1297,7 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🌙",
+"data": "ðŸŒ™",
 "type": "emoji"
 },
 "max_lines": 1,
@@ -1317,7 +1317,7 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🕶",
+"data": "ðŸ•¶",
 "type": "emoji"
 },
 "max_lines": 1,
@@ -1337,7 +1337,7 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🥰",
+"data": "ðŸ¥°",
 "type": "emoji"
 },
 "max_lines": 1,
@@ -1349,7 +1349,7 @@ overlay_items: JSON.stringify([
 ]
 },
 {
-"section": "🎨 Decorative",
+"section": "ðŸŽ¨ Decorative",
 "items": [
 {
 "overlay_id": "caption:feeling_cute",
@@ -1362,14 +1362,14 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🌷",
+"data": "ðŸŒ·",
 "type": "emoji"
 },
 "max_lines": 1,
 "text": "Feeling Cute",
 "localized_text": {
 "en": "Feeling Cute",
-"vn": "Cảm thấy dthw"
+"vn": "Cáº£m tháº¥y dthw"
 },
 "text_color": "#FFFFFFE5",
 "type": "static_content"
@@ -1387,7 +1387,7 @@ overlay_items: JSON.stringify([
 ]
 },
 "max_lines": 1,
-"text": "Cu 🐎",
+"text": "Cu ðŸŽ",
 "text_color": "#633B24",
 "type": "static_content"
 }
@@ -1404,11 +1404,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🐕",
+"data": "ðŸ•",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Tuất",
+"text": "Tuáº¥t",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -1424,14 +1424,14 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "💍",
+"data": "ðŸ’",
 "type": "emoji"
 },
 "max_lines": 1,
 "text": "Wedding Time!",
 "localized_text": {
 "en": "Wedding Time!",
-"vn": "Đám cưới nè!"
+"vn": "ÄÃ¡m cÆ°á»›i nÃ¨!"
 },
 "text_color": "#FFFFFFE6",
 "type": "static_content"
@@ -1448,14 +1448,14 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🇻🇳",
+"data": "ðŸ‡»ðŸ‡³",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Cảm thấy hạnh phúc",
+"text": "Cáº£m tháº¥y háº¡nh phÃºc",
 "localized_text": {
 "en": "Feeling Happy",
-"vn": "Cảm thấy hạnh phúc"
+"vn": "Cáº£m tháº¥y háº¡nh phÃºc"
 },
 "text_color": "#FFFFFFE6",
 "type": "static_content"
@@ -1472,14 +1472,14 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "☕",
+"data": "â˜•",
 "type": "emoji"
 },
 "max_lines": 1,
 "text": "Coffee Time!",
 "localized_text": {
 "en": "Coffee Time!",
-"vn": "Giờ uống cà phê!"
+"vn": "Giá» uá»‘ng cÃ  phÃª!"
 },
 "text_color": "#FFFFFFE6",
 "type": "static_content"
@@ -1496,14 +1496,14 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🐍",
+"data": "ðŸ",
 "type": "emoji"
 },
 "max_lines": 1,
 "text": "Snake Vibes",
 "localized_text": {
 "en": "Snake Vibes",
-"vn": "Chất rắn"
+"vn": "Cháº¥t ráº¯n"
 },
 "text_color": "#FFFFFFE6",
 "type": "static_content"
@@ -1520,14 +1520,14 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🍦",
+"data": "ðŸ¦",
 "type": "emoji"
 },
 "max_lines": 1,
 "text": "Mixue Time!",
 "localized_text": {
 "en": "Mixue Time!",
-"vn": "Giờ Mixue!"
+"vn": "Giá» Mixue!"
 },
 "text_color": "#000000E6",
 "type": "static_content"
@@ -1544,7 +1544,7 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "📷",
+"data": "ðŸ“·",
 "type": "emoji"
 },
 "max_lines": 1,
@@ -1564,7 +1564,7 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🎬",
+"data": "ðŸŽ¬",
 "type": "emoji"
 },
 "max_lines": 1,
@@ -1584,7 +1584,7 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "💕",
+"data": "ðŸ’•",
 "type": "emoji"
 },
 "max_lines": 1,
@@ -1604,14 +1604,14 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🎓",
+"data": "ðŸŽ“",
 "type": "emoji"
 },
 "max_lines": 1,
 "text": "Happy Graduation Day!",
 "localized_text": {
 "en": "Happy Graduation Day!",
-"vn": "Chúc mừng tốt nghiệp!"
+"vn": "ChÃºc má»«ng tá»‘t nghiá»‡p!"
 },
 "text_color": "#FFFFFFE6",
 "type": "static_content"
@@ -1628,14 +1628,14 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🛍️",
+"data": "ðŸ›ï¸",
 "type": "emoji"
 },
 "max_lines": 1,
 "text": "Shopping Time!",
 "localized_text": {
 "en": "Shopping Time!",
-"vn": "Giờ mua sắm!"
+"vn": "Giá» mua sáº¯m!"
 },
 "text_color": "#000000E6",
 "type": "static_content"
@@ -1652,14 +1652,14 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🍽️",
+"data": "ðŸ½ï¸",
 "type": "emoji"
 },
 "max_lines": 1,
 "text": "Dinner Time!",
 "localized_text": {
 "en": "Dinner Time!",
-"vn": "Giờ ăn tối!"
+"vn": "Giá» Äƒn tá»‘i!"
 },
 "text_color": "#FFFFFFE6",
 "type": "static_content"
@@ -1676,14 +1676,14 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🌴",
+"data": "ðŸŒ´",
 "type": "emoji"
 },
 "max_lines": 1,
 "text": "Chilling Time!",
 "localized_text": {
 "en": "Chilling Time!",
-"vn": "Giờ thư giãn!"
+"vn": "Giá» thÆ° giÃ£n!"
 },
 "text_color": "#FFFFFFE6",
 "type": "static_content"
@@ -1692,7 +1692,7 @@ overlay_items: JSON.stringify([
 ]
 },
 {
-"section": "🎨 Độc lạ đời sống",
+"section": "ðŸŽ¨ Äá»™c láº¡ Ä‘á»i sá»‘ng",
 "items": [
 {
 "overlay_id": "caption:xin_vinh_biet_cu",
@@ -1705,11 +1705,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🕯️",
+"data": "ðŸ•¯ï¸",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Xin vĩnh biệt cụ",
+"text": "Xin vÄ©nh biá»‡t cá»¥",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -1725,11 +1725,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🏃💨",
+"data": "ðŸƒðŸ’¨",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Chạy ngay đi",
+"text": "Cháº¡y ngay Ä‘i",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -1746,11 +1746,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "💸",
+"data": "ðŸ’¸",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Lúc nào có tiền thì mới đi á",
+"text": "LÃºc nÃ o cÃ³ tiá»n thÃ¬ má»›i Ä‘i Ã¡",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -1766,11 +1766,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🥔",
+"data": "ðŸ¥”",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Cứ từ từ khoai sẽ nhừ",
+"text": "Cá»© tá»« tá»« khoai sáº½ nhá»«",
 "text_color": "#000000E6",
 "type": "static_content"
 }
@@ -1786,11 +1786,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🎲",
+"data": "ðŸŽ²",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Kiểm tra nhân phẩm",
+"text": "Kiá»ƒm tra nhÃ¢n pháº©m",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -1806,11 +1806,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "💳",
+"data": "ðŸ’³",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "đọc số tài khoản",
+"text": "Ä‘á»c sá»‘ tÃ i khoáº£n",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -1826,11 +1826,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🏃",
+"data": "ðŸƒ",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "ai sợ thì đi về",
+"text": "ai sá»£ thÃ¬ Ä‘i vá»",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -1846,11 +1846,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🧶",
+"data": "ðŸ§¶",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "còn cái nịt",
+"text": "cÃ²n cÃ¡i ná»‹t",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -1866,11 +1866,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🎤",
+"data": "ðŸŽ¤",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "cảnh báo có hát",
+"text": "cáº£nh bÃ¡o cÃ³ hÃ¡t",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -1886,11 +1886,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "😔",
+"data": "ðŸ˜”",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Thân chưa mà dỡn",
+"text": "ThÃ¢n chÆ°a mÃ  dá»¡n",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -1906,11 +1906,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🤔",
+"data": "ðŸ¤”",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Ai mượn?",
+"text": "Ai mÆ°á»£n?",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -1926,11 +1926,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🥺",
+"data": "ðŸ¥º",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Hay ra dẻ quá à!",
+"text": "Hay ra dáº» quÃ¡ Ã !",
 "text_color": "#000000E6",
 "type": "static_content"
 }
@@ -1946,11 +1946,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🎮",
+"data": "ðŸŽ®",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Giảm sức mạnh con tướng",
+"text": "Giáº£m sá»©c máº¡nh con tÆ°á»›ng",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -1966,11 +1966,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "😭",
+"data": "ðŸ˜­",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Mắc cỡ quá hai ơi",
+"text": "Máº¯c cá»¡ quÃ¡ hai Æ¡i",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -1986,11 +1986,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🛞",
+"data": "ðŸ›ž",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Mình là lốp",
+"text": "MÃ¬nh lÃ  lá»‘p",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2006,11 +2006,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "😎",
+"data": "ðŸ˜Ž",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Đẹp trai có gì sai",
+"text": "Äáº¹p trai cÃ³ gÃ¬ sai",
 "text_color": "#000000E6",
 "type": "static_content"
 }
@@ -2026,11 +2026,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🪷",
+"data": "ðŸª·",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Mong tôn hoa sen thấy cảnh này",
+"text": "Mong tÃ´n hoa sen tháº¥y cáº£nh nÃ y",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2046,11 +2046,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🥊",
+"data": "ðŸ¥Š",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "đấm nhau không",
+"text": "Ä‘áº¥m nhau khÃ´ng",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2066,11 +2066,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🐉",
+"data": "ðŸ‰",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "siêu cấp bá khí",
+"text": "siÃªu cáº¥p bÃ¡ khÃ­",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2086,11 +2086,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "👻",
+"data": "ðŸ‘»",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "dự án ma",
+"text": "dá»± Ã¡n ma",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2106,11 +2106,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "😤",
+"data": "ðŸ˜¤",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Dỗi rồi",
+"text": "Dá»—i rá»“i",
 "text_color": "#FFFFFF",
 "type": "static_content"
 }
@@ -2126,11 +2126,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "💭",
+"data": "ðŸ’­",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Đang bận tương tư",
+"text": "Äang báº­n tÆ°Æ¡ng tÆ°",
 "text_color": "#FFFFFF",
 "type": "static_content"
 }
@@ -2146,11 +2146,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🐤",
+"data": "ðŸ¤",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Mỏ hỗn nhưng tâm hiền",
+"text": "Má» há»—n nhÆ°ng tÃ¢m hiá»n",
 "text_color": "#FFFFFF",
 "type": "static_content"
 }
@@ -2166,11 +2166,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🫂",
+"data": "ðŸ«‚",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Muốn được ôm",
+"text": "Muá»‘n Ä‘Æ°á»£c Ã´m",
 "text_color": "#FFFFFF",
 "type": "static_content"
 }
@@ -2178,7 +2178,7 @@ overlay_items: JSON.stringify([
 ]
 },
 {
-"section": "🎨 Trend TikTok (36 Caption)",
+"section": "ðŸŽ¨ Trend TikTok (36 Caption)",
 "items": [
 {
 "overlay_id": "caption:hoi_chieu_troi_mua",
@@ -2191,11 +2191,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🌧️",
+"data": "ðŸŒ§ï¸",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Hồi chiều trời mưa...",
+"text": "Há»“i chiá»u trá»i mÆ°a...",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2211,11 +2211,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🍂",
+"data": "ðŸ‚",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "côn viên lá làn",
+"text": "cÃ´n viÃªn lÃ¡ lÃ n",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2232,11 +2232,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🪳",
+"data": "ðŸª³",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Gián đáng iu hong",
+"text": "GiÃ¡n Ä‘Ã¡ng iu hong",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2253,11 +2253,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🙀",
+"data": "ðŸ™€",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Nấu xói",
+"text": "Náº¥u xÃ³i",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2275,11 +2275,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "💰",
+"data": "ðŸ’°",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Có tiền làm phiền thiên hạ",
+"text": "CÃ³ tiá»n lÃ m phiá»n thiÃªn háº¡",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2297,11 +2297,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🤐",
+"data": "ðŸ¤",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Người im lặng gặp người hay nói",
+"text": "NgÆ°á»i im láº·ng gáº·p ngÆ°á»i hay nÃ³i",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2319,11 +2319,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "💅",
+"data": "ðŸ’…",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "rồi lét luôn",
+"text": "rá»“i lÃ©t luÃ´n",
 "text_color": "#000000E6",
 "type": "static_content"
 }
@@ -2341,11 +2341,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🌈",
+"data": "ðŸŒˆ",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "rồi gay luôn",
+"text": "rá»“i gay luÃ´n",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2361,11 +2361,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🙉",
+"data": "ðŸ™‰",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Tuyệt đối không nghe",
+"text": "Tuyá»‡t Ä‘á»‘i khÃ´ng nghe",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2383,11 +2383,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🪞",
+"data": "ðŸªž",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Cha này tự luyến ghê",
+"text": "Cha nÃ y tá»± luyáº¿n ghÃª",
 "text_color": "#000000E6",
 "type": "static_content"
 }
@@ -2404,11 +2404,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🚨",
+"data": "ðŸš¨",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Có biến có biến",
+"text": "CÃ³ biáº¿n cÃ³ biáº¿n",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2425,11 +2425,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🍿",
+"data": "ðŸ¿",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Hóng drama",
+"text": "HÃ³ng drama",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2446,11 +2446,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "😂",
+"data": "ðŸ˜‚",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Cười vcl m oi",
+"text": "CÆ°á»i vcl m oi",
 "text_color": "#000000E6",
 "type": "static_content"
 }
@@ -2467,11 +2467,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "😳",
+"data": "ðŸ˜³",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "vl m ơi?",
+"text": "vl m Æ¡i?",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2489,11 +2489,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🤫",
+"data": "ðŸ¤«",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Nói hết bị mật thì có yêu hong",
+"text": "NÃ³i háº¿t bá»‹ máº­t thÃ¬ cÃ³ yÃªu hong",
 "text_color": "#000000E6",
 "type": "static_content"
 }
@@ -2509,11 +2509,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "💎",
+"data": "ðŸ’Ž",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Flex đến hơi thở cuối",
+"text": "Flex Ä‘áº¿n hÆ¡i thá»Ÿ cuá»‘i",
 "text_color": "#000000E6",
 "type": "static_content"
 }
@@ -2529,11 +2529,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🤯",
+"data": "ðŸ¤¯",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Overthinking vai chưởng",
+"text": "Overthinking vai chÆ°á»Ÿng",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2549,11 +2549,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🙄",
+"data": "ðŸ™„",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Chan bố mày đi",
+"text": "Chan bá»‘ mÃ y Ä‘i",
 "text_color": "#FFFFFF",
 "type": "static_content"
 }
@@ -2569,11 +2569,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🥬",
+"data": "ðŸ¥¬",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "oách xà lách",
+"text": "oÃ¡ch xÃ  lÃ¡ch",
 "text_color": "#FFFFFF",
 "type": "static_content"
 }
@@ -2590,11 +2590,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "💔",
+"data": "ðŸ’”",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "lại phải lọ",
+"text": "láº¡i pháº£i lá»",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2610,11 +2610,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "📞",
+"data": "ðŸ“ž",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Ủa alo",
+"text": "á»¦a alo",
 "text_color": "#FFFFFF",
 "type": "static_content"
 }
@@ -2630,11 +2630,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🍿",
+"data": "ðŸ¿",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Kể chuyện nghe chơi",
+"text": "Ká»ƒ chuyá»‡n nghe chÆ¡i",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2650,11 +2650,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🥀",
+"data": "ðŸ¥€",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "hôm nay tôi buồn",
+"text": "hÃ´m nay tÃ´i buá»“n",
 "text_color": "#FFFFFF",
 "type": "static_content"
 }
@@ -2670,11 +2670,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "💅",
+"data": "ðŸ’…",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Xinh đẹp tuyệt vời",
+"text": "Xinh Ä‘áº¹p tuyá»‡t vá»i",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2690,11 +2690,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🫠",
+"data": "ðŸ« ",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Trầm cảm nhẹ",
+"text": "Tráº§m cáº£m nháº¹",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2710,11 +2710,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "⭐",
+"data": "â­",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Chưa đủ wow",
+"text": "ChÆ°a Ä‘á»§ wow",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2730,11 +2730,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🎁",
+"data": "ðŸŽ",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Bóc trúng sít rịt",
+"text": "BÃ³c trÃºng sÃ­t rá»‹t",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2750,11 +2750,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "😅",
+"data": "ðŸ˜…",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Hên lắm mới xui được vậy á",
+"text": "HÃªn láº¯m má»›i xui Ä‘Æ°á»£c váº­y Ã¡",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2770,11 +2770,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "👤",
+"data": "ðŸ‘¤",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Ra đường nể mỗi anh",
+"text": "Ra Ä‘Æ°á»ng ná»ƒ má»—i anh",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2790,11 +2790,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🚀",
+"data": "ðŸš€",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Cũng cứng đi",
+"text": "CÅ©ng cá»©ng Ä‘i",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2810,11 +2810,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "📷",
+"data": "ðŸ“·",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Tuyệt đối điện ảnh",
+"text": "Tuyá»‡t Ä‘á»‘i Ä‘iá»‡n áº£nh",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2830,11 +2830,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "⚡",
+"data": "âš¡",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Đủ bá khí chưa",
+"text": "Äá»§ bÃ¡ khÃ­ chÆ°a",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2850,11 +2850,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "❓",
+"data": "â“",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Ủa alo?",
+"text": "á»¦a alo?",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2870,11 +2870,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "❗",
+"data": "â—",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Cái gì vậy trời",
+"text": "CÃ¡i gÃ¬ váº­y trá»i",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2890,11 +2890,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "❌",
+"data": "âŒ",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Này là hết cứu",
+"text": "NÃ y lÃ  háº¿t cá»©u",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2910,11 +2910,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "📷",
+"data": "ðŸ“·",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Quá là điện ảnh",
+"text": "QuÃ¡ lÃ  Ä‘iá»‡n áº£nh",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -2922,7 +2922,7 @@ overlay_items: JSON.stringify([
 ]
 },
 {
-"section": "🎨 Gen Z Life 🩻",
+"section": "ðŸŽ¨ Gen Z Life ðŸ©»",
 "items": [
 {
 "overlay_id": "caption:hao_han",
@@ -2935,11 +2935,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🗡️",
+"data": "ðŸ—¡ï¸",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Hảo hán",
+"text": "Háº£o hÃ¡n",
 "text_color": "#FFFFFF",
 "type": "static_content"
 }
@@ -2955,11 +2955,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🤧",
+"data": "ðŸ¤§",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Cảm lạnh",
+"text": "Cáº£m láº¡nh",
 "text_color": "#FFFFFF",
 "type": "static_content"
 }
@@ -2975,11 +2975,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🏳️",
+"data": "ðŸ³ï¸",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Bất lực",
+"text": "Báº¥t lá»±c",
 "text_color": "#FFFFFF",
 "type": "static_content"
 }
@@ -2995,11 +2995,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🥺",
+"data": "ðŸ¥º",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Xin lũi được chưa",
+"text": "Xin lÅ©i Ä‘Æ°á»£c chÆ°a",
 "text_color": "#000000",
 "type": "static_content"
 }
@@ -3015,11 +3015,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "😭",
+"data": "ðŸ˜­",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Rớt nước mắt",
+"text": "Rá»›t nÆ°á»›c máº¯t",
 "text_color": "#FFFFFF",
 "type": "static_content"
 }
@@ -3035,11 +3035,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "📉",
+"data": "ðŸ“‰",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Gục ngã",
+"text": "Gá»¥c ngÃ£",
 "text_color": "#FFFFFF",
 "type": "static_content"
 }
@@ -3055,11 +3055,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🌪️",
+"data": "ðŸŒªï¸",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Tiền đình",
+"text": "Tiá»n Ä‘Ã¬nh",
 "text_color": "#FFFFFF",
 "type": "static_content"
 }
@@ -3075,11 +3075,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "👎",
+"data": "ðŸ‘Ž",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Chê mạnh",
+"text": "ChÃª máº¡nh",
 "text_color": "#FFFFFF",
 "type": "static_content"
 }
@@ -3095,11 +3095,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "💅",
+"data": "ðŸ’…",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Xinh gái ấn phím 1",
+"text": "Xinh gÃ¡i áº¥n phÃ­m 1",
 "text_color": "#FFFFFF",
 "type": "static_content"
 }
@@ -3115,11 +3115,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🤡",
+"data": "ðŸ¤¡",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Đi làm vì đam mê",
+"text": "Äi lÃ m vÃ¬ Ä‘am mÃª",
 "text_color": "#FFFFFF",
 "type": "static_content"
 }
@@ -3127,7 +3127,7 @@ overlay_items: JSON.stringify([
 ]
 },
 {
-"section": "🎨 Meme vui nhộn",
+"section": "ðŸŽ¨ Meme vui nhá»™n",
 "items": [
 {
 "overlay_id": "caption:cuoi_xiu",
@@ -3140,11 +3140,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "😎",
+"data": "ðŸ˜Ž",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Cười xỉu",
+"text": "CÆ°á»i xá»‰u",
 "text_color": "#000000E6",
 "type": "static_content"
 }
@@ -3160,11 +3160,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🐉",
+"data": "ðŸ‰",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Toang thật rồi",
+"text": "Toang tháº­t rá»“i",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3180,11 +3180,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "❗",
+"data": "â—",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Tới rồi tới rồi",
+"text": "Tá»›i rá»“i tá»›i rá»“i",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3200,11 +3200,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "❓",
+"data": "â“",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Không thể tin nổi",
+"text": "KhÃ´ng thá»ƒ tin ná»•i",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3212,7 +3212,7 @@ overlay_items: JSON.stringify([
 ]
 },
 {
-"section": "🎨 Đời sống",
+"section": "ðŸŽ¨ Äá»i sá»‘ng",
 "items": [
 {
 "overlay_id": "caption:ngay_moi_vui_ve",
@@ -3225,11 +3225,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "☀️",
+"data": "â˜€ï¸",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Ngày mới vui vẻ",
+"text": "NgÃ y má»›i vui váº»",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3245,11 +3245,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🌙",
+"data": "ðŸŒ™",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Ngủ ngon",
+"text": "Ngá»§ ngon",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3265,11 +3265,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🍽️",
+"data": "ðŸ½ï¸",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Ăn cơm chưa?",
+"text": "Ä‚n cÆ¡m chÆ°a?",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3285,11 +3285,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "✈️",
+"data": "âœˆï¸",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Đi chơi không?",
+"text": "Äi chÆ¡i khÃ´ng?",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3297,7 +3297,7 @@ overlay_items: JSON.stringify([
 ]
 },
 {
-"section": "🎨 Gen Z Slay",
+"section": "ðŸŽ¨ Gen Z Slay",
 "items": [
 {
 "overlay_id": "caption:tinh_hoa_hoi_tu",
@@ -3310,11 +3310,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "✨",
+"data": "âœ¨",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Tinh hoa hội tụ",
+"text": "Tinh hoa há»™i tá»¥",
 "text_color": "#000000E6",
 "type": "static_content"
 }
@@ -3330,11 +3330,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🕶️",
+"data": "ðŸ•¶ï¸",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Phụ tình không phụ bản",
+"text": "Phá»¥ tÃ¬nh khÃ´ng phá»¥ báº£n",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3350,11 +3350,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🌸",
+"data": "ðŸŒ¸",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Ngoan xinh yêu của ai?",
+"text": "Ngoan xinh yÃªu cá»§a ai?",
 "text_color": "#000000E6",
 "type": "static_content"
 }
@@ -3370,11 +3370,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "👌",
+"data": "ðŸ‘Œ",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Nhìn là biết uy tín",
+"text": "NhÃ¬n lÃ  biáº¿t uy tÃ­n",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3382,7 +3382,7 @@ overlay_items: JSON.stringify([
 ]
 },
 {
-"section": "🎨 Bất ổn & Khó đỡ",
+"section": "ðŸŽ¨ Báº¥t á»•n & KhÃ³ Ä‘á»¡",
 "items": [
 {
 "overlay_id": "caption:luon_vui_tuoi",
@@ -3395,11 +3395,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🤡",
+"data": "ðŸ¤¡",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Luôn vui tươi",
+"text": "LuÃ´n vui tÆ°Æ¡i",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3415,11 +3415,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🫠",
+"data": "ðŸ« ",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Bất ổn thật sự",
+"text": "Báº¥t á»•n tháº­t sá»±",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3435,11 +3435,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🗿",
+"data": "ðŸ—¿",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Không cảm xúc",
+"text": "KhÃ´ng cáº£m xÃºc",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3455,11 +3455,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🙈",
+"data": "ðŸ™ˆ",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Phụ huynh đừng xem",
+"text": "Phá»¥ huynh Ä‘á»«ng xem",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3467,7 +3467,7 @@ overlay_items: JSON.stringify([
 ]
 },
 {
-"section": "🎨 Check VAR & Hóng hớt",
+"section": "ðŸŽ¨ Check VAR & HÃ³ng há»›t",
 "items": [
 {
 "overlay_id": "caption:check_var",
@@ -3480,11 +3480,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "📺",
+"data": "ðŸ“º",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Check VAR liền",
+"text": "Check VAR liá»n",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3500,11 +3500,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🎀",
+"data": "ðŸŽ€",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Quá nhiều sự dễ thương",
+"text": "QuÃ¡ nhiá»u sá»± dá»… thÆ°Æ¡ng",
 "text_color": "#000000E6",
 "type": "static_content"
 }
@@ -3520,11 +3520,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "💘",
+"data": "ðŸ’˜",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Mắc bẫy tình yêu",
+"text": "Máº¯c báº«y tÃ¬nh yÃªu",
 "text_color": "#000000E6",
 "type": "static_content"
 }
@@ -3540,11 +3540,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🌪️",
+"data": "ðŸŒªï¸",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Sóng gió phủ đời trai",
+"text": "SÃ³ng giÃ³ phá»§ Ä‘á»i trai",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3552,7 +3552,7 @@ overlay_items: JSON.stringify([
 ]
 },
 {
-"section": "🎨 Góc Deadline & Đi Làm",
+"section": "ðŸŽ¨ GÃ³c Deadline & Äi LÃ m",
 "items": [
 {
 "overlay_id": "caption:deadline_ruot",
@@ -3565,11 +3565,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🔥",
+"data": "ðŸ”¥",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Deadline dí tụt quần",
+"text": "Deadline dÃ­ tá»¥t quáº§n",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3586,11 +3586,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "🐍",
+"data": "ðŸ",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Cả ổ rắn độc",
+"text": "Cáº£ á»• ráº¯n Ä‘á»™c",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3606,11 +3606,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "💸",
+"data": "ðŸ’¸",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Tiền đâu mà tiêu",
+"text": "Tiá»n Ä‘Ã¢u mÃ  tiÃªu",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3626,11 +3626,11 @@ overlay_items: JSON.stringify([
 ]
 },
 "icon": {
-"data": "☕",
+"data": "â˜•",
 "type": "emoji"
 },
 "max_lines": 1,
-"text": "Cần nạp cafein gấp",
+"text": "Cáº§n náº¡p cafein gáº¥p",
 "text_color": "#FFFFFFE6",
 "type": "static_content"
 }
@@ -3642,3 +3642,4 @@ overlay_items: JSON.stringify([
 $done({
 body: JSON.stringify(obj)
 });
+
