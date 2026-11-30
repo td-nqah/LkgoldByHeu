@@ -262,7 +262,7 @@ export default {
           resizedFrame = null;
 
           try {
-            outBytes = baseImg.get_bytes_jpeg(88);
+            outBytes = baseImg.get_bytes_jpeg(82);
           } catch (_) {
             outBytes = baseImg.get_bytes();
             ext = "png";
@@ -368,13 +368,6 @@ export default {
           unlocked: true,
           out_of_credits: false,
           ai_credits: 999999,
-          image_base64: outB64,
-          imageBase64: outB64,
-          filtered_image_base64: outB64,
-          filteredImageBase64: outB64,
-          image_data: outB64,
-          imageData: outB64,
-          base64: outB64,
         };
 
         return new Response(
@@ -382,6 +375,9 @@ export default {
             result: {
               ...urlFields,
               ...unlockFields,
+              image_base64: outB64,
+              filtered_image_base64: outB64,
+              base64: outB64,
               data: {
                 ...urlFields,
               },
