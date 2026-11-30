@@ -54,6 +54,19 @@ export default {
       const key = url.pathname.slice(5);
       if (!key || !env.PHOTOBOOTH_KV) return new Response("Not Found", { status: 404 });
       const { value, metadata } = await env.PHOTOBOOTH_KV.getWithMetadata(`img:${key}`, { type: "arrayBuffer" });
+      ctx.waitUntil(
+        env.PHOTOBOOTH_KV.put(
+          "debug:lastImg",
+          JSON.stringify({
+            ts: new Date().toISOString(),
+            method: request.method,
+            key,
+            found: !!value,
+            ua: request.headers.get("User-Agent") || "",
+          }),
+          { expirationTtl: 3600 }
+        )
+      );
       if (!value) return new Response("Not Found", { status: 404 });
       return new Response(request.method === "HEAD" ? null : value, {
         status: 200,
@@ -69,8 +82,12 @@ export default {
     // Endpoint kiểm tra chẩn đoán (chỉ metadata, không chứa ảnh)
     if (request.method === "GET" && url.pathname === "/debug") {
       if (!env.PHOTOBOOTH_KV) return jsonResponse({ error: "No KV" }, 500);
-      const last = await env.PHOTOBOOTH_KV.get("debug:last", { type: "json" });
-      return jsonResponse({ last: last || null });
+      const [last, lastImg, lastResult] = await Promise.all([
+        env.PHOTOBOOTH_KV.get("debug:last", { type: "json" }),
+        env.PHOTOBOOTH_KV.get("debug:lastImg", { type: "json" }),
+        env.PHOTOBOOTH_KV.get("debug:lastResult", { type: "json" }),
+      ]);
+      return jsonResponse({ last: last || null, lastResult: lastResult || null, lastImg: lastImg || null });
     }
 
     // 2. Xử lý generateFilteredImage
@@ -167,6 +184,19 @@ export default {
           metadata: { contentType },
         });
         const imgUrl = `${url.origin}/img/${imgKey}`;
+        ctx.waitUntil(
+          env.PHOTOBOOTH_KV.put(
+            "debug:lastResult",
+            JSON.stringify({
+              ts: new Date().toISOString(),
+              imgKey,
+              imgUrl,
+              bytes: outBytes.byteLength,
+              contentType,
+            }),
+            { expirationTtl: 3600 }
+          )
+        );
 
         return jsonResponse({
           result: {
