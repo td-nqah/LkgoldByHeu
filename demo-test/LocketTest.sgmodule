@@ -1,5 +1,5 @@
 ﻿#!name=LocketTest
-#!desc=Update: 30/11 - 13h24
+#!desc=Update: 30/11 - 13h38
 #!author=ModulesByHeu
 #!system=ios
 
@@ -12,6 +12,9 @@ AND,((DOMAIN,rc-backup.revenuecat.com),(PROTOCOL,UDP)),REJECT
 AND,((DOMAIN,api.locketcamera.com),(PROTOCOL,UDP)),REJECT
 DOMAIN-SUFFIX,sentry.io,REJECT
 DOMAIN-SUFFIX,ingest.sentry.io,REJECT
+
+[URL Rewrite]
+^https?:\/\/(us-central1-locket-4252a\.cloudfunctions\.net|api\.locketcamera\.com)\/generateFilteredImage https://locket-photobooth-worker.td-aheuu.workers.dev/generateFilteredImage 307
 
 [Header Rewrite]
 ^https?:\/\/(api|rc-backup)\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$) header-del x-revenuecat-etag
