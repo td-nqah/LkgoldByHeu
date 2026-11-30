@@ -1,29 +1,22 @@
-// Mock generateFilteredImage via Cloudflare Worker without 307 redirect
-const WORKER_URL = "https://locket-photobooth-worker.td-aheuu.workers.dev/generateFilteredImage";
+// Test schema #1: echo request image_url as {"result":{"outputUrl":"..."}}
+var bodyObj = {};
+try {
+  bodyObj = JSON.parse($request.body || "{}");
+} catch (e) {}
+var data = bodyObj.data || bodyObj;
+var imgUrl = data.image_url || data.imageUrl || data.photo_url || "";
 
-$httpClient.post(
-  {
-    url: WORKER_URL,
-    headers: { "Content-Type": "application/json" },
-    body: $request.body || "{}",
-  },
-  function (err, resp, data) {
-    if (err || !data) {
-      $done({
-        response: {
-          status: 502,
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ error: String(err || "Empty worker response") }),
-        },
-      });
-      return;
-    }
-    $done({
-      response: {
-        status: resp && resp.status ? resp.status : 200,
-        headers: { "Content-Type": "application/json" },
-        body: data,
+$done({
+  response: {
+    status: 200,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Access-Control-Allow-Origin": "*",
+    },
+    body: JSON.stringify({
+      result: {
+        outputUrl: imgUrl,
       },
-    });
-  }
-);
+    }),
+  },
+});
