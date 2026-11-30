@@ -1,4 +1,4 @@
-// Test schema #1: echo request image_url as {"result":{"outputUrl":"..."}}
+// Test schema #2: echo request image_url as {"result":{"image_url":"..."}}
 var bodyObj = {};
 try {
   bodyObj = JSON.parse($request.body || "{}");
@@ -15,7 +15,7 @@ $done({
     },
     body: JSON.stringify({
       result: {
-        outputUrl: imgUrl,
+        image_url: imgUrl,
       },
     }),
   },
