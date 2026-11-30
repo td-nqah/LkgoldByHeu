@@ -1,0 +1,15 @@
+{
+  "name": "locket-filter-worker",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@cf-wasm/photon": "^0.3.2"
+  },
+  "devDependencies": {
+    "wrangler": "^3.90.0"
+  }
+}
