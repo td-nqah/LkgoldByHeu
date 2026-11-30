@@ -37,7 +37,8 @@ export default {
       try {
         const body = await request.json().catch(() => ({}));
         const data = body.data || body;
-        const overlayUrl = data.overlay_image_url || (data.frame_name ? GITHUB_ASSETS_BASE + data.frame_name : null);
+        const frameId = data.filter_id || data.prompt || data.frame_name;
+        const overlayUrl = data.overlay_image_url || (frameId ? `${GITHUB_ASSETS_BASE}${frameId}.png` : null);
         const srcImageUrl = data.image_url || data.imageUrl || data.photo_url;
         const srcBase64 = data.image_base64 || data.image || data.photo;
 
@@ -84,12 +85,12 @@ export default {
 
         return jsonResponse({
           result: {
-            status: "success",
+            status: 200,
             image_url: imgUrl,
             filtered_image_url: imgUrl,
             url: imgUrl,
           },
-          status: "success",
+          status: 200,
         });
       } catch (err) {
         return jsonResponse({ error: err.message }, 500);
