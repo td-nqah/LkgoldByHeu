@@ -26,7 +26,18 @@ Các file `.sgmodule` trong repo tương thích với các ứng dụng proxy h�
 \- Hỗ trợ quay video **60 giây**.  
 \- Mở khóa các cờ tính năng: đổi icon app, theme camera, khung viền widget, huy hiệu Gold, xem lịch sử lượt xem, caption dài, đăng ảnh từ thư viện, xóa quảng cáo.
 
-### 2. `5in1.sgmodule` — **5in1ByHeu**
+```text
+https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/LocketGold.sgmodule
+```
+
+### 2. `LocketTest.sgmodule` — **LocketTest (Bản nhẹ)**
+\- Tương tự `LocketGold.sgmodule` nhưng dùng bản script rút gọn (`Firebase-Config-Min.js`).
+
+```text
+https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/LocketTest.sgmodule
+```
+
+### 3. `5in1.sgmodule` — **5in1ByHeu**
 Gói combo gọn nhẹ cho **5 ứng dụng**:  
 \- **Locket Gold** (kèm khung viền & filter).  
 \- **YouTube Premium** (chặn quảng cáo, phát nền, PiP).  
@@ -35,11 +46,19 @@ Gói combo gọn nhẹ cho **5 ứng dụng**:
 \- **PicsArt**.  
 \- Kèm bộ lọc chặn quảng cáo & tracking (`hostvn`, `noads`, `cloud`).
 
+```text
+https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/5in1.sgmodule
+```
+
 ### 4. `17in1.sgmodule` — **17in1ByHeu**
 Gói tầm trung cho **17 ứng dụng**:  
 \- **Giải trí & Mạng xã hội:** Locket Gold, YouTube Premium, Spotify, SoundCloud Go+.  
 \- **Chỉnh ảnh & Video:** VSCO, PicsArt, Lightroom, BeautyPlus, Wink, Meitu, ToonMe, PhotoshopExpress.  
 \- **Tài liệu & Tiện ích:** Truecaller, CamScanner, AdGuard, SparkMail, 1Blocker.
+
+```text
+https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/17in1.sgmodule
+```
 
 ### 5. `21in1.sgmodule` — **21in1ByHeu**
 Gói đầy đủ nhất, bao gồm toàn bộ tính năng của `5in1.sgmodule` và mở khóa thêm loạt ứng dụng:  
@@ -47,27 +66,6 @@ Gói đầy đủ nhất, bao gồm toàn bộ tính năng của `5in1.sgmodule`
 \- **Tài liệu & Tiện ích:** CamScanner, iLovePDF, Smallpdf, Tokcam, Truecaller, AdGuard.  
 \- Kèm bộ lọc chặn quảng cáo & tracking (`hostvn`, `noads`, `cloud`).
 
----
-
-## III. Cài đặt nhanh
-
-\- **Locket Gold:**
-```text
-https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/LocketGold.sgmodule
-```
-\- **Locket Test (Bản nhẹ):**
-```text
-https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/LocketTest.sgmodule
-```
-\- **Combo 5in1:**
-```text
-https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/5in1.sgmodule
-```
-\- **Combo 17in1:**
-```text
-https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/17in1.sgmodule
-```
-\- **Combo 21in1:**
 ```text
 https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/21in1.sgmodule
 ```
