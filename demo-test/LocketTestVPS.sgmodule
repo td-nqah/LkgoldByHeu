@@ -1,5 +1,5 @@
 #!name=LocketTestVPS
-#!desc=Update: 30/11 - 20h10 (VPS 163.223.9.98)
+#!desc=Update: 30/11 - 20h21 (VPS 163.223.9.98)
 #!author=ModulesByHeu
 #!system=ios
 
@@ -40,4 +40,4 @@ firebaseremoteconfigrealtime.googleapis.com = 0.0.0.0
 
 [MITM]
 skip-server-cert-verify = true
-hostname = %APPEND%, api.revenuecat.com, rc-backup.revenuecat.com, firebaseremoteconfig.googleapis.com, *.firebaseremoteconfig.googleapis.com, firebaseremoteconfigrealtime.googleapis.com, api.locketcamera.com
+hostname = %APPEND%, api.revenuecat.com, rc-backup.revenuecat.com, firebaseremoteconfig.googleapis.com, *.firebaseremoteconfig.googleapis.com, firebaseremoteconfigrealtime.googleapis.com, api.locketcamera.com, us-central1-locket-4252a.cloudfunctions.net
