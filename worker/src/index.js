@@ -46,13 +46,17 @@ export default {
           return jsonResponse({ result: { status: "success" }, status: "success" });
         }
 
-        // Tải ảnh gốc & ảnh khung song song
-        const [imgBytes, frameRes] = await Promise.all([
+        // Tải ảnh gốc & ảnh khung song song (fallback sang locket.dinhduyvinh.tech nếu repo chưa có)
+        let [imgBytes, frameRes] = await Promise.all([
           srcBase64
             ? Promise.resolve(decodeBase64ToBytes(srcBase64))
             : fetch(srcImageUrl).then((r) => r.arrayBuffer()).then((b) => new Uint8Array(b)),
           fetch(overlayUrl),
         ]);
+
+        if (!frameRes.ok && frameId && !data.overlay_image_url) {
+          frameRes = await fetch(`https://locket.dinhduyvinh.tech/images/${frameId}.png`);
+        }
 
         if (!frameRes.ok) {
           return jsonResponse({ error: "Frame not found" }, 404);
