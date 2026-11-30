@@ -20,6 +20,15 @@ function decodeBase64ToBytes(b64) {
   return bytes;
 }
 
+function encodeBytesToBase64(bytes) {
+  let bin = "";
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  }
+  return btoa(bin);
+}
+
 function pickFirstString(...vals) {
   for (const v of vals) {
     if (typeof v === "string" && v.trim()) return v.trim();
@@ -348,6 +357,7 @@ export default {
           final_url: imgUrl,
           finalUrl: imgUrl,
         };
+        const outB64 = encodeBytesToBase64(outBytes);
         const unlockFields = {
           status: "success",
           success: true,
@@ -358,6 +368,13 @@ export default {
           unlocked: true,
           out_of_credits: false,
           ai_credits: 999999,
+          image_base64: outB64,
+          imageBase64: outB64,
+          filtered_image_base64: outB64,
+          filteredImageBase64: outB64,
+          image_data: outB64,
+          imageData: outB64,
+          base64: outB64,
         };
 
         return new Response(
