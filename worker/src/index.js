@@ -175,46 +175,96 @@ export default {
           }, 400);
         }
 
-        // Tải ảnh gốc & ảnh khung song song
+        const tStart = Date.now();
+        // Tải ảnh gốc & ảnh khung song song (cache PNG khung trên edge + timeout an toàn)
+        const fetchWithTimeout = (targetUrl, cfOpts) =>
+          fetch(targetUrl, { signal: AbortSignal.timeout(15000), ...(cfOpts ? { cf: cfOpts } : {}) });
+
         let [imgBytes, frameRes] = await Promise.all([
           srcBase64
             ? Promise.resolve(decodeBase64ToBytes(srcBase64))
-            : fetch(srcImageUrl).then(async (r) => {
+            : fetchWithTimeout(srcImageUrl).then(async (r) => {
                 if (!r.ok) throw new Error(`Source image HTTP ${r.status}`);
                 return new Uint8Array(await r.arrayBuffer());
               }),
-          fetch(overlayUrl),
+          fetchWithTimeout(overlayUrl, { cacheEverything: true, cacheTtl: 86400 }),
         ]);
 
         if (!frameRes.ok && frameId) {
-          frameRes = await fetch(`https://locket.dinhduyvinh.tech/images/${encodeURIComponent(frameId)}.png`);
+          frameRes = await fetchWithTimeout(
+            `https://locket.dinhduyvinh.tech/images/${encodeURIComponent(frameId)}.png`,
+            { cacheEverything: true, cacheTtl: 86400 }
+          );
         }
 
         if (!frameRes.ok) {
           return jsonResponse({ error: `Frame not found (${frameRes.status})`, frameId, overlayUrl }, 404);
         }
-        const frameBytes = new Uint8Array(await frameRes.arrayBuffer());
+        const srcByteLen = imgBytes.byteLength;
+        let frameBytes = new Uint8Array(await frameRes.arrayBuffer());
+        const frameByteLen = frameBytes.byteLength;
+        const tFetch = Date.now();
 
-        // Ghép khung bằng Photon WASM
-        const baseImg = PhotonImage.new_from_byteslice(imgBytes);
-        const frameImg = PhotonImage.new_from_byteslice(frameBytes);
-
-        const resizedFrame = resize(frameImg, baseImg.get_width(), baseImg.get_height(), SamplingFilter.Lanczos3);
-        watermark(baseImg, resizedFrame, 0n, 0n);
-
+        // Ghép khung bằng Photon WASM (giới hạn kích thước & giải phóng bộ nhớ sớm để tránh 503/OOM trên Worker Free)
+        const MAX_DIM = 1080;
+        let baseImg = null;
+        let frameImg = null;
+        let resizedFrame = null;
+        let origW = 0;
+        let origH = 0;
+        let outW = 0;
+        let outH = 0;
         let outBytes;
         let ext = "jpg";
         let contentType = "image/jpeg";
+
         try {
-          outBytes = baseImg.get_bytes_jpeg(92);
-        } catch (_) {
-          outBytes = baseImg.get_bytes();
-          ext = "png";
-          contentType = "image/png";
+          baseImg = PhotonImage.new_from_byteslice(imgBytes);
+          imgBytes = null;
+          origW = baseImg.get_width();
+          origH = baseImg.get_height();
+
+          if (Math.max(origW, origH) > MAX_DIM) {
+            const scale = MAX_DIM / Math.max(origW, origH);
+            const nw = Math.max(1, Math.round(origW * scale));
+            const nh = Math.max(1, Math.round(origH * scale));
+            const shrunk = resize(baseImg, nw, nh, SamplingFilter.Nearest);
+            baseImg.free();
+            baseImg = shrunk;
+          }
+
+          outW = baseImg.get_width();
+          outH = baseImg.get_height();
+
+          frameImg = PhotonImage.new_from_byteslice(frameBytes);
+          frameBytes = null;
+
+          if (frameImg.get_width() === outW && frameImg.get_height() === outH) {
+            resizedFrame = frameImg;
+            frameImg = null;
+          } else {
+            resizedFrame = resize(frameImg, outW, outH, SamplingFilter.Triangle);
+            frameImg.free();
+            frameImg = null;
+          }
+
+          watermark(baseImg, resizedFrame, 0n, 0n);
+          resizedFrame.free();
+          resizedFrame = null;
+
+          try {
+            outBytes = baseImg.get_bytes_jpeg(88);
+          } catch (_) {
+            outBytes = baseImg.get_bytes();
+            ext = "png";
+            contentType = "image/png";
+          }
+        } finally {
+          if (resizedFrame) resizedFrame.free();
+          if (frameImg) frameImg.free();
+          if (baseImg) baseImg.free();
         }
-        baseImg.free();
-        frameImg.free();
-        resizedFrame.free();
+        const tWasm = Date.now();
 
         // Lưu trực tiếp vào Cloudflare KV (tự xóa sau 1h, không phụ thuộc host ngoài)
         if (!env.PHOTOBOOTH_KV) {
@@ -225,8 +275,12 @@ export default {
           expirationTtl: 3600,
           metadata: { contentType },
         });
+        const tKv = Date.now();
         const rawBase = (request.headers.get("X-Output-Base") || "").trim().replace(/\/+$/, "");
-        const imgUrl = rawBase === "https://us-central1-locket-4252a.cloudfunctions.net/ai-filters"
+        const imgUrl = (
+          rawBase === "https://us-central1-locket-4252a.cloudfunctions.net/ai-filters" ||
+          rawBase === "https://api.locketcamera.com/ai-filters"
+        )
           ? `${rawBase}/${imgKey}`
           : `${url.origin}/img/${imgKey}`;
         ctx.waitUntil(
@@ -238,6 +292,16 @@ export default {
               imgUrl,
               bytes: outBytes.byteLength,
               contentType,
+              origW,
+              origH,
+              outW,
+              outH,
+              srcByteLen,
+              frameByteLen,
+              msFetch: tFetch - tStart,
+              msWasm: tWasm - tFetch,
+              msKv: tKv - tWasm,
+              msTotal: tKv - tStart,
             }),
             { expirationTtl: 3600 }
           )
