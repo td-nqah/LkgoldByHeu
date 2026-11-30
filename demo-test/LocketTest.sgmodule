@@ -1,5 +1,5 @@
 ﻿#!name=LocketTest
-#!desc=Update: 30/11 - 11h41
+#!desc=Update: 30/11 - 11h46
 #!author=ModulesByHeu
 #!system=ios
 
@@ -33,6 +33,9 @@ revenuecat = type=http-response,pattern=^https:\/\/(api|rc-backup)\.revenuecat\.
 locket_rc = type=http-response,pattern=^https:\/\/.*firebaseremoteconfig.*\.googleapis\.com\/v1\/projects\/locket-4252a\/.+,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/demo-test/Firebase-Config-Test.js,requires-body=true,max-size=-1,timeout=60
 locket_filter_req = type=http-request,pattern=^https:\/\/api\.locketcamera\.com\/.+,max-size=-1,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/demo-test/Locket-Filter-Test.js,timeout=60
 locket_filter_resp = type=http-response,pattern=^https:\/\/api\.locketcamera\.com\/.+,requires-body=true,max-size=-1,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/demo-test/Locket-Filter-Test.js,timeout=60
+
+[Host]
+firebaseremoteconfigrealtime.googleapis.com = 0.0.0.0
 
 [MITM]
 hostname = %APPEND%, api.revenuecat.com, rc-backup.revenuecat.com, firebaseremoteconfig.googleapis.com, *.firebaseremoteconfig.googleapis.com, firebaseremoteconfigrealtime.googleapis.com, api.locketcamera.com
