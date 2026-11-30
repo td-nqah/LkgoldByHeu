@@ -317,7 +317,7 @@ widget_last_sent_indicator: "false",
 widget_sync_token_reload_mode: "clearTokenNever",
 widget_frame_event: JSON.stringify({
 uid: "shinchan_2026",
-url: "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/main/assets/widget/ben-10-1.png",
+url: "https://raw.githubusercontent.com/td-nqah/ModulesByHeu/refs/heads/main/assets/photobooth/shin_2026.png",
 use_local_time_zone: true,
 placement: "below",
 start_at: "2020-01-01T00:00:00",
