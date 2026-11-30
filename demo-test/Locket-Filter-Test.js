@@ -134,6 +134,44 @@ const generatedPbFilters = PB_FRAMES.map(f => ({
     unlocked: true, is_unlocked: true, isUnlocked: true, free: true,
     allowsTryFilter: true, allows_try_filter: true, tryButtonEnabled: true, try_button_enabled: true
 }));
+const PB_FILTER_IDS = PB_FRAMES.map(f => f.id).concat([
+    "okay_wig", "influencer", "looks_maxxing", "toothless", "bye_brows",
+    "cutesy", "sticker_face", "flower_crown", "love_bug"
+]);
+function buildGetFiltersBody() {
+    return JSON.stringify({
+        result: { data: { filters: PB_FILTER_IDS }, status: 200 },
+        data: { filters: PB_FILTER_IDS },
+        status: 200
+    });
+}
+function buildCreateFilterBody() {
+    let prompt = "Custom Filter";
+    let matchedId = "";
+    try {
+        if (typeof $request !== "undefined" && $request && $request.body) {
+            const raw = typeof $request.body === "string"
+                ? $request.body
+                : (typeof TextDecoder !== "undefined" ? new TextDecoder("utf-8").decode($request.body) : "{}");
+            const parsed = JSON.parse(raw || "{}");
+            const d = (parsed && parsed.data && typeof parsed.data === "object") ? parsed.data : parsed;
+            if (d && (d.prompt || d.filter_id || d.id)) {
+                prompt = String(d.prompt || d.filter_id || d.id).trim();
+                const hit = PB_FRAMES.find(f => f.id === prompt);
+                if (hit) matchedId = hit.id;
+            }
+        }
+    } catch (_) {}
+    const cid = matchedId || ("custom_" + Math.floor(Date.now() / 1000));
+    const img = PB_BASE_URL + (matchedId || "pb_cortis_4cut") + ".png";
+    const item = {
+        id: cid, filter_id: cid, uid: cid, name: prompt,
+        status: "ready", state: "ready", is_ready: true,
+        unlocked: true, is_gold: true, gold: true,
+        url: img, image_url: img, download_url: img
+    };
+    return JSON.stringify({ result: item, data: item, ...item });
+}
 const reqUrl = (typeof $request !== "undefined" && $request && $request.url) ? $request.url : ((typeof $response !== "undefined" && $response && $response.url) ? $response.url : "");
 
 if (typeof $response === "undefined") {
@@ -141,20 +179,24 @@ if (typeof $response === "undefined") {
         $done({
             response: {
                 status: 200,
-                headers: { "Content-Type": "application/json" },
+                headers: { "Content-Type": "application/json; charset=utf-8" },
                 body: JSON.stringify({ result: { status: "success" }, status: "success" })
             }
         });
-    } else if (reqUrl.includes("getFilters") || reqUrl.includes("createFilter")) {
+    } else if (reqUrl.includes("getFilters")) {
         $done({
             response: {
                 status: 200,
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    result: { data: { filters: generatedPbFilters }, status: 200 },
-                    data: { filters: generatedPbFilters },
-                    status: 200
-                })
+                headers: { "Content-Type": "application/json; charset=utf-8", "Access-Control-Allow-Origin": "*" },
+                body: buildGetFiltersBody()
+            }
+        });
+    } else if (reqUrl.includes("createFilter")) {
+        $done({
+            response: {
+                status: 200,
+                headers: { "Content-Type": "application/json; charset=utf-8", "Access-Control-Allow-Origin": "*" },
+                body: buildCreateFilterBody()
             }
         });
     } else {
@@ -171,16 +213,17 @@ if (typeof $response === "undefined") {
         $done({ headers: headers, body: $request.body });
     }
 }
-// 2. Response: má»Ÿ khÃ³a Sticker, Filter AI, Photobooth 4 Ã”, unblur & cáº¥p quyá»n VIP
-else if (reqUrl.includes("getFilters") || reqUrl.includes("createFilter")) {
+else if (reqUrl.includes("getFilters")) {
     $done({
         status: 200,
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-            result: { data: { filters: generatedPbFilters }, status: 200 },
-            data: { filters: generatedPbFilters },
-            status: 200
-        })
+        headers: { "Content-Type": "application/json; charset=utf-8", "Access-Control-Allow-Origin": "*" },
+        body: buildGetFiltersBody()
+    });
+} else if (reqUrl.includes("createFilter")) {
+    $done({
+        status: 200,
+        headers: { "Content-Type": "application/json; charset=utf-8", "Access-Control-Allow-Origin": "*" },
+        body: buildCreateFilterBody()
     });
 } else if (reqUrl.includes("generateFilteredImage") || reqUrl.includes("applyFilter") || reqUrl.includes("createOverlay")) {
     try {

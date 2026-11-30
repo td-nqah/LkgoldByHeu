@@ -14,7 +14,10 @@ if (typeof $request !== "undefined" && $request && $request.body != null) {
   }
 }
 
-const outHeaders = { "Content-Type": "application/json" };
+const outHeaders = {
+  "Content-Type": "application/json",
+  "X-Output-Base": "https://us-central1-locket-4252a.cloudfunctions.net/ai-filters",
+};
 if (typeof $request !== "undefined" && $request && $request.headers) {
   const auth = $request.headers["Authorization"] || $request.headers["authorization"];
   if (auth) outHeaders["Authorization"] = auth;
@@ -37,12 +40,14 @@ $httpClient.post(
       });
       return;
     }
+    const statusCode = Number(resp && (resp.status || resp.statusCode)) || 200;
     $done({
       response: {
-        status: resp && resp.status ? resp.status : 200,
+        status: statusCode,
         headers: {
           "Content-Type": "application/json; charset=utf-8",
           "Access-Control-Allow-Origin": "*",
+          "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
         },
         body: data,
       },

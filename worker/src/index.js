@@ -49,9 +49,15 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
-    // 1. Phục vụ ảnh đã ghép từ Cloudflare KV (hỗ trợ cả GET và HEAD)
-    if ((request.method === "GET" || request.method === "HEAD") && url.pathname.startsWith("/img/")) {
-      const key = url.pathname.slice(5);
+    // 1. Phục vụ ảnh đã ghép từ Cloudflare KV (hỗ trợ cả /img/<key> và /ai-filters/<key>, GET và HEAD)
+    let imgPathKey = "";
+    if (url.pathname.startsWith("/img/")) {
+      imgPathKey = url.pathname.slice(5);
+    } else if (url.pathname.startsWith("/ai-filters/")) {
+      imgPathKey = url.pathname.slice(12);
+    }
+    if ((request.method === "GET" || request.method === "HEAD") && imgPathKey) {
+      const key = imgPathKey;
       if (!key || !env.PHOTOBOOTH_KV) return new Response("Not Found", { status: 404 });
       const { value, metadata } = await env.PHOTOBOOTH_KV.getWithMetadata(`img:${key}`, { type: "arrayBuffer" });
       ctx.waitUntil(
@@ -60,6 +66,7 @@ export default {
           JSON.stringify({
             ts: new Date().toISOString(),
             method: request.method,
+            path: url.pathname,
             key,
             found: !!value,
             ua: request.headers.get("User-Agent") || "",
@@ -73,7 +80,11 @@ export default {
         headers: {
           "Content-Type": (metadata && metadata.contentType) || "image/jpeg",
           "Content-Length": String(value.byteLength),
-          "Cache-Control": "public, max-age=3600",
+          "Accept-Ranges": "bytes",
+          "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+          "Pragma": "no-cache",
+          "Expires": "0",
+          "ETag": `"${key}"`,
           "Access-Control-Allow-Origin": "*",
         },
       });
@@ -183,7 +194,10 @@ export default {
           expirationTtl: 3600,
           metadata: { contentType },
         });
-        const imgUrl = `${url.origin}/img/${imgKey}`;
+        const rawBase = (request.headers.get("X-Output-Base") || "").trim().replace(/\/+$/, "");
+        const imgUrl = rawBase === "https://us-central1-locket-4252a.cloudfunctions.net/ai-filters"
+          ? `${rawBase}/${imgKey}`
+          : `${url.origin}/img/${imgKey}`;
         ctx.waitUntil(
           env.PHOTOBOOTH_KV.put(
             "debug:lastResult",
@@ -198,41 +212,53 @@ export default {
           )
         );
 
-        return jsonResponse({
-          result: {
+        return new Response(
+          JSON.stringify({
+            result: {
+              outputUrl: imgUrl,
+              output_url: imgUrl,
+              url: imgUrl,
+              imageUrl: imgUrl,
+              image_url: imgUrl,
+              status: 200,
+              is_gold: true,
+              is_locked: false,
+              requires_gold: false,
+              unlocked: true,
+              out_of_credits: false,
+              ai_credits: 999999,
+              data: {
+                outputUrl: imgUrl,
+                output_url: imgUrl,
+                url: imgUrl,
+                imageUrl: imgUrl,
+                image_url: imgUrl,
+              },
+            },
             outputUrl: imgUrl,
             output_url: imgUrl,
             url: imgUrl,
             imageUrl: imgUrl,
             image_url: imgUrl,
-            status: 200,
             is_gold: true,
             is_locked: false,
             requires_gold: false,
             unlocked: true,
             out_of_credits: false,
             ai_credits: 999999,
-            data: {
-              outputUrl: imgUrl,
-              output_url: imgUrl,
-              url: imgUrl,
-              imageUrl: imgUrl,
-              image_url: imgUrl,
+            status: 200,
+          }),
+          {
+            status: 200,
+            headers: {
+              "Content-Type": "application/json; charset=utf-8",
+              "Access-Control-Allow-Origin": "*",
+              "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+              "Pragma": "no-cache",
+              "Expires": "0",
             },
-          },
-          outputUrl: imgUrl,
-          output_url: imgUrl,
-          url: imgUrl,
-          imageUrl: imgUrl,
-          image_url: imgUrl,
-          is_gold: true,
-          is_locked: false,
-          requires_gold: false,
-          unlocked: true,
-          out_of_credits: false,
-          ai_credits: 999999,
-          status: 200,
-        });
+          }
+        );
       } catch (err) {
         return jsonResponse({ error: err.message || String(err) }, 500);
       }
