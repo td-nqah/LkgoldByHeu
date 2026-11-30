@@ -84,13 +84,22 @@ export default {
         ctx.waitUntil(cache.put(new Request(imgUrl), imgResponse.clone()));
 
         return jsonResponse({
+          ok: true,
           result: {
-            status: 200,
-            image_url: imgUrl,
-            filtered_image_url: imgUrl,
+            outputUrl: imgUrl,
+            output_url: imgUrl,
             url: imgUrl,
+            imageUrl: imgUrl,
+            image_url: imgUrl,
+            data: {
+              outputUrl: imgUrl,
+              output_url: imgUrl,
+              url: imgUrl,
+              imageUrl: imgUrl,
+              image_url: imgUrl,
+            },
+            status: 200,
           },
-          status: 200,
         });
       } catch (err) {
         return jsonResponse({ error: err.message }, 500);
