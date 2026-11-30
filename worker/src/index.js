@@ -41,6 +41,7 @@ export default {
         const overlayUrl = data.overlay_image_url || (frameId ? `${GITHUB_ASSETS_BASE}${frameId}.png` : null);
         const srcImageUrl = data.image_url || data.imageUrl || data.photo_url;
         const srcBase64 = data.image_base64 || data.image || data.photo;
+        console.log("REQ_KEYS:", Object.keys(data), "frameId:", frameId, "hasImg:", !!(srcImageUrl || srcBase64), "prompt:", String(data.prompt || "").slice(0, 80));
 
         if (!overlayUrl || (!srcImageUrl && !srcBase64)) {
           return jsonResponse({ result: { status: "success" }, status: "success" });
@@ -75,17 +76,12 @@ export default {
         frameImg.free();
         resizedFrame.free();
 
-        // Lưu tạm ảnh kết quả vào Cloudflare Cache (1 giờ) và trả URL về cho Locket
-        const id = crypto.randomUUID();
-        const imgUrl = `${url.origin}/img/${id}.png`;
-        const cache = caches.default;
-        const imgResponse = new Response(outBytes, {
-          headers: {
-            "Content-Type": "image/png",
-            "Cache-Control": "public, max-age=3600",
-          },
-        });
-        ctx.waitUntil(cache.put(new Request(imgUrl), imgResponse.clone()));
+        // Chuyển ảnh kết quả sang base64 data URI (tránh lỗi caches.default không hoạt động trên *.workers.dev)
+        let bin = "";
+        for (let i = 0; i < outBytes.length; i += 8192) {
+          bin += String.fromCharCode(...outBytes.subarray(i, i + 8192));
+        }
+        const imgUrl = `data:image/png;base64,${btoa(bin)}`;
 
         return jsonResponse({
           ok: true,
