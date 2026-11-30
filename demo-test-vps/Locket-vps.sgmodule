@@ -14,9 +14,9 @@ DOMAIN-SUFFIX,sentry.io,REJECT
 ^https?:\/\/.*firebaseremoteconfig.*\.googleapis\.com\/.* header-del ETag
 
 [Script]
-LocketGold = type=http-response,pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts$|subscribers\/[^/]+$),requires-body=1,max-size=-1,timeout=60,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/main/demo-test-vps/Locket.js
-LocketDeleteHeader = type=http-request,pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts|subscribers),timeout=60,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/main/demo-test-vps/Delete-HeaderCache.js
-LocketRC = type=http-response,pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+,requires-body=1,max-size=-1,timeout=60,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/main/demo-test-vps/Firebase-Config.js
+LocketGold = type=http-response,pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts$|subscribers\/[^/]+$),requires-body=1,max-size=-1,timeout=60,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/main/demo-test-vps/Locket-vps.js
+LocketDeleteHeader = type=http-request,pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts|subscribers),timeout=60,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/main/demo-test-vps/Delete-HeaderCache-vps.js
+LocketRC = type=http-response,pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+,requires-body=1,max-size=-1,timeout=60,script-path=https://raw.githubusercontent.com/td-nqah/ModulesByHeu/main/demo-test-vps/Firebase-Config-vps.js
 
 [MITM]
 hostname = %APPEND%, api.revenuecat.com, api.rc-backup.com, firebaseremoteconfig.googleapis.com
